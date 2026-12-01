@@ -337,7 +337,6 @@ module.exports = {
       slug: { en: 'family-photographer-paris', fr: 'photographe-famille-amis-paris', ar: 'family-photographer-paris' },
       photos: [
         [P + 'group-eiffel.webp', { en: 'A group of four friends posing in front of the Eiffel Tower, in black and white', fr: 'Un groupe de quatre amis pose devant la tour Eiffel, en noir et blanc', ar: 'مجموعة من أربعة أصدقاء أمام برج إيفل، بالأبيض والأسود' }, { en: 'All in the picture', fr: 'Tout le monde sur la photo', ar: 'الجميع في الصورة' }, { wide: true }],
-        [P + 'friends-walk.webp', { en: 'Friends walking together in Paris, one of them taking a photo', fr: "Des amis se promènent ensemble à Paris, l'une d'elles prend une photo", ar: 'أصدقاء يتنزهون معاً في باريس، وإحداهن تلتقط صورة' }, { en: 'Out with friends', fr: 'Entre amis', ar: 'مع الأصدقاء' }],
         [P + 'wedding-09.webp', { en: 'A joyful moment captured in Paris', fr: 'Un moment de joie capturé à Paris', ar: 'لحظة فرح في باريس' }, { en: 'Real joy', fr: 'De la vraie joie', ar: 'فرح حقيقي' }],
         [P + 'portrait-2p.webp', { en: 'Portrait in golden light in Paris', fr: 'Portrait en lumière dorée à Paris', ar: 'بورتريه في ضوء ذهبي في باريس' }, { en: 'Golden light', fr: 'Lumière dorée', ar: 'ضوء ذهبي' }],
         [P + 'portrait-5p.webp', { en: 'Evening portrait in the city', fr: 'Portrait du soir en ville', ar: 'بورتريه مسائي في المدينة' }, { en: 'Evening in the city', fr: 'Un soir en ville', ar: 'مساء في المدينة' }],
