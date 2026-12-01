@@ -36,6 +36,8 @@ body.lp { min-height: 100%; }
 .lp-print { display: block; background: #fbf7ee; padding: 9px 9px 12px; box-shadow: 0 6px 16px rgba(31,58,77,.28); }
 .lp-print img { display: block; width: 100%; height: auto; aspect-ratio: 2 / 3; object-fit: cover; filter: sepia(.12) saturate(.95); }
 .lp-prints figcaption { margin-top: 8px; text-align: center; font-family: var(--hand); font-size: 22px; color: var(--navy); }
+.lp-prints figure.wide { grid-column: span 2; }
+.lp-prints figure.wide img { aspect-ratio: 3 / 2; }
 @media (max-width: 720px) {
   .lp-prints { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 14px; }
   .lp-prints figcaption { font-size: 18px; }

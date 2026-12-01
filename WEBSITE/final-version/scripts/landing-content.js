@@ -331,6 +331,82 @@ module.exports = {
       },
     },
 
+    // ------------------------------------------------------------------ family & friends
+    {
+      key: 'group', album: 'portraits', session: 's-group-4',
+      slug: { en: 'family-photographer-paris', fr: 'photographe-famille-amis-paris', ar: 'family-photographer-paris' },
+      photos: [
+        [P + 'group-eiffel.webp', { en: 'A group of four friends posing in front of the Eiffel Tower, in black and white', fr: 'Un groupe de quatre amis pose devant la tour Eiffel, en noir et blanc', ar: 'مجموعة من أربعة أصدقاء أمام برج إيفل، بالأبيض والأسود' }, { en: 'All in the picture', fr: 'Tout le monde sur la photo', ar: 'الجميع في الصورة' }, { wide: true }],
+        [P + 'friends-walk.webp', { en: 'Friends walking together in Paris, one of them taking a photo', fr: "Des amis se promènent ensemble à Paris, l'une d'elles prend une photo", ar: 'أصدقاء يتنزهون معاً في باريس، وإحداهن تلتقط صورة' }, { en: 'Out with friends', fr: 'Entre amis', ar: 'مع الأصدقاء' }],
+        [P + 'wedding-09.webp', { en: 'A joyful moment captured in Paris', fr: 'Un moment de joie capturé à Paris', ar: 'لحظة فرح في باريس' }, { en: 'Real joy', fr: 'De la vraie joie', ar: 'فرح حقيقي' }],
+        [P + 'portrait-2p.webp', { en: 'Portrait in golden light in Paris', fr: 'Portrait en lumière dorée à Paris', ar: 'بورتريه في ضوء ذهبي في باريس' }, { en: 'Golden light', fr: 'Lumière dorée', ar: 'ضوء ذهبي' }],
+        [P + 'portrait-5p.webp', { en: 'Evening portrait in the city', fr: 'Portrait du soir en ville', ar: 'بورتريه مسائي في المدينة' }, { en: 'Evening in the city', fr: 'Un soir en ville', ar: 'مساء في المدينة' }],
+      ],
+      packages: [
+        { name: { en: '2 people', fr: '2 personnes', ar: 'شخصان' }, info: { en: '1h · 25+ photos · €40 per person', fr: '1 h · 25+ photos · 40 € par personne', ar: 'ساعة · +25 صورة · 40 € للشخص' }, price: 80, session: 's-group-2' },
+        { name: { en: '3 people', fr: '3 personnes', ar: '3 أشخاص' }, info: { en: '1h · 25+ photos · €40 per person', fr: '1 h · 25+ photos · 40 € par personne', ar: 'ساعة · +25 صورة · 40 € للشخص' }, price: 120, session: 's-group-3' },
+        { name: { en: '4 people, special offer', fr: '4 personnes, offre spéciale', ar: '4 أشخاص، عرض خاص' }, info: { en: '1h · 25+ photos · instead of €160', fr: '1 h · 25+ photos · au lieu de 160 €', ar: 'ساعة · +25 صورة · بدلاً من 160 €' }, price: 145, session: 's-group-4' },
+        { name: { en: '5 people or more', fr: '5 personnes et plus', ar: '5 أشخاص أو أكثر' }, info: { en: '1h · 25+ photos · €40 per person', fr: '1 h · 25+ photos · 40 € par personne', ar: 'ساعة · +25 صورة · 40 € للشخص' }, price: 200, from: true, session: 's-group' },
+      ],
+      en: {
+        nav: 'Family & friends',
+        title: 'Family & Friends Photoshoot in Paris · €40 per person',
+        desc: 'Photo session in Paris for families and groups of friends: 1 hour, 25+ edited photos, €40 per person, 4 people for €145. Video on request.',
+        h1: 'Family & friends photographer in Paris',
+        lede: 'A family visit, a trip with friends, a birthday, a reunion: one relaxed hour together in Paris and 25+ photos where everyone is in the picture, for once.',
+        story: [
+          'There is always someone missing from the group photos: the one holding the phone. For one hour, I take that job so you can all simply enjoy being together.',
+          'I guide the group gently: a few classic photos where everyone looks great, then lots of natural moments, laughs and hugs. Children, grandparents, best friends: everyone is welcome.',
+          'We choose the spot together: the Eiffel Tower, the Louvre, the banks of the Seine, a park or a quieter street, depending on your plans for the day.',
+        ],
+        included: ['1 hour photo walk', '25+ edited photos', '€40 per person, from 2 people', 'Special offer: 4 people for €145 instead of €160', 'A private online gallery to download and share', 'Edited video available on request'],
+        faq: [
+          ['How is the price calculated?', '€40 per person, from 2 people. For 4 people there is a special offer: €145 instead of €160. For 5 people or more it stays €40 per person.'],
+          ['Do children count?', 'Tell me the ages when you book and I will confirm the price for your group.'],
+          ['Can we add a video?', 'Yes, an edited video is available on request. Mention it in your message and I will send you the details.'],
+          ['Can we offer a session as a gift?', 'Yes, every session can be offered with a personalised PDF gift voucher, valid for 12 months.'],
+        ],
+      },
+      fr: {
+        nav: 'Famille et amis',
+        title: 'Séance photo famille ou entre amis à Paris · 40 € par personne',
+        desc: 'Séance photo à Paris en famille ou entre amis : 1 h, 25+ photos retouchées, 40 € par personne, 145 € pour 4 personnes. Vidéo sur demande.',
+        h1: 'Photographe famille et amis à Paris',
+        lede: "Une visite en famille, un voyage entre amis, un anniversaire, des retrouvailles : une heure détendue ensemble dans Paris et plus de 25 photos où tout le monde est sur la photo, pour une fois.",
+        story: [
+          "Sur les photos de groupe, il manque toujours quelqu'un : celui qui tient le téléphone. Pendant une heure, je prends sa place pour que vous profitiez tous du moment.",
+          "Je guide le groupe en douceur : quelques photos classiques où tout le monde est beau, puis beaucoup de moments naturels, de rires et d'embrassades. Enfants, grands-parents, meilleurs amis : tout le monde est le bienvenu.",
+          "On choisit le lieu ensemble : la tour Eiffel, le Louvre, les quais de Seine, un parc ou une rue plus calme, selon le programme de votre journée.",
+        ],
+        included: ['1 heure de balade photo', '25+ photos retouchées', '40 € par personne, dès 2 personnes', 'Offre spéciale : 4 personnes pour 145 € au lieu de 160 €', 'Une galerie privée en ligne pour télécharger et partager', 'Vidéo montée en option, sur demande'],
+        faq: [
+          ['Comment est calculé le prix ?', "40 € par personne, dès 2 personnes. Pour 4 personnes, il y a une offre spéciale : 145 € au lieu de 160 €. À partir de 5 personnes, c'est toujours 40 € par personne."],
+          ['Les enfants comptent-ils ?', "Indiquez-moi leur âge au moment de la demande et je vous confirme le prix pour votre groupe."],
+          ['Peut-on ajouter une vidéo ?', "Oui, une vidéo montée est possible sur demande. Précisez-le dans votre message et je vous envoie les détails."],
+          ['Peut-on offrir la séance ?', 'Oui, toutes les séances peuvent être offertes avec un bon cadeau personnalisé en PDF, valable 12 mois.'],
+        ],
+      },
+      ar: {
+        nav: 'العائلة والأصدقاء',
+        title: 'جلسة تصوير للعائلة والأصدقاء في باريس · 40 € للشخص',
+        desc: 'جلسة تصوير في باريس للعائلة أو الأصدقاء: ساعة، أكثر من 25 صورة معدّلة، 40 € للشخص، و145 € لأربعة أشخاص. فيديو عند الطلب.',
+        h1: 'مصوّرة العائلة والأصدقاء في باريس',
+        lede: 'زيارة عائلية، رحلة مع الأصدقاء، عيد ميلاد أو لقاء بعد غياب: ساعة هادئة معاً في باريس وأكثر من 25 صورة يظهر فيها الجميع، ولو لمرة واحدة.',
+        story: [
+          'في صور المجموعة يغيب دائماً شخص واحد: من يحمل الهاتف. لمدة ساعة آخذ مكانه لتستمتعوا جميعاً باللحظة.',
+          'أوجّه المجموعة بلطف: بعض الصور الكلاسيكية التي يبدو فيها الجميع جميلاً، ثم الكثير من اللحظات الطبيعية والضحكات والأحضان. الأطفال والأجداد والأصدقاء المقرّبون: الجميع مرحّب بهم.',
+          'نختار المكان معاً: برج إيفل، اللوفر، ضفاف السين، حديقة أو شارع أهدأ، حسب برنامج يومكم.',
+        ],
+        included: ['نزهة تصوير لمدة ساعة', 'أكثر من 25 صورة معدّلة', '40 € للشخص، ابتداءً من شخصين', 'عرض خاص: 4 أشخاص بـ 145 € بدلاً من 160 €', 'معرض خاص على الإنترنت للتحميل والمشاركة', 'فيديو مُعدّ عند الطلب'],
+        faq: [
+          ['كيف يُحسب السعر؟', '40 € للشخص ابتداءً من شخصين. لأربعة أشخاص هناك عرض خاص: 145 € بدلاً من 160 €. ومن 5 أشخاص فأكثر يبقى 40 € للشخص.'],
+          ['هل يُحتسب الأطفال؟', 'أخبروني بأعمارهم عند الطلب وسأؤكد لكم السعر لمجموعتكم.'],
+          ['هل يمكن إضافة فيديو؟', 'نعم، الفيديو المُعدّ متاح عند الطلب. اذكروا ذلك في رسالتكم وسأرسل لكم التفاصيل.'],
+          ['هل يمكن إهداء الجلسة؟', 'نعم، يمكن إهداء كل الجلسات بقسيمة هدية شخصية بصيغة PDF صالحة 12 شهراً.'],
+        ],
+      },
+    },
+
     // ------------------------------------------------------------------ concerts & events
     {
       key: 'concert', album: 'concerts', session: 's-event',

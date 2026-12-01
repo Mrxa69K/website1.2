@@ -155,7 +155,7 @@ ${alternates(x => servicePath(s, x))}
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shrikhand&amp;family=Fraunces:ital,opsz,wght,SOFT@0,9..144,400..800,100;1,9..144,400..700,100&amp;family=Caveat:wght@500;700&amp;display=swap">
 ${l === 'ar' ? ARABIC_FONTS + '\n' : ''}<link rel="stylesheet" href="/css/shop.css?v=12">
-<link rel="stylesheet" href="/css/landing.css?v=14">
+<link rel="stylesheet" href="/css/landing.css?v=15">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orestbida/cookieconsent@3.1.0/dist/cookieconsent.css">
 <script>try { localStorage.setItem('shop-lang', '${l}'); } catch (e) {}</script>
 ${jsonld.map(j => `<script type="application/ld+json">${JSON.stringify(j)}</script>`).join('\n')}
@@ -192,7 +192,7 @@ ${pixel}
   </header>
 
   <section class="lp-prints" aria-label="${escAttr(t.nav)}">
-${s.photos.map(([src, alt, cap], i) => `    <figure style="--tilt:${tilt(i)}deg"><span class="lp-print"><img src="${src}" alt="${escAttr(alt[l])}" loading="${i < 3 ? 'eager' : 'lazy'}" width="667" height="1000"></span><figcaption>${escHTML(cap[l])}</figcaption></figure>`).join('\n')}
+${s.photos.map(([src, alt, cap, opt], i) => `    <figure${opt && opt.wide ? ' class="wide"' : ''} style="--tilt:${tilt(i)}deg"><span class="lp-print"><img src="${src}" alt="${escAttr(alt[l])}" loading="${i < 3 ? 'eager' : 'lazy'}" width="${opt && opt.wide ? 1000 : 667}" height="${opt && opt.wide ? 667 : 1000}"></span><figcaption>${escHTML(cap[l])}</figcaption></figure>`).join('\n')}
   </section>
 
   <section class="lp-story">
@@ -284,7 +284,7 @@ ${alt}
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shrikhand&amp;family=Fraunces:ital,opsz,wght,SOFT@0,9..144,400..800,100;1,9..144,400..700,100&amp;family=Caveat:wght@500;700&amp;display=swap">
 ${l === 'ar' ? ARABIC_FONTS + '\n' : ''}<link rel="stylesheet" href="/css/shop.css?v=12">
-<link rel="stylesheet" href="/css/landing.css?v=14">
+<link rel="stylesheet" href="/css/landing.css?v=15">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orestbida/cookieconsent@3.1.0/dist/cookieconsent.css">
 <script>document.documentElement.classList.add('js'); try { localStorage.setItem('shop-lang', '${l}'); } catch (e) {}</script>
 ${jsonld.map(j => `<script type="application/ld+json">${JSON.stringify(j)}</script>`).join('\n')}
@@ -787,7 +787,7 @@ function llms() {
 ## Key facts
 - Area: Paris and Île-de-France
 - Languages: French, English, Arabic
-- Prices (photography only): express proposal 30 min €150 (10 photos) or €200 (20+ photos) delivered within 24 hours, proposal 1 hour from €290, proposal with decoration from €690, portrait session from €150, couple session from €250, town hall wedding from €250 for 2 hours (up to €400), wedding half day €500, wedding full day €750, concert or event from €300, sport from €100
+- Prices (photography; edited video on request for some sessions): express proposal 30 min €150 (10 photos) or €200 (20+ photos) delivered within 24 hours, proposal 1 hour from €290, proposal with decoration from €690, portrait session from €150, couple session from €250, family or friends session €40 per person from 2 people (1 hour, 25+ photos; 4 people €145), town hall wedding from €250 for 2 hours (up to €400), wedding half day €500, wedding full day €750, concert or event from €300, sport from €100
 - Favourite proposal spots: Bir-Hakeim bridge, Allée des Cygnes, Avenue de Camoëns, Square du Vert-Galant, Palais-Royal
 - Booking: ${SITE}/?go=book (replies within 24 hours)
 - Instagram: https://www.instagram.com/melissa_photography_paris

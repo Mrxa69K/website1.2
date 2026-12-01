@@ -103,7 +103,7 @@ async function claude(system, user, maxTokens = 16000, images = []) {
 const FACTS = `Melissa Photography Paris (melissaphotographyparis.fr) : Melissa est photographe à Paris et dans tout l'ouest parisien (Hauts-de-Seine, de Boulogne à Versailles). Elle photographie les demandes en mariage, les mariages (dont les mariages religieux et orientaux, en tant que photographe femme), les séances couple et portrait, les concerts et événements, et le sport (jiu-jitsu brésilien). Elle parle français, anglais et arabe. Photo, avec vidéo montée en option pour certains mariages ; prix doux.
 Lieux préférés pour les demandes : pont de Bir-Hakeim, allée des Cygnes, avenue de Camoëns, square du Vert-Galant, Palais-Royal. Elle évite le Trocadéro pour les demandes (trop de monde), sans parler d'incident.
 Concerts déjà photographiés : Fever 333 et Owen au Lollapalooza Paris 2023, Celia Maqam, Kader Tarhanine, Chemsou Freeklane, Kamel Aziz (octobre 2026), Kader Japonais au Zénith de Paris et Numidia Lezoul (novembre 2026), l'hommage de Jamel Reffes à Ahmed Zergui au 360 Music Factory avec Cultur'all Massalia (novembre 2026). Toujours sans flash.
-Tarifs : demande express 30 min 150 € (10 photos) ou 200 € (20+ photos), livrées en 24 h ; demande 1 h dès 290 € (20+ photos, livrées en 24 h) ; demande + décoration dès 690 € ; portrait dès 150 € ; séance couple dès 250 € (1 h 30, 25+ photos) ; mariage à la mairie dès 250 € pour 2 h (jusqu'à 400 € selon la durée) ; demi-journée 500 € ; journée complète 750 € ; concert ou événement dès 300 € (2 h, 60+ photos) ; sport dès 100 €. Galerie privée en ligne.
+Tarifs : demande express 30 min 150 € (10 photos) ou 200 € (20+ photos), livrées en 24 h ; demande 1 h dès 290 € (20+ photos, livrées en 24 h) ; demande + décoration dès 690 € ; portrait dès 150 € ; séance couple dès 250 € (1 h 30, 25+ photos) ; séance famille ou entre amis 40 € par personne dès 2 personnes (1 h, 25+ photos ; offre 4 personnes 145 € au lieu de 160 €, puis 40 € par personne), vidéo montée en option sur demande ; mariage à la mairie dès 250 € pour 2 h (jusqu'à 400 € selon la durée) ; demi-journée 500 € ; journée complète 750 € ; concert ou événement dès 300 € (2 h, 60+ photos) ; sport dès 100 €. Galerie privée en ligne.
 Avis : 5,0 sur Airbnb (12 avis) et 5,0 sur Google.
 Bon cadeau : toutes les séances peuvent être offertes (couple, portrait, demande en mariage, mariage, concert, sport) ou un montant libre ; bon personnalisé en PDF avec le prénom, un message et un code, valable 12 mois, paiement par PayPal, réponse sous 24 h. Page : /fr/offrir-une-seance-photo-paris/ (anglais : /gift-photo-session-paris/).
 Pour les mariages, dire « mariage religieux ou oriental » plutôt que « mariage musulman ». Ne jamais écrire que Melissa est basée à Boulogne.`;
@@ -118,7 +118,7 @@ const RULES = `Règles strictes :
 
 const SCHEMA = `Réponds uniquement avec un objet JSON valide, sans texte autour :
 {"slug":{"fr":"...","en":"...","ar":"(identique à en)"},
- "service":"proposal|wedding|couple|concert|oriental|west|gift",
+ "service":"proposal|wedding|couple|concert|oriental|west|gift|group",
  "fr":{"title":"...","short":"...","desc":"...","coverAlt":"description de la photo de couverture si pertinente","intro":["..."],
        "sections":[{"h2":"1. ...","p":["..."],"list":["(optionnel)"],"after":["(optionnel)"]}],
        "tips":["3 à 5 conseils courts"],
@@ -128,8 +128,8 @@ const SCHEMA = `Réponds uniquement avec un objet JSON valide, sans texte autour
 Slugs : minuscules, mots séparés par des tirets simples, sans accents, 3 à 7 mots.`;
 
 const CATEGORIES = ['places', 'prices', 'weddings', 'stories', 'live'];
-const SESSION_FOR = { proposal: 's-prop', wedding: 's-wed', couple: 's-couple', concert: 's-event', oriental: 's-wed', west: 's-wed-hall', gift: 's-couple' };
-const PHOTO_CAT_FOR = { proposal: 'proposal', wedding: 'wedding', couple: 'portrait', concert: 'event', oriental: 'wedding', west: 'wedding', gift: 'portrait' };
+const SESSION_FOR = { proposal: 's-prop', wedding: 's-wed', couple: 's-couple', concert: 's-event', oriental: 's-wed', west: 's-wed-hall', gift: 's-couple', group: 's-group-4' };
+const PHOTO_CAT_FOR = { proposal: 'proposal', wedding: 'wedding', couple: 'portrait', concert: 'event', oriental: 'wedding', west: 'wedding', gift: 'portrait', group: 'portrait' };
 
 function existingPosts() {
   return fs.readdirSync(POSTS).filter(f => f.endsWith('.json')).map(f => ({ file: f, ...JSON.parse(fs.readFileSync(path.join(POSTS, f), 'utf8')) }));
