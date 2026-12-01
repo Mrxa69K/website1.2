@@ -173,7 +173,6 @@
     { id: 's-propdeco', group: 'g-prop', name: 'Proposal + decoration', info: '2h · lights, candles, carpet', price: 690, from: true, album: null },
     { id: 's-portrait', group: 'g-portrait', name: 'Portrait session', info: 'Solo portrait', price: 150, from: true, album: null },
     { id: 's-couple', group: 'g-portrait', name: 'Couple session', info: '1h30 · 25+ photos', price: 250, from: true, album: 'portraits' },
-    { id: 's-group-2', group: 'g-group', name: 'Family & friends, 2 people', info: '1h · 25+ photos · €40 per person', price: 80, album: null },
     { id: 's-group-3', group: 'g-group', name: 'Family & friends, 3 people', info: '1h · 25+ photos · €40 per person', price: 120, album: null },
     { id: 's-group-4', group: 'g-group', name: 'Family & friends, 4 people (offer)', info: '1h · 25+ photos · instead of €160', price: 145, album: null },
     { id: 's-group', group: 'g-group', name: 'Family & friends, 5+ people', info: '1h · 25+ photos · €40 per person', price: 200, from: true, album: null },

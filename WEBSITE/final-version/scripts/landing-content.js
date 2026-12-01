@@ -342,7 +342,6 @@ module.exports = {
         [P + 'portrait-5p.webp', { en: 'Evening portrait in the city', fr: 'Portrait du soir en ville', ar: 'بورتريه مسائي في المدينة' }, { en: 'Evening in the city', fr: 'Un soir en ville', ar: 'مساء في المدينة' }],
       ],
       packages: [
-        { name: { en: '2 people', fr: '2 personnes', ar: 'شخصان' }, info: { en: '1h · 25+ photos · €40 per person', fr: '1 h · 25+ photos · 40 € par personne', ar: 'ساعة · +25 صورة · 40 € للشخص' }, price: 80, session: 's-group-2' },
         { name: { en: '3 people', fr: '3 personnes', ar: '3 أشخاص' }, info: { en: '1h · 25+ photos · €40 per person', fr: '1 h · 25+ photos · 40 € par personne', ar: 'ساعة · +25 صورة · 40 € للشخص' }, price: 120, session: 's-group-3' },
         { name: { en: '4 people, special offer', fr: '4 personnes, offre spéciale', ar: '4 أشخاص، عرض خاص' }, info: { en: '1h · 25+ photos · instead of €160', fr: '1 h · 25+ photos · au lieu de 160 €', ar: 'ساعة · +25 صورة · بدلاً من 160 €' }, price: 145, session: 's-group-4' },
         { name: { en: '5 people or more', fr: '5 personnes et plus', ar: '5 أشخاص أو أكثر' }, info: { en: '1h · 25+ photos · €40 per person', fr: '1 h · 25+ photos · 40 € par personne', ar: 'ساعة · +25 صورة · 40 € للشخص' }, price: 200, from: true, session: 's-group' },
@@ -358,9 +357,9 @@ module.exports = {
           'I guide the group gently: a few classic photos where everyone looks great, then lots of natural moments, laughs and hugs. Children, grandparents, best friends: everyone is welcome.',
           'We choose the spot together: the Eiffel Tower, the Louvre, the banks of the Seine, a park or a quieter street, depending on your plans for the day.',
         ],
-        included: ['1 hour photo walk', '25+ edited photos', '€40 per person, from 2 people', 'Special offer: 4 people for €145 instead of €160', 'A private online gallery to download and share', 'Edited video available on request'],
+        included: ['1 hour photo walk', '25+ edited photos', '€40 per person, from 3 people', 'Special offer: 4 people for €145 instead of €160', 'A private online gallery to download and share', 'Edited video available on request'],
         faq: [
-          ['How is the price calculated?', '€40 per person, from 2 people. For 4 people there is a special offer: €145 instead of €160. For 5 people or more it stays €40 per person.'],
+          ['How is the price calculated?', '€40 per person, from 3 people (couples book the couple session). For 4 people there is a special offer: €145 instead of €160. For 5 people or more it stays €40 per person.'],
           ['Do children count?', 'Tell me the ages when you book and I will confirm the price for your group.'],
           ['Can we add a video?', 'Yes, an edited video is available on request. Mention it in your message and I will send you the details.'],
           ['Can we offer a session as a gift?', 'Yes, every session can be offered with a personalised PDF gift voucher, valid for 12 months.'],
@@ -377,9 +376,9 @@ module.exports = {
           "Je guide le groupe en douceur : quelques photos classiques où tout le monde est beau, puis beaucoup de moments naturels, de rires et d'embrassades. Enfants, grands-parents, meilleurs amis : tout le monde est le bienvenu.",
           "On choisit le lieu ensemble : la tour Eiffel, le Louvre, les quais de Seine, un parc ou une rue plus calme, selon le programme de votre journée.",
         ],
-        included: ['1 heure de balade photo', '25+ photos retouchées', '40 € par personne, dès 2 personnes', 'Offre spéciale : 4 personnes pour 145 € au lieu de 160 €', 'Une galerie privée en ligne pour télécharger et partager', 'Vidéo montée en option, sur demande'],
+        included: ['1 heure de balade photo', '25+ photos retouchées', '40 € par personne, dès 3 personnes', 'Offre spéciale : 4 personnes pour 145 € au lieu de 160 €', 'Une galerie privée en ligne pour télécharger et partager', 'Vidéo montée en option, sur demande'],
         faq: [
-          ['Comment est calculé le prix ?', "40 € par personne, dès 2 personnes. Pour 4 personnes, il y a une offre spéciale : 145 € au lieu de 160 €. À partir de 5 personnes, c'est toujours 40 € par personne."],
+          ['Comment est calculé le prix ?', "40 € par personne, dès 3 personnes (pour deux, c'est la séance couple). Pour 4 personnes, il y a une offre spéciale : 145 € au lieu de 160 €. À partir de 5 personnes, c'est toujours 40 € par personne."],
           ['Les enfants comptent-ils ?', "Indiquez-moi leur âge au moment de la demande et je vous confirme le prix pour votre groupe."],
           ['Peut-on ajouter une vidéo ?', "Oui, une vidéo montée est possible sur demande. Précisez-le dans votre message et je vous envoie les détails."],
           ['Peut-on offrir la séance ?', 'Oui, toutes les séances peuvent être offertes avec un bon cadeau personnalisé en PDF, valable 12 mois.'],
@@ -396,9 +395,9 @@ module.exports = {
           'أوجّه المجموعة بلطف: بعض الصور الكلاسيكية التي يبدو فيها الجميع جميلاً، ثم الكثير من اللحظات الطبيعية والضحكات والأحضان. الأطفال والأجداد والأصدقاء المقرّبون: الجميع مرحّب بهم.',
           'نختار المكان معاً: برج إيفل، اللوفر، ضفاف السين، حديقة أو شارع أهدأ، حسب برنامج يومكم.',
         ],
-        included: ['نزهة تصوير لمدة ساعة', 'أكثر من 25 صورة معدّلة', '40 € للشخص، ابتداءً من شخصين', 'عرض خاص: 4 أشخاص بـ 145 € بدلاً من 160 €', 'معرض خاص على الإنترنت للتحميل والمشاركة', 'فيديو مُعدّ عند الطلب'],
+        included: ['نزهة تصوير لمدة ساعة', 'أكثر من 25 صورة معدّلة', '40 € للشخص، ابتداءً من 3 أشخاص', 'عرض خاص: 4 أشخاص بـ 145 € بدلاً من 160 €', 'معرض خاص على الإنترنت للتحميل والمشاركة', 'فيديو مُعدّ عند الطلب'],
         faq: [
-          ['كيف يُحسب السعر؟', '40 € للشخص ابتداءً من شخصين. لأربعة أشخاص هناك عرض خاص: 145 € بدلاً من 160 €. ومن 5 أشخاص فأكثر يبقى 40 € للشخص.'],
+          ['كيف يُحسب السعر؟', '40 € للشخص ابتداءً من 3 أشخاص (للشخصين توجد جلسة الأزواج). لأربعة أشخاص هناك عرض خاص: 145 € بدلاً من 160 €. ومن 5 أشخاص فأكثر يبقى 40 € للشخص.'],
           ['هل يُحتسب الأطفال؟', 'أخبروني بأعمارهم عند الطلب وسأؤكد لكم السعر لمجموعتكم.'],
           ['هل يمكن إضافة فيديو؟', 'نعم، الفيديو المُعدّ متاح عند الطلب. اذكروا ذلك في رسالتكم وسأرسل لكم التفاصيل.'],
           ['هل يمكن إهداء الجلسة؟', 'نعم، يمكن إهداء كل الجلسات بقسيمة هدية شخصية بصيغة PDF صالحة 12 شهراً.'],

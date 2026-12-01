@@ -290,7 +290,6 @@ window.SHOP_I18N = {
     'Marriage proposal': { fr: 'Demande en mariage', ar: 'طلب الزواج' },
     'Portrait & couple': { fr: 'Portrait et couple', ar: 'بورتريه وأزواج' },
     'Family & friends': { fr: 'Famille et amis', ar: 'العائلة والأصدقاء' },
-    'Family & friends, 2 people': { fr: 'Famille et amis, 2 personnes', ar: 'العائلة والأصدقاء، شخصان' },
     'Family & friends, 3 people': { fr: 'Famille et amis, 3 personnes', ar: 'العائلة والأصدقاء، 3 أشخاص' },
     'Family & friends, 4 people (offer)': { fr: 'Famille et amis, 4 personnes (offre)', ar: 'العائلة والأصدقاء، 4 أشخاص (عرض)' },
     'Family & friends, 5+ people': { fr: 'Famille et amis, 5 personnes et plus', ar: 'العائلة والأصدقاء، 5 أشخاص أو أكثر' },
