@@ -1,7 +1,7 @@
 {
   "key": "proposal-spots",
   "date": "2026-10-22",
-  "updated": "2026-10-22",
+  "updated": "2026-12-01",
   "category": "places",
   "service": "proposal",
   "session": "s-prop",
@@ -15,7 +15,7 @@
   "en": {
     "title": "Best places to propose in Paris: 6 local spots",
     "short": "An honest guide from a Paris proposal photographer: where locals say yes, when to go, and why I avoid Trocadéro.",
-    "desc": "Where to propose in Paris without the crowds: Bir-Hakeim, Allée des Cygnes, Palais-Royal and more. Honest tips from a Paris proposal photographer.",
+    "desc": "Where to propose in Paris without the crowds: 6 spots, original ideas, the best times and decoration. Honest tips from a Paris proposal photographer.",
     "intro": [
       "Every guidebook sends you to Trocadéro. I've photographed proposals there, and I'll be honest with you: it's not where I'd send someone I love. Below is my own experience, then the six places Parisians actually choose: the Eiffel Tower without the circus, river views, hidden gardens and a plan B for rain."
     ],
@@ -113,6 +113,26 @@
           "A green courtyard at the foot of Montmartre, with roses, trees and a small tea room. It feels like a country house hidden in the city, and most visitors to Paris have never heard of it.",
           "Perfect for a gentle, daytime proposal followed by tea. Arrive at opening for the quietest moment."
         ]
+      },
+      {
+        "h2": "7. Original proposal ideas in Paris",
+        "p": [
+          "The place matters, but so does the way you ask. These are the ideas I suggest most often:"
+        ],
+        "list": [
+          "The souvenir photo trick: I wait on the spot like any tourist, you ask me to take a picture of you both with your phone, and the moment I hand it back is the signal. Your partner won't suspect a thing.",
+          "At sunrise on the Bir-Hakeim bridge, before the tourists arrive: Paris just for the two of you.",
+          "In the evening, when the Eiffel Tower sparkles for five minutes at the start of every hour.",
+          "A decorated proposal: candles, flowers, a carpet or the big \"MARRY ME\" letters, set up just before you arrive.",
+          "A walk to a place that means something to you both, with the question at the end of the path."
+        ]
+      },
+      {
+        "h2": "8. Having your Paris proposal organised for you",
+        "p": [
+          "Want nothing left to chance? I take care of both the photos and the setting. We plan everything by message: the spot, the time, the signal, and the decoration if you want one.",
+          "The proposal + decoration package (2 hours, lights, candles, carpet) starts at €690. For a simpler proposal, the 30-minute express package starts at €150, and all photos are delivered within 24 hours."
+        ]
       }
     ],
     "tips": [
@@ -129,12 +149,13 @@
         "Off as fiancés"
       ]
     },
-    "coverAlt": "Couple embracing under the arches of the Bir-Hakeim bridge at night"
+    "coverAlt": "Couple embracing under the arches of the Bir-Hakeim bridge at night",
+    "seoTitle": "Where to Propose in Paris: 6 Spots and Original Ideas"
   },
   "fr": {
     "title": "Où faire sa demande en mariage à Paris : 6 lieux",
     "short": "Le guide honnête d'une photographe de demandes à Paris : où les Parisiens disent oui, à quelle heure y aller, et pourquoi j'évite le Trocadéro.",
-    "desc": "Où faire sa demande en mariage à Paris sans la foule : Bir-Hakeim, allée des Cygnes, Palais-Royal et plus. Les conseils d'une photographe de demandes.",
+    "desc": "Où faire sa demande en mariage à Paris sans la foule : 6 lieux, des idées originales, les bons horaires et la décoration. Conseils d'une photographe.",
     "intro": [
       "Tous les guides vous envoient au Trocadéro. J'y ai photographié des demandes, et je vais être honnête : ce n'est pas là que j'enverrais quelqu'un que j'aime. Voici d'abord mon expérience, puis les six lieux que les Parisiens choisissent vraiment : la tour Eiffel sans le cirque, la Seine, des jardins cachés et un plan B pour la pluie."
     ],
@@ -232,6 +253,26 @@
           "Une cour verdoyante au pied de Montmartre, avec des roses, des arbres et un petit salon de thé. On se croirait dans une maison de campagne cachée en pleine ville, et la plupart des visiteurs de Paris n'en ont jamais entendu parler.",
           "Parfait pour une demande douce, en journée, suivie d'un thé. Arrivez à l'ouverture pour le moment le plus calme."
         ]
+      },
+      {
+        "h2": "7. Idées pour une demande originale à Paris",
+        "p": [
+          "Le lieu compte, mais la façon de poser la question compte autant. Voici les idées que je propose le plus souvent :"
+        ],
+        "list": [
+          "Le prétexte de la photo souvenir : j'attends sur place comme une simple touriste, vous me demandez de vous prendre en photo avec votre téléphone, et le moment où je vous le rends est le signal. Votre moitié ne se doute de rien.",
+          "Au lever du soleil sur le pont de Bir-Hakeim, avant l'arrivée des touristes : Paris rien que pour vous deux.",
+          "Le soir, au moment où la tour Eiffel scintille, cinq minutes au début de chaque heure.",
+          "Une demande décorée : bougies, fleurs, tapis ou grandes lettres « MARRY ME », installés juste avant votre arrivée.",
+          "Une balade jusqu'à un lieu qui compte pour vous deux, avec la question à la fin du chemin."
+        ]
+      },
+      {
+        "h2": "8. Faire organiser sa demande en mariage à Paris",
+        "p": [
+          "Vous ne voulez rien laisser au hasard ? Je m'occupe à la fois des photos et de la mise en scène. On prépare tout par message : le lieu, l'heure, le signal, et la décoration si vous en voulez une.",
+          "La formule demande + décoration (2 h, lumières, bougies, tapis) commence à 690 €. Pour une demande plus simple, la formule express de 30 minutes commence à 150 €, et toutes les photos sont livrées en 24 h."
+        ]
       }
     ],
     "tips": [
@@ -248,12 +289,13 @@
         "Repartis fiancés"
       ]
     },
-    "coverAlt": "Couple enlacé sous les arches du pont de Bir-Hakeim, la nuit"
+    "coverAlt": "Couple enlacé sous les arches du pont de Bir-Hakeim, la nuit",
+    "seoTitle": "Demande en mariage à Paris : 6 lieux et idées originales"
   },
   "ar": {
     "title": "أفضل أماكن طلب الزواج في باريس: 6 أماكن",
     "short": "دليل صادق من مصوّرة طلبات زواج في باريس: أين يقول الباريسيون «نعم»، متى تذهبون، ولماذا أتجنّب تروكاديرو.",
-    "desc": "أين تطلبون الزواج في باريس بعيداً عن الزحام: جسر بير حكيم، ممشى البجع، القصر الملكي وغيرها. نصائح صادقة من مصوّرة طلبات زواج.",
+    "desc": "أين تطلبون الزواج في باريس بعيداً عن الزحام: 6 أماكن، أفكار مميّزة، أفضل التوقيتات والديكور. نصائح صادقة من مصوّرة طلبات زواج.",
     "intro": [
       "كل الأدلة السياحية ترسلكم إلى تروكاديرو. صوّرت هناك طلبات زواج، وسأكون صريحة معكم: ليس المكان الذي أنصح به من أحب. إليكم أولاً تجربتي، ثم الأماكن الستة التي يختارها الباريسيون فعلاً: برج إيفل بلا زحام، ضفاف السين، حدائق مخفية وخطة بديلة في حال المطر."
     ],
@@ -351,6 +393,26 @@
           "ساحة خضراء عند سفح مونمارتر، فيها ورود وأشجار وصالون شاي صغير. تشعرون وكأنكم في بيت ريفي مخبّأ وسط المدينة، ومعظم زوار باريس لم يسمعوا به قط.",
           "مثالية لطلب هادئ في النهار يتبعه كوب شاي. تعالوا عند الافتتاح لأهدأ لحظة."
         ]
+      },
+      {
+        "h2": "7. أفكار لطلب زواج مميّز في باريس",
+        "p": [
+          "المكان مهمّ، لكن طريقة طرح السؤال مهمّة بالقدر نفسه. هذه هي الأفكار التي أقترحها أكثر من غيرها:"
+        ],
+        "list": [
+          "حيلة الصورة التذكارية: أنتظر في المكان كأي سائحة، تطلبون مني التقاط صورة لكما بهاتفكم، ولحظة إعادتي الهاتف هي الإشارة. لن يشكّ شريككم في شيء.",
+          "عند شروق الشمس على جسر بير حكيم، قبل وصول السياح: باريس لكما وحدكما.",
+          "في المساء، حين يتلألأ برج إيفل لمدة خمس دقائق في بداية كل ساعة.",
+          "طلب زواج مع ديكور: شموع، زهور، سجادة أو حروف «MARRY ME» الكبيرة، تُجهَّز قبل وصولكم مباشرة.",
+          "نزهة إلى مكان له معنى في قصتكما، والسؤال في نهاية الطريق."
+        ]
+      },
+      {
+        "h2": "8. تنظيم طلب الزواج في باريس",
+        "p": [
+          "لا تريدون ترك أي شيء للصدفة؟ أهتمّ بالصور وبالتجهيز معاً. نحضّر كل شيء عبر الرسائل: المكان، التوقيت، الإشارة، والديكور إن أردتم.",
+          "تبدأ باقة طلب الزواج مع الديكور (ساعتان، أضواء، شموع، سجادة) من 690 €. ولطلب أبسط، تبدأ الباقة السريعة لمدة 30 دقيقة من 150 €، وتُسلَّم كل الصور خلال 24 ساعة."
+        ]
       }
     ],
     "tips": [
@@ -367,6 +429,7 @@
         "غادرا خطيبين"
       ]
     },
-    "coverAlt": "زوجان يتعانقان تحت أقواس جسر بير حكيم ليلاً"
+    "coverAlt": "زوجان يتعانقان تحت أقواس جسر بير حكيم ليلاً",
+    "seoTitle": "أين تطلبون الزواج في باريس: 6 أماكن وأفكار مميّزة"
   }
 }
