@@ -1,0 +1,215 @@
+{
+  "key": "valentines-day-couple-photo-shoot-paris",
+  "date": "2026-12-01",
+  "updated": "2026-12-01",
+  "category": "stories",
+  "service": "couple",
+  "session": "s-couple",
+  "cover": "https://amrzoqmnkfnewujbeqdn.supabase.co/storage/v1/object/public/photos/1793480534720-k6ap2p.webp",
+  "slug": {
+    "fr": "seance-photo-couple-saint-valentin-paris",
+    "en": "valentines-day-couple-photo-shoot-paris",
+    "ar": "valentines-day-couple-photo-shoot-paris"
+  },
+  "fr": {
+    "title": "Séance photo couple pour la Saint-Valentin à Paris",
+    "short": "Une balade complice dans Paris pour fêter votre amour à la Saint-Valentin.",
+    "desc": "Célébrez la Saint-Valentin à Paris avec une séance photo de couple naturelle et complice dans les plus beaux décors de la capitale.",
+    "coverAlt": "Couple enlacé souriant lors d'une séance photo d'hiver à Paris",
+    "intro": [
+      "La Saint-Valentin est souvent associée aux dîners au restaurant ou aux fleurs, mais partager une expérience à deux laisse un souvenir bien plus durable. Se promener dans Paris, prendre le temps de se regarder et immortaliser votre complicité est une belle façon de célébrer le 14 février.",
+      "Que vous soyez Parisiens ou en voyage pour quelques jours dans la capitale de l'amour, je vous accompagne pour une balade photographique douce, vivante et sans poses artificielles."
+    ],
+    "sections": [
+      {
+        "h2": "1. Pourquoi s'offrir un shooting photo pour la Saint-Valentin ?",
+        "p": [
+          "Au fil des mois, on prend des dizaines de selfies rapides avec son téléphone, mais on a rarement de vraies belles images à deux, prises dans un cadre soigné avec une lumière travaillée.",
+          "Une séance photo de couple pour la Saint-Valentin est avant tout une parenthèse pour vous. C'est l'occasion de vous retrouver, de vous promener main dans la main et de célébrer votre lien. Le résultat, ce sont des photographies soignées que vous garderez précieusement au fil des années."
+        ]
+      },
+      {
+        "h2": "2. Les plus beaux lieux parisiens en plein mois de février",
+        "p": [
+          "Paris en février possède un charme intime tout particulier. Moins envahie par la foule estivale, la ville offre un décor paisible et élégant. Voici quelques-uns de mes endroits favoris pour une séance en amoureux :"
+        ],
+        "list": [
+          "Le square du Vert-Galant : tout au bout de l'île de la Cité, au bord de l'eau, pour une atmosphère romantique et intemporelle au cœur de Paris.",
+          "Le jardin du Palais-Royal : ses colonnes de Buren graphiques et ses allées calmes entourées d'arcades historiques parfaites pour s'abriter si le temps est frais.",
+          "Le pont de Bir-Hakeim et l'allée des Cygnes : pour une vue ouverte sur la tour Eiffel, avec une belle perspective architecturale métallique.",
+          "L'avenue de Camoëns : un escalier pittoresque et un balcon discret offrant un point de vue emblématique sur les toits et la Dame de fer."
+        ],
+        "after": [
+          "J'évite volontairement l'esplanade du Trocadéro, souvent saturée de monde, afin de vous garantir un moment serein et des arrière-plans épurés."
+        ]
+      },
+      {
+        "h2": "3. L'ambiance hivernale : la lumière douce et le style de saison",
+        "p": [
+          "Beaucoup de couples hésitent à faire des photos en hiver par peur du froid ou du ciel gris. Pourtant, la lumière hivernale est l'une des plus flatteuses en photographie de portrait. Le soleil, plus bas sur l'horizon, crée une lumière douce et tamisée tout au long de la journée, sans ombres dures sur les visages.",
+          "L'hiver permet aussi un style vestimentaire très élégant. Un beau manteau en laine bien coupé, une écharpe douce, des textures chaudes apportent beaucoup de relief et de modernité aux images. Et si l'air est un peu frais, c'est l'occasion parfaite de vous serrer l'un contre l'autre, ce qui donne toujours des clichés tendres et spontanés."
+        ]
+      },
+      {
+        "h2": "4. Déroulement de la séance et tarif en toute transparence",
+        "p": [
+          "Si vous n'êtes jamais passés devant un objectif professionnel, rassurez-vous : la quasi-totalité des couples que je photographie n'ont aucune expérience. Mon rôle est de vous guider tout en douceur, sans jamais vous figer dans des postures inconfortables.",
+          "Nous marchons, nous échangeons, je vous invite à interagir ensemble pendant que je capture vos rires, vos regards et vos gestes spontanés. La formule pour une séance couple dure 1 h 30 et coûte 250 €. Elle comprend au moins 25 photos retouchées en haute définition, livrées sur une galerie privée en ligne protégée par mot de passe."
+        ]
+      },
+      {
+        "h2": "5. Offrir la séance sous la forme d'un bon cadeau",
+        "p": [
+          "Si vous souhaitez surprendre votre moitié le jour de la Saint-Valentin sans bloquer la date immédiatement, vous pouvez lui offrir la séance sous forme de bon cadeau.",
+          "Je prépare un bon personnalisé en format PDF avec vos prénoms et un petit mot doux. Le bon est valable pendant 12 mois, ce qui vous laisse toute liberté de programmer la séance en février ou plus tard au printemps. Le règlement se fait simplement par PayPal et je vous envoie le bon par e-mail sous 24 h."
+        ]
+      }
+    ],
+    "tips": [
+      "Harmonisez vos tenues avec des tons naturels comme le beige, le marine, le camel ou le bordeaux, en évitant les logos visibles.",
+      "Privilégiez le tout début de matinée pour profiter du calme absolu des rues parisiennes.",
+      "Prévoyez des gants chauds et un manteau dans lequel vous vous sentez à la fois chic et à l'aise.",
+      "Finissez la séance par un arrêt dans un café typique pour vous réchauffer autour d'un chocolat chaud."
+    ],
+    "cta": {
+      "title": "Prêts à célébrer votre couple à Paris ?",
+      "text": "Réservez votre séance photo pour la Saint-Valentin ou commandez votre bon cadeau personnalisé en quelques clics.",
+      "btn": "Réserver ma séance couple",
+      "more": "Découvrir la page dédiée aux bons cadeaux"
+    }
+  },
+  "en": {
+    "title": "Valentine's Day Couple Photo Shoot in Paris",
+    "short": "A romantic stroll in Paris to celebrate your love for Valentine's Day.",
+    "desc": "Celebrate Valentine's Day in Paris with a natural, intimate couple photo session set against the most beautiful Parisian backdrops.",
+    "coverAlt": "Smiling couple embracing during a winter photo shoot in Paris",
+    "intro": [
+      "Valentine's Day is often linked to dinner dates and flowers, but sharing an experience together creates a much longer-lasting memory. Walking through Paris, taking time for one another, and capturing your connection is a wonderful way to celebrate February 14th.",
+      "Whether you live in Paris or are visiting for a romantic getaway, I accompany you for a gentle, lively photo walk completely free of stiff or awkward poses."
+    ],
+    "sections": [
+      {
+        "h2": "1. Why choose a photo shoot for Valentine's Day?",
+        "p": [
+          "Throughout the year, we snap dozens of quick phone selfies, but we rarely have truly beautiful pictures together, taken in a lovely setting with flattering light.",
+          "A couple photo session for Valentine's Day is first and foremost a pause just for the two of you. It is a chance to reconnect, walk hand in hand, and honor your bond. The result is a refined collection of photographs that you will cherish for years to come."
+        ]
+      },
+      {
+        "h2": "2. My favorite Parisian locations in February",
+        "p": [
+          "Paris in February has a very special, quiet charm. Far from the busy summer crowds, the city offers peaceful and timeless scenery. Here are some of my favorite spots for a couple session:"
+        ],
+        "list": [
+          "Square du Vert-Galant: at the tip of Ile de la Cite, right by the water, offering a romantic and serene atmosphere in the heart of Paris.",
+          "Palais-Royal gardens: distinctive Buren columns and quiet tree-lined paths framed by historic arcades that offer shelter if the breeze picks up.",
+          "Pont de Bir-Hakeim and Allee des Cygnes: for an open perspective of the Eiffel Tower alongside iconic steel architecture.",
+          "Avenue de Camoens: a picturesque stone staircase and quiet balcony overlooking classic Parisian rooftops and the Eiffel Tower."
+        ],
+        "after": [
+          "I deliberately avoid the Trocadero esplanade, which is often crowded, to ensure you enjoy a relaxed atmosphere with uncluttered backgrounds."
+        ]
+      },
+      {
+        "h2": "3. The winter atmosphere: gentle light and seasonal styling",
+        "p": [
+          "Many couples hesitate to plan outdoor photos in winter because of the cold or gray skies. Yet winter light is among the softest and most flattering for portrait photography. The sun stays lower, creating an even, diffused glow all day without harsh facial shadows.",
+          "Winter also allows for very stylish outfits. A well-tailored wool coat, an elegant scarf, and warm textures add depth to your photos. And if the weather feels chilly, it is the perfect reason to cuddle close, which naturally leads to warm, authentic moments."
+        ]
+      },
+      {
+        "h2": "4. How the session works and transparent pricing",
+        "p": [
+          "If you have never stood in front of a professional camera, do not worry: most couples I work with have never done a photo shoot before. My role is to guide you gently, without ever forcing you into rigid postures.",
+          "We walk, chat, and I encourage you to focus on each other while I capture genuine smiles, glances, and gestures. The couple session lasts 1 h 30 and costs 250 €. It includes at least 25 high-resolution edited photos delivered via a private, password-protected online gallery."
+        ]
+      },
+      {
+        "h2": "5. Offering the session as a gift voucher",
+        "p": [
+          "If you want to surprise your partner on Valentine's Day without locking in a date right away, you can offer the session as a gift voucher.",
+          "I create a customized PDF voucher featuring your names and a personal message. It is valid for 12 months, giving you total flexibility to book the session in February or later during spring. Payment is handled easily via PayPal, and I send the voucher by email within 24 hours."
+        ]
+      }
+    ],
+    "tips": [
+      "Coordinate your outfits using neutral tones like camel, navy, beige, or deep burgundy, avoiding visible logos.",
+      "Opt for an early morning shoot to enjoy the quietest streets and softest morning light.",
+      "Bring warm gloves and a stylish coat you feel comfortable and confident wearing.",
+      "Conclude your walk with a warm drink at a traditional Parisian cafe to warm up."
+    ],
+    "cta": {
+      "title": "Ready to celebrate your love in Paris?",
+      "text": "Book your Valentine's Day couple photo shoot or order your personalized gift voucher in just a few clicks.",
+      "btn": "Book your couple session",
+      "more": "View the gift voucher page"
+    }
+  },
+  "ar": {
+    "title": "جلسة تصوير للأزواج في عيد الحب في باريس",
+    "short": "نزهة رومانسية في باريس للاحتفال بحبكما بمناسبة عيد الحب.",
+    "desc": "احتفلوا بعيد الحب في باريس مع جلسة تصوير عفوية ولطيفة للأزواج في أجمل شوارع وحدائق العاصمة الفرنسية.",
+    "coverAlt": "زوجان مبتسمان يتعانقان خلال جلسة تصوير شتوية في باريس",
+    "intro": [
+      "غالبا ما يرتبط عيد الحب بالعشاء في المطاعم أو بباقات الزهور، لكن مشاركة تجربة مشتركة تترك ذكرى تدوم لفترة أطول بكثير. التجول في باريس وأخذ الوقت لعيش اللحظة وتوثيق المشاعر الجميلة بينكما هي طريقة رائعة للاحتفال بهذه المناسبة.",
+      "سواء كنتم تقيمون في باريس أو تزورون المدينة في رحلة رومانسية قصيرة، أرافقكم في نزهة تصويرية دافئة وعفوية بعيدة عن الوضعيات المصطنعة."
+    ],
+    "sections": [
+      {
+        "h2": "1. لماذا تختارون جلسة تصوير بمناسبة عيد الحب؟",
+        "p": [
+          "على مدار الأشهر، نلتقط العديد من الصور السريعة بالهاتف، لكن نادرا ما نمتلك صورا مشتركة راقية ملتقطة في إطار جميل وإضاءة احترافية.",
+          "جلسة تصوير الأزواج في عيد الحب هي قبل كل شيء فرصة للاستمتاع بوقتكما معا. إنها مناسبة للتجول يدا بيد والاحتفال برباطكما. والنتيجة هي مجموعة صور أنيقة تحتفظون بها لسنوات طويلة."
+        ]
+      },
+      {
+        "h2": "2. أجمل الأماكن الباريسية للتصوير في شهر فبراير",
+        "p": [
+          "تتميز باريس في شهر فبراير بسحر هادئ وخاص. فبعيدا عن زحام الصيف، توفر المدينة خلفيات هادئة وأنيقة. إليكم بعض أماكني المفضلة لتصوير الأزواج:"
+        ],
+        "list": [
+          "حديقة فير غالان: في أقصى جزيرة المدينة بجوار نهر السين مباشرة، لأجواء رومانسية وهادئة في قلب باريس التاريخي.",
+          "حدائق القصر الملكي: بأعمدتها الشهيرة وممراتها الهادئة المحاطة بالأروقة القديمة التي توفر حماية مريحة إذا كان الطقس باردا.",
+          "جسر بئر حكيم وممشى البجع: للاستمتاع بإطلالة مميزة ومفتوحة على برج إيفل مع هندسة معمارية حديدية رائعة.",
+          "شارع كاموان: درج حجري جميل وشرفة هادئة تطل على أسطح المنازل الباريسية وبرج إيفل."
+        ],
+        "after": [
+          "أتجنب تماما ساحة تروكاديرو بسبب شدة الازدحام، وذلك لضمان أجواء هادئة وخلفيات نقية لصوركم."
+        ]
+      },
+      {
+        "h2": "3. أجواء الشتاء: إضاءة ناعمة وأناقة دافئة",
+        "p": [
+          "يتردد العديد من الأزواج في التقاط الصور في الهواء الطلق شتاء خوفا من البرد أو السحب. ومع ذلك، تعد الإضاءة الشتوية من أجمل الإضاءات لتصوير البورتريه، حيث تكون الشمس منخفضة في الأفق، مما يعطي ضوءا ناعما بدون ظلال قاسية على الوجوه.",
+          "كما يتيح الشتاء اختيار ملابس راقية جدا. فالمعطف الصوفي الأنيق والوشاح الناعم يضفيان عمقا ودفئا على الصور. وإن كان الجو باردا قليلا، فهذه فرصة مثالية للتقارب، مما يمنح صورا طبيعية وتلقائية."
+        ]
+      },
+      {
+        "h2": "4. تفاصيل الجلسة والأسعار بكل وضوح",
+        "p": [
+          "إذا كانت هذه أول تجربة لكم أمام عدسة احترافية، فلا داعي للقلق إطلاقا؛ فمعظم الأزواج الذين أصورهم يمرون بهذه التجربة للمرة الأولى. دوري هو توجيهكم بلطف وبساطة ودون فرض حركات مصطنعة.",
+          "نتحدث ونتمشى بهدوء، وأشجعكم على التفاعل الطبيعي مع بعضكم لالتقاط الابتكارات والنظرات الصادقة. تبلغ مدة جلسة الأزواج ساعة ونصف بسعر 250 يورو، وتشمل 25 صورة معدلة بعناية وبدقة عالية على معرض خاص عبر الإنترنت ومحمي بكلمة سر."
+        ]
+      },
+      {
+        "h2": "5. تقديم الجلسة كقسيمة هدية",
+        "p": [
+          "إذا كنتم ترغبون في مفاجأة شريككم في يوم عيد الحب دون تحديد الموعد فورا، يمكنكم تقديم الجلسة على شكل قسيمة هدية.",
+          "أقوم بإعداد قسيمة مخصصة بصيغة بي دي إف تتضمن أسماءكم ورسالة قصيرة. القسيمة صالحة لمدة 12 شهرا، مما يمنحكم حرية اختيار موعد الجلسة في الشتاء أو في الربيع. يتم الدفع بسهولة عبر بايبال وأرسل لكم القسيمة عبر البريد الإلكتروني خلال 24 ساعة."
+        ]
+      }
+    ],
+    "tips": [
+      "قوموا بتنسيق ألوان الملابس باختيار درجات طبيعية مثل البيج والكحلي والرمادي مع تجنب الشعارات الكبيرة.",
+      "يفضل اختيار الصباح الباكر للاستمتاع بهدوء شوارع باريس وخلوها من المارة.",
+      "ارتدوا معطفا دافئا ومريحا يشعركم بالأناقة والراحة في آن واحد.",
+      "اختتموا الجلسة بالجلوس في مقهى باريسي دافئ لتناول مشروب ساخن معا."
+    ],
+    "cta": {
+      "title": "هل ترغبون في توثيق حبكم في باريس؟",
+      "text": "احجزوا جلسة التصوير الخاصة بكم لعيد الحب أو اطلبوا قسيمة الهدية المخصصة في بضع نقرات.",
+      "btn": "حجز جلسة تصوير للأزواج",
+      "more": "زيارة صفحة قسائم الهدايا"
+    }
+  }
+}
