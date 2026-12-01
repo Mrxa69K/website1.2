@@ -1,7 +1,7 @@
 // Called by the order form (js/shop.js) for every real request: keeps the lead in Supabase
 // (table "leads") and alerts Melissa on Telegram with reply and status buttons.
 // Answers 503 when Telegram is not configured, so the form does not count it as delivered.
-const { tg, sb, hasDb, isEmail, langCode, leadText, leadButtons } = require('./_lib');
+const { tg, sb, hasDb, isEmail, langCode, leadText, leadButtons, dispatch } = require('./_lib');
 
 const recent = new Map(); // ip -> [timestamps], simple flood guard per instance
 const cut = (s, n) => String(s == null ? '' : s).replace(/\r/g, '').trim().slice(0, n);
@@ -48,6 +48,11 @@ module.exports = async (req, res) => {
   if (lead.id) {
     try { await sb(`leads?id=eq.${lead.id}`, { method: 'PATCH', body: JSON.stringify({ tg_message_id: sent.result.message_id }), headers: { Prefer: 'return=minimal' } }); }
     catch (e) { console.error('lead: save message id', e.message); }
+  }
+  // the GitHub Action writes a reply draft in the client's language (about a minute later)
+  if (lead.id) {
+    try { if (!(await dispatch({ action: 'reply', id: lead.id }))) console.error('lead: reply draft not started'); }
+    catch (e) { console.error('lead: reply draft', e.message); }
   }
   console.log('lead: alert sent', lead.id ? 'and saved' : '(not saved)');
   res.status(200).json({ ok: true });

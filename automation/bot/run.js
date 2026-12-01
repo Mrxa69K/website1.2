@@ -6,8 +6,13 @@
 //   publish : copy the article to main, rebuild, push, tell Bing (IndexNow), send the live link
 //   discard : delete the draft
 //   check   : ask Google Search Console whether articles are indexed (daily schedule, or /google)
+//   reply   : write a reply draft for a client request (started by api/lead.js), or rewrite it
+//   caption : Instagram captions FR/EN/AR, hashtags and story text for a photo sent to the bot
+//   report  : Monday report (requests, Google results, opportunities, next key date)
+//   season  : seasonal campaign kit (daily schedule on the first day, or /campagne)
 // Needs secrets: GEMINI_API_KEY (free) or ANTHROPIC_API_KEY, TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID. GH_TOKEN is the workflow token.
-// Optional: GOOGLE_SERVICE_ACCOUNT (the JSON key of a Google Cloud service account added as a user in Search Console).
+// Optional: GOOGLE_SERVICE_ACCOUNT (the JSON key of a Google Cloud service account added as a user in Search Console),
+// SUPABASE_SECRET_KEY (client requests, for reply drafts, the Monday report and campaigns).
 
 const fs = require('fs');
 const crypto = require('crypto');
@@ -53,7 +58,7 @@ function parseJson(text) {
   return JSON.parse(text.slice(a, b + 1));
 }
 
-async function gemini(system, user, maxTokens) {
+async function gemini(system, user, maxTokens, images = []) {
   // free models are sometimes busy: try each model, with one short retry, until one answers
   let last = '';
   for (const model of GEMINI_MODELS) {
@@ -62,7 +67,7 @@ async function gemini(system, user, maxTokens) {
         method: 'POST', headers: { 'content-type': 'application/json', 'x-goog-api-key': process.env.GEMINI_API_KEY },
         body: JSON.stringify({
           systemInstruction: { parts: [{ text: system }] },
-          contents: [{ role: 'user', parts: [{ text: user }] }],
+          contents: [{ role: 'user', parts: [...images.map(i => ({ inline_data: { mime_type: i.mime, data: i.data } })), { text: user }] }],
           generationConfig: { maxOutputTokens: Math.max(maxTokens, 8192), responseMimeType: 'application/json', temperature: 0.7 },
         }),
       });
@@ -82,12 +87,12 @@ async function gemini(system, user, maxTokens) {
   throw new Error('Gemini: ' + last.slice(0, 160));
 }
 
-async function claude(system, user, maxTokens = 16000) {
-  if (USE_GEMINI) return gemini(system, user, maxTokens);
+async function claude(system, user, maxTokens = 16000, images = []) {
+  if (USE_GEMINI) return gemini(system, user, maxTokens, images);
   const r = await fetch('https://api.anthropic.com/v1/messages', {
     method: 'POST',
     headers: { 'x-api-key': process.env.ANTHROPIC_API_KEY, 'anthropic-version': '2023-06-01', 'content-type': 'application/json' },
-    body: JSON.stringify({ model: MODEL, max_tokens: maxTokens, system, messages: [{ role: 'user', content: user }] }),
+    body: JSON.stringify({ model: MODEL, max_tokens: maxTokens, system, messages: [{ role: 'user', content: [...images.map(i => ({ type: 'image', source: { type: 'base64', media_type: i.mime, data: i.data } })), { type: 'text', text: user }] }] }),
   });
   const j = await r.json();
   if (!r.ok) throw new Error('Claude: ' + ((j.error && j.error.message) || r.status));
@@ -95,9 +100,9 @@ async function claude(system, user, maxTokens = 16000) {
 }
 
 /* ---------- site knowledge ---------- */
-const FACTS = `Melissa Photography Paris (melissaphotographyparis.fr) : Melissa est photographe à Paris et dans tout l'ouest parisien (Hauts-de-Seine, de Boulogne à Versailles). Elle photographie les demandes en mariage, les mariages (dont les mariages religieux et orientaux, en tant que photographe femme), les séances couple et portrait, les concerts et événements, et le sport (jiu-jitsu brésilien). Elle parle français, anglais et arabe. Photo uniquement, pas de vidéo, prix doux.
+const FACTS = `Melissa Photography Paris (melissaphotographyparis.fr) : Melissa est photographe à Paris et dans tout l'ouest parisien (Hauts-de-Seine, de Boulogne à Versailles). Elle photographie les demandes en mariage, les mariages (dont les mariages religieux et orientaux, en tant que photographe femme), les séances couple et portrait, les concerts et événements, et le sport (jiu-jitsu brésilien). Elle parle français, anglais et arabe. Photo, avec vidéo montée en option pour certains mariages ; prix doux.
 Lieux préférés pour les demandes : pont de Bir-Hakeim, allée des Cygnes, avenue de Camoëns, square du Vert-Galant, Palais-Royal. Elle évite le Trocadéro pour les demandes (trop de monde), sans parler d'incident.
-Concerts déjà photographiés : Fever 333 et Owen au Lollapalooza Paris 2023, Celia Maqam, Kader, Chemsou Freeklane, Kamel Aziz (octobre 2026). Toujours sans flash.
+Concerts déjà photographiés : Fever 333 et Owen au Lollapalooza Paris 2023, Celia Maqam, Kader Tarhanine, Chemsou Freeklane, Kamel Aziz (octobre 2026), Kader Japonais au Zénith de Paris et Numidia Lezoul (novembre 2026), l'hommage de Jamel Reffes à Ahmed Zergui au 360 Music Factory avec Cultur'all Massalia (novembre 2026). Toujours sans flash.
 Tarifs : demande express 30 min 150 € (10 photos) ou 200 € (20+ photos), livrées en 24 h ; demande 1 h dès 290 € (20+ photos, livrées en 24 h) ; demande + décoration dès 690 € ; portrait dès 150 € ; séance couple dès 250 € (1 h 30, 25+ photos) ; mariage à la mairie dès 250 € pour 2 h (jusqu'à 400 € selon la durée) ; demi-journée 500 € ; journée complète 750 € ; concert ou événement dès 300 € (2 h, 60+ photos) ; sport dès 100 €. Galerie privée en ligne.
 Avis : 5,0 sur Airbnb (12 avis) et 5,0 sur Google.
 Bon cadeau : toutes les séances peuvent être offertes (couple, portrait, demande en mariage, mariage, concert, sport) ou un montant libre ; bon personnalisé en PDF avec le prénom, un message et un code, valable 12 mois, paiement par PayPal, réponse sous 24 h. Page : /fr/offrir-une-seance-photo-paris/ (anglais : /gift-photo-session-paris/).
@@ -439,14 +444,194 @@ async function check({ all }) {
   if (msg) await say(msg);
 }
 
+/* ---------- client requests: reply drafts ---------- */
+const L = require(path.join(SITE_DIR, 'api', '_lib.js'));
+const C = require(path.join(SITE_DIR, 'api', '_campaigns.js'));
+const needDb = () => { if (!L.hasDb()) throw new Error('il manque le secret SUPABASE_SECRET_KEY dans GitHub'); };
+const LANG_NAME = { fr: 'français', en: 'anglais', ar: 'arabe' };
+
+const REPLY_SYSTEM = `Tu es Melissa, photographe à Paris (Melissa Photography Paris). Tu rédiges la réponse à une demande reçue sur ton site ; Melissa la relira puis l'enverra elle-même. ${FACTS}
+Façon de travailler : tout s'organise par message (WhatsApp ou e-mail), jamais d'appel ni de rendez-vous. Pour réserver, un acompte se règle par PayPal : Melissa envoie le lien quand le client confirme. Pour une demande en mariage, sa méthode : on choisit le lieu ensemble ; elle attend sur place comme une touriste ; la personne qui fait la demande lui demande de prendre une photo avec son téléphone, et le moment où elle lui rend le téléphone est le signal ; ensuite une courte séance couple. Les photos des demandes sont livrées en 24 h.
+Règles :
+1. Écris dans la langue demandée (fr : vouvoiement ; en : naturel et chaleureux ; ar : arabe standard simple).
+2. Court : 80 à 170 mots. Paragraphes séparés par une ligne vide. Pas d'emoji, pas de markdown, jamais de tiret cadratin ni demi-cadratin.
+3. Commence par « Bonjour Prénom, » (en anglais « Hi Name, », en arabe « مرحباً Name، »). Termine par une formule courte puis « Melissa » seul sur la dernière ligne.
+4. Remercie, puis réponds précisément à ce que la personne a écrit dans son message, s'il y en a un.
+5. Si une date est demandée, écris que tu es disponible à cette date. Sans date, demande-la.
+6. Donne le prix de la formule demandée et ce qu'elle comprend, uniquement d'après les tarifs ci-dessus. Pas de remise, pas de service qui n'existe pas.
+7. Pose au maximum 3 questions utiles (demande en mariage : est-ce une surprise, le lieu ou une idée de lieu, l'heure ; mariage : lieu et horaires de la journée ; numéro WhatsApp si le contact est un e-mail).
+8. Demande en mariage sans lieu choisi : propose un ou deux lieux (pont de Bir-Hakeim, avenue de Camoëns, Palais-Royal), jamais le Trocadéro.
+9. Bon cadeau : remercie, confirme la séance offerte, explique que tu envoies le lien de paiement PayPal puis le bon en PDF dès réception du paiement.
+10. N'invente rien d'autre : pas d'expérience, de client, de disponibilité ou d'avantage qui ne sont pas écrits ici.
+Réponds uniquement en JSON : {"subject":"objet court de l'e-mail, sans emoji","body":"texte complet du message"}`;
+
+async function reply({ id, comment, previous, kind = 'reply' }) {
+  needDb();
+  const lead = ((await L.sb(`leads?id=eq.${id}&select=*`)) || [])[0];
+  if (!lead) { await say('ℹ️ Je ne retrouve pas cette demande.'); return; }
+  const lc = L.langCode(lead.lang || lead.language);
+  const ch = L.channelOf(lead);
+  const gift = L.giftOf(lead);
+  const facts = [
+    `Langue de la réponse : ${LANG_NAME[lc]}`,
+    `Prénom : ${lead.name}`,
+    `Séance demandée : ${L.sessionOf(lead)}${gift ? ` (bon cadeau pour ${gift.to}${gift.from ? `, de la part de ${gift.from}` : ''})` : ''}`,
+    `Date souhaitée : ${lead.preferred_date ? L.fmtDate(lead.preferred_date) : 'aucune'}`,
+    `Canal de réponse : ${ch.kind === 'email' ? 'e-mail' : ch.kind === 'whatsapp' ? 'WhatsApp' : ch.kind === 'instagram' ? 'Instagram' : 'message'}`,
+    `Message du client : ${lead.message ? String(lead.message).replace(/^🎁 BON CADEAU[^\n]*\n(Message sur le bon : [^\n]*\n)?/, '').trim() || '(aucun)' : '(aucun)'}`,
+  ].join('\n');
+  const user = comment
+    ? `${facts}\n\nBrouillon actuel :\n${previous || '(perdu)'}\n\nConsigne de Melissa pour le modifier : ${comment}\nApplique la consigne, garde le reste, mêmes règles.`
+    : facts;
+  const out = clean(await claude(REPLY_SYSTEM, user, 3000));
+  const body = String(out.body || '').replace(/\*\*/g, '').trim();
+  if (!body) throw new Error('la réponse est vide, réessaie');
+  const warning = kind === 'reply' && lead.preferred_date && !comment ? `Vérifie que tu es libre le ${L.fmtDate(lead.preferred_date)} avant d'envoyer.` : '';
+  await say(L.draftText(lead, kind, { subject: out.subject || '', body, warning }), {
+    reply_markup: L.draftButtons(lead, body),
+    ...(lead.tg_message_id ? { reply_parameters: { message_id: Number(lead.tg_message_id), allow_sending_without_reply: true } } : {}),
+  });
+}
+
+/* ---------- Instagram captions for a photo ---------- */
+const CAPTION_SYSTEM = `Tu écris les textes Instagram de Melissa Photography Paris (@melissa_photography_paris) pour la photo jointe. ${FACTS}
+Règles : décris ce qu'on voit vraiment sur la photo. N'invente aucun nom de personne, d'artiste, de lieu ou d'événement : utilise seulement ceux donnés dans la note de Melissa ; si un lieu n'est pas certain, ne le nomme pas. Jamais de tiret cadratin ni demi-cadratin. Un ou deux emojis au maximum par légende. Ton chaleureux et naturel, pas publicitaire.
+- "fr" : 2 à 4 phrases courtes, puis une invitation douce (réserver via le lien en bio ; en décembre, on peut aussi parler du bon cadeau).
+- "en" : la même idée en anglais, ton décontracté et personnel, à la première personne (Melissa raconte ses histoires en anglais).
+- "ar" : la même idée en arabe standard simple.
+- "hashtags" : 15 hashtags pertinents en minuscules, mélange de génériques (#parisphotographer) et de niche selon le type de photo (demande en mariage, concert, mariage oriental, jiu-jitsu...).
+- "location" : le lieu Instagram à taguer seulement s'il est dans la note ou certain, sinon "".
+- "story" : une phrase courte pour une story, avec un appel à l'action.
+- "alt" : une phrase de texte alternatif en français.
+Réponds uniquement en JSON : {"fr":"...","en":"...","ar":"...","hashtags":["#..."],"location":"...","story":"...","alt":"..."}`;
+
+async function caption({ file_id, note }) {
+  const f = await tg('getFile', { file_id });
+  if (!f.ok) throw new Error('photo introuvable (' + (f.description || '') + ')');
+  if (f.result.file_size > 18e6) throw new Error('photo trop lourde, envoie-la en photo plutôt qu’en fichier');
+  const r = await fetch(`https://api.telegram.org/file/bot${process.env.TELEGRAM_BOT_TOKEN}/${f.result.file_path}`);
+  const data = Buffer.from(await r.arrayBuffer()).toString('base64');
+  const ext = (f.result.file_path.split('.').pop() || 'jpg').toLowerCase();
+  const mime = { png: 'image/png', webp: 'image/webp', heic: 'image/heic', heif: 'image/heif' }[ext] || 'image/jpeg';
+  const out = clean(await claude(CAPTION_SYSTEM, `Note de Melissa : ${note || '(aucune)'}\nDate du jour : ${today()}`, 3000, [{ mime, data }]));
+  const pre = t => `<pre>${escH(t)}</pre>`;
+  const parts = [
+    '📸 <b>Textes Instagram</b> (touche un bloc pour le copier)',
+    `<b>Légende FR</b>\n${pre(out.fr)}`,
+    `<b>Caption EN</b>\n${pre(out.en)}`,
+    `<b>تعليق AR</b>\n${pre(out.ar)}`,
+    `<b>Hashtags</b>\n${pre((out.hashtags || []).join(' '))}`,
+    out.location ? `<b>Lieu à taguer</b> : ${escH(out.location)}` : '',
+    `<b>Story</b>\n${pre(out.story)}`,
+    `<b>Texte alternatif</b> (Paramètres avancés, Accessibilité)\n${pre(out.alt)}`,
+  ].filter(Boolean);
+  let msg = '';
+  for (const b of parts) {
+    if (msg && (msg + '\n\n' + b).length > 3800) { await say(msg); msg = ''; }
+    msg = msg ? msg + '\n\n' + b : b;
+  }
+  if (msg) await say(msg);
+}
+
+/* ---------- Monday report ---------- */
+const dayIso = n => new Date(Date.now() - n * 86400e3).toISOString().slice(0, 10);
+async function gscQuery(token, site, body) {
+  return (await gsc(token, `https://www.googleapis.com/webmasters/v3/sites/${encodeURIComponent(site)}/searchAnalytics/query`, { method: 'POST', body: JSON.stringify(body) })).rows || [];
+}
+const pct = (a, b) => (b ? `${a >= b ? '+' : ''}${Math.round(((a - b) / b) * 100)} %` : (a ? 'nouveau' : '='));
+const shortPage = u => String(u).replace(SITE, '') || '/';
+
+async function report() {
+  const lines = [`📊 <b>Ton bilan de la semaine</b>`];
+  let todo = '';
+  // requests
+  if (L.hasDb()) {
+    const since = new Date(Date.now() - 7 * 86400e3).toISOString();
+    const week = await L.sb(`leads?created_at=gte.${since}&select=id,status`);
+    const waiting = await L.sb('leads?status=eq.new&select=name,session&order=created_at.asc');
+    const booked = await L.sb(`leads?booked_at=gte.${since}&select=id`);
+    const delivered = await L.sb(`leads?delivered_at=gte.${since}&select=id`);
+    lines.push('', `<b>Demandes</b> : ${week.length} nouvelle${week.length > 1 ? 's' : ''} · ${booked.length} réservée${booked.length > 1 ? 's' : ''} · ${delivered.length} livrée${delivered.length > 1 ? 's' : ''}`);
+    if (waiting.length) {
+      lines.push(`En attente de ta réponse : ${waiting.map(w => escH(w.name)).join(', ')}`);
+      todo = `${waiting.length > 1 ? `Réponds aux ${waiting.length} demandes en attente` : 'Réponds à la demande en attente'} : ta réponse est déjà prête sous chaque demande, et chaque heure compte.`;
+    }
+  }
+  // Google
+  try {
+    const token = await googleToken();
+    if (token) {
+      const site = await gscSite(token);
+      const end = dayIso(2), start = dayIso(8), pEnd = dayIso(9), pStart = dayIso(15);
+      const [cur] = await gscQuery(token, site, { startDate: start, endDate: end });
+      const [prev] = await gscQuery(token, site, { startDate: pStart, endDate: pEnd });
+      const c = cur || { clicks: 0, impressions: 0, position: 0 }, pv = prev || { clicks: 0, impressions: 0 };
+      lines.push('', `<b>Google</b> (${start.slice(8)}/${start.slice(5, 7)} au ${end.slice(8)}/${end.slice(5, 7)}) : ${c.clicks} clic${c.clicks > 1 ? 's' : ''} (${pct(c.clicks, pv.clicks)}), ${c.impressions} impressions (${pct(c.impressions, pv.impressions)})`);
+      const top = await gscQuery(token, site, { startDate: start, endDate: end, dimensions: ['query'], rowLimit: 5 });
+      if (top.length) lines.push('Recherches principales :\n' + top.map(r => `• ${escH(r.keys[0])} : position ${r.position.toFixed(0)}, ${r.impressions} impr.${r.clicks ? `, ${r.clicks} clic${r.clicks > 1 ? 's' : ''}` : ''}`).join('\n'));
+      const opp = (await gscQuery(token, site, { startDate: dayIso(30), endDate: end, dimensions: ['query', 'page'], rowLimit: 250 }))
+        .filter(r => r.position >= 7 && r.position <= 20 && r.impressions >= 5).sort((a, b) => b.impressions - a.impressions).slice(0, 3);
+      if (opp.length) {
+        lines.push('', '💡 <b>Presque en première page</b> (30 derniers jours) :\n' + opp.map(r => `• « ${escH(r.keys[0])} » : position ${r.position.toFixed(0)} sur ${escH(shortPage(r.keys[1]))}`).join('\n'));
+        if (!todo) todo = `Ta page ${shortPage(opp[0].keys[1])} est à la position ${opp[0].position.toFixed(0)} pour « ${opp[0].keys[0]} ». Un article de blog sur ce sujet avec un lien vers cette page peut la faire passer en première page : /ecrire ${opp[0].keys[0]}`;
+      }
+    }
+  } catch (e) { console.error('report google', e.message); lines.push('', `Google : pas de données cette fois (${escH(e.message.slice(0, 80))}).`); }
+  // key dates
+  const act = C.active(), nxt = C.next();
+  lines.push('', act ? `📅 <b>En ce moment</b> : ${escH(act.name)}. Tape /campagne pour tes textes prêts à publier.` : `📅 <b>Prochaine date clé</b> : ${escH(nxt.name)}, je t’envoie tes textes le ${C.fmtStart(nxt)}.`);
+  if (!todo) todo = 'Publie un Reel de ta dernière séance avec le lien du site en story : ce sont les deux gestes qui ramènent le plus de visites.';
+  lines.push('', `👉 <b>À faire cette semaine</b> : ${escH(todo)}`);
+  await say(lines.join('\n'));
+}
+
+/* ---------- seasonal campaigns ---------- */
+async function season({ force } = {}) {
+  const camp = force ? (C.active() || C.next()) : C.startingToday();
+  if (!camp) return;
+  const isNow = C.active() && C.active().id === camp.id;
+  const pre = t => `<pre>${escH(t)}</pre>`;
+  const [sm, sd] = camp.start.split('-'), [em, ed] = camp.end.split('-');
+  const head = isNow
+    ? `📅 <b>Campagne ${escH(camp.name)}</b> (du ${Number(sd)}/${sm} au ${Number(ed)}/${em})\nTout est prêt à publier, touche un bloc pour le copier.`
+    : `📅 <b>Prochaine campagne : ${escH(camp.name)}</b>, à partir du ${C.fmtStart(camp)}. Voici déjà les textes.`;
+  await say(head);
+  let markup;
+  if (camp.email) {
+    let count = 0;
+    if (L.hasDb()) {
+      const key = C.keyOf(camp);
+      count = (await L.sb(`leads?email=not.is.null&no_marketing=eq.false&status=in.(booked,delivered)&campaigns_sent=not.cs.{${key}}&select=id`)).length;
+    }
+    const f = camp.email.fr;
+    const preview = f.body('Prénom').split('\n\n').slice(0, 2).join('\n\n');
+    const txt = `📧 <b>E-mail à tes anciens clients</b> (dans leur langue, avec un lien de désinscription)\nObjet : ${escH(f.subject)}\n${pre(preview + '\n…')}\n` +
+      (count ? `${count} client${count > 1 ? 's' : ''} le recevr${count > 1 ? 'ont' : 'a'}.` : 'Aucun ancien client avec e-mail pour l’instant. Ajoute-les avec /client Prénom e-mail, puis tape /campagne.');
+    markup = { inline_keyboard: [[{ text: '👀 M’envoyer un test', callback_data: `camp:test:${camp.id}` }], ...(count && isNow ? [[{ text: `📨 Envoyer à ${count} client${count > 1 ? 's' : ''}`, callback_data: `camp:send:${camp.id}` }]] : [])] };
+    await say(txt, { reply_markup: markup });
+  }
+  await say(`📷 <b>Post Instagram</b>\n${pre(camp.instagram)}\n<b>Story</b>\n${pre(camp.story)}\n📍 <b>Post Google</b> (fiche Google, Ajouter une mise à jour)\n${pre(camp.google)}` + (camp.tip ? `\n💡 ${escH(camp.tip)}` : ''));
+}
+
 /* ---------- main ---------- */
 (async () => {
   let p = {};
   try { p = JSON.parse(process.env.PAYLOAD || '{}') || {}; } catch (e) { p = {}; }
-  // schedules: Monday morning sends ideas, the daily one checks Google
-  const action = p.action || (process.env.SCHEDULE && process.env.SCHEDULE !== '0 8 * * 1' ? 'check' : 'ideas');
+  // schedules: Monday morning sends the report and ideas, the daily one checks Google and key dates
+  const monday = process.env.SCHEDULE === '0 8 * * 1';
+  const action = p.action || (process.env.SCHEDULE && !monday ? 'daily' : 'monday');
   try {
-    if (action === 'ideas') await ideas();
+    if (action === 'monday') {
+      try { await report(); } catch (e) { console.error('report', e.message); }
+      await ideas();
+    } else if (action === 'daily') {
+      try { await season(); } catch (e) { console.error('season', e.message); }
+      await check({});
+    } else if (action === 'ideas') await ideas();
+    else if (action === 'reply') await reply(p);
+    else if (action === 'caption') await caption(p);
+    else if (action === 'report') await report();
+    else if (action === 'season') await season({ force: true });
     else if (action === 'write') await write(p);
     else if (action === 'revise') await revise(p);
     else if (action === 'publish') await publish(p);

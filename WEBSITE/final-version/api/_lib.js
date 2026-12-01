@@ -121,7 +121,117 @@ function leadButtons(l) {
   return { inline_keyboard: rows };
 }
 
+/* ---------- reply drafts (reply, follow-up, anniversary) ----------
+   A draft is a Telegram message Melissa can send in one tap. Everything needed to send it is in
+   the message itself, between two lines of ─, so nothing else has to be stored:
+     ✍️ Réponse pour Sarah · anglais
+     ──────────
+     Objet : ...        (only for e-mail)
+
+     Hi Sarah, ...
+     ──────────
+     Réf : lead/<uuid> · reply
+*/
+const RULE = '──────────';
+const KIND_LABEL = { reply: '✍️ Réponse pour', followup: '🔁 Relance pour', anniv: '💍 Message anniversaire pour' };
+const LANG_LABEL = { fr: 'français', en: 'anglais', ar: 'arabe' };
+
+function channelOf(l) {
+  if (l.email || isEmail(l.contact)) return { kind: 'email', to: l.email || l.contact };
+  const phone = phoneOf(l.contact);
+  if (phone) return { kind: 'whatsapp', phone };
+  const insta = instaOf(l.contact);
+  if (insta) return { kind: 'instagram', insta };
+  return { kind: 'other' };
+}
+
+function draftText(l, kind, { subject, body, warning }) {
+  const lc = langCode(l.lang || l.language);
+  const ch = channelOf(l);
+  const how = ch.kind === 'email' ? `par e-mail à ${ch.to}` : ch.kind === 'whatsapp' ? 'sur WhatsApp' : ch.kind === 'instagram' ? `sur Instagram (@${ch.insta})` : `contact : ${l.contact}`;
+  const lines = [`${KIND_LABEL[kind] || KIND_LABEL.reply} <b>${esc(l.name)}</b> · ${LANG_LABEL[lc]}, ${esc(how)}`];
+  if (warning) lines.push(`⚠️ ${esc(warning)}`);
+  lines.push(RULE);
+  if (ch.kind === 'email' && subject) lines.push(`Objet : ${esc(subject)}`, '');
+  lines.push(esc(body), RULE, 'Pour changer quelque chose, réponds à ce message.', `Réf : lead/${l.id} · ${kind}`);
+  return lines.join('\n');
+}
+
+// reads back { id, kind, subject, body } from the plain text of a draft message
+function parseDraft(text) {
+  const t = String(text || '');
+  const ref = t.match(/Réf\s*:\s*lead\/([0-9a-f-]{36})\s*·\s*(\w+)/);
+  const parts = t.split(RULE);
+  if (!ref || parts.length < 3) return null;
+  let inner = parts[1].replace(/^\n+|\n+$/g, '');
+  let subject = '';
+  const m = inner.match(/^Objet\s*:\s*(.+)\n/);
+  if (m) { subject = m[1].trim(); inner = inner.slice(m[0].length); }
+  return { id: ref[1], kind: ref[2], subject, body: inner.trim() };
+}
+
+function draftButtons(l, body) {
+  const ch = channelOf(l);
+  const rows = [];
+  if (ch.kind === 'email') rows.push([{ text: '📧 Envoyer l’e-mail', callback_data: `send:${l.id}` }]);
+  else if (ch.kind === 'whatsapp') {
+    const url = `https://wa.me/${ch.phone}?text=${encodeURIComponent(body)}`;
+    rows.push([{ text: '💬 Envoyer sur WhatsApp', url: url.length < 2000 ? url : `https://wa.me/${ch.phone}` }]);
+  } else if (ch.kind === 'instagram') rows.push([{ text: '📷 Ouvrir Instagram', url: `https://ig.me/m/${ch.insta}` }]);
+  rows.push([{ text: ch.kind === 'email' ? '✅ Déjà envoyé autrement' : '✅ C’est envoyé', callback_data: `sent:${l.id}` }]);
+  return { inline_keyboard: rows };
+}
+
+// session name without the gift prefix, for messages
+const sessionOf = l => String(l.session || '').replace(/^🎁 Bon cadeau : /, '');
+
+const FOLLOWUP = {
+  fr: l => ({
+    subject: 'Votre projet de séance photo',
+    body: `Bonjour ${l.name},\n\nJe reviens vers vous au sujet de votre demande (${sessionOf(l)}). Est-ce toujours d'actualité ? Si vous avez la moindre question sur le lieu, l'horaire ou la formule, je suis là pour y répondre.\n\nEt si vos plans ont changé, aucun souci, un petit mot me suffit.\n\nBelle journée,\nMelissa`,
+  }),
+  en: l => ({
+    subject: 'Your photo session',
+    body: `Hi ${l.name},\n\nI'm just checking in about your request (${sessionOf(l)}). Is it still happening? If you have any question about the spot, the time or the package, I'm happy to help.\n\nAnd if your plans have changed, no worries at all, a quick word is enough.\n\nHave a lovely day,\nMelissa`,
+  }),
+  ar: l => ({
+    subject: 'جلسة التصوير الخاصة بكم',
+    body: `مرحباً ${l.name}،\n\nأتواصل معكم بخصوص طلبكم (${sessionOf(l)}). هل ما زال المشروع قائماً؟ إذا كان لديكم أي سؤال عن المكان أو التوقيت أو الباقة، فأنا هنا للإجابة.\n\nوإذا تغيّرت خططكم فلا مشكلة أبداً، تكفيني كلمة صغيرة.\n\nيوماً سعيداً،\nميليسا`,
+  }),
+};
+const ANNIV = {
+  fr: l => ({
+    subject: 'Un an déjà',
+    body: `Bonjour ${l.name},\n\nIl y a un an, j'avais la joie de photographier votre demande en mariage. J'espère que tout va bien pour vous deux !\n\nSi vous avez envie de fêter cet anniversaire avec une séance couple à Paris, ou si le mariage approche, je serais ravie de vous retrouver.\n\nBelle journée,\nMelissa`,
+  }),
+  en: l => ({
+    subject: 'One year already',
+    body: `Hi ${l.name},\n\nOne year ago I had the joy of photographing your proposal. I hope you are both doing wonderfully!\n\nIf you'd like to celebrate with a couple session in Paris, or if the wedding is coming up, I would love to see you again.\n\nHave a lovely day,\nMelissa`,
+  }),
+  ar: l => ({
+    subject: 'مرّ عام بالفعل',
+    body: `مرحباً ${l.name}،\n\nقبل عام كان لي شرف تصوير طلب زواجكم. أتمنى أن تكونا بأفضل حال!\n\nإذا رغبتم في الاحتفال بهذه الذكرى بجلسة تصوير للأزواج في باريس، أو إذا اقترب موعد الزفاف، يسعدني أن ألتقي بكم من جديد.\n\nيوماً سعيداً،\nميليسا`,
+  }),
+};
+
+// signed unsubscribe link for marketing e-mails
+const crypto = require('crypto');
+const unsubSig = id => crypto.createHmac('sha256', process.env.TELEGRAM_WEBHOOK_SECRET || 'mpp').update(String(id)).digest('hex').slice(0, 20);
+const unsubUrl = l => `${SITE}/api/unsubscribe/?id=${l.id}&s=${unsubSig(l.id)}&l=${langCode(l.lang || l.language)}`;
+
+// start a job of the GitHub Action "Blog bot" (reply drafts, captions...)
+async function dispatch(payload) {
+  if (!process.env.GITHUB_TOKEN) return false;
+  const r = await fetch('https://api.github.com/repos/Mrxa69K/website1.2/dispatches', {
+    method: 'POST',
+    headers: { Authorization: `Bearer ${process.env.GITHUB_TOKEN}`, Accept: 'application/vnd.github+json', 'User-Agent': 'melissa-blog-bot', 'Content-Type': 'application/json' },
+    body: JSON.stringify({ event_type: 'blog-bot', client_payload: payload }),
+  });
+  return r.status === 204;
+}
+
 module.exports = {
   SITE, REVIEW_URL, INSTA, tg, sb, hasDb, esc, isEmail, langCode, phoneOf, instaOf,
   STATUS, CODES, STAMP, ASK_REVIEW, leadText, leadButtons, giftOf, voucherCode,
+  RULE, channelOf, draftText, parseDraft, draftButtons, sessionOf, FOLLOWUP, ANNIV, unsubSig, unsubUrl, dispatch, fmtDate,
 };

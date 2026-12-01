@@ -1,13 +1,13 @@
 # Telegram blog assistant. Started by the Telegram bot (api/telegram.js on Vercel, through a
 # repository_dispatch "blog-bot") or every Monday morning for the weekly ideas.
 # Secrets needed (Settings > Secrets and variables > Actions): GEMINI_API_KEY (free) or ANTHROPIC_API_KEY, TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID
-# Optional: GOOGLE_SERVICE_ACCOUNT (Search Console sitemap + indexing check)
+# Optional: GOOGLE_SERVICE_ACCOUNT (Search Console sitemap + indexing check), SUPABASE_SECRET_KEY (client requests: reply drafts, report, campaigns)
 name: Blog bot
 
 on:
   schedule:
-    - cron: '0 8 * * 1'   # Monday 9:00 Paris (winter time): article ideas
-    - cron: '23 9 * * *'  # every day 10:23 Paris: is Google indexing the new articles?
+    - cron: '0 8 * * 1'   # Monday 9:00 Paris (winter time): weekly report + article ideas
+    - cron: '23 9 * * *'  # every day 10:23 Paris: seasonal campaign kit on key dates + Google indexing check
   workflow_dispatch:
   repository_dispatch:
     types: [blog-bot]
@@ -43,4 +43,5 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           GOOGLE_SERVICE_ACCOUNT: ${{ secrets.GOOGLE_SERVICE_ACCOUNT }}
+          SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
           GH_TOKEN: ${{ github.token }}

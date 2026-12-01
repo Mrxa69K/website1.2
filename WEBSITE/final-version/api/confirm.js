@@ -10,14 +10,14 @@ const recent = new Map(); // ip -> [timestamps], simple flood guard per instance
 
 const T = {
   en: {
-    subject: 'Your request is received ✨ Melissa Photography Paris',
+    subject: 'Your request is received · Melissa Photography Paris',
     hi: n => `Hi ${n},`,
     thanks: 'Thank you for your request, I am so happy you thought of me!',
     recap: 'Your request',
     session: 'Session', date: 'Date', toPick: 'to pick together',
     next: 'I will reply personally within 24 hours with my availability and a few questions to plan everything perfectly.',
     meanwhile: 'In the meantime, you can see more of my work and read what other couples say:',
-    reviews: '★ Read my 5.0 reviews', insta: 'See my work on Instagram',
+    reviews: 'Read my 5.0 reviews', insta: 'See my work on Instagram',
     giftFor: 'Gift voucher for',
     giftNext: 'I will reply personally within 24 hours with the PayPal payment link, then send you the gift voucher as a PDF as soon as the payment arrives.',
     sign: 'Speak soon!', foot: 'Paris · French, English, Arabic',
@@ -25,14 +25,14 @@ const T = {
     dir: 'ltr', reviewsPath: '/reviews/',
   },
   fr: {
-    subject: 'Votre demande est bien reçue ✨ Melissa Photography Paris',
+    subject: 'Votre demande est bien reçue · Melissa Photography Paris',
     hi: n => `Bonjour ${n},`,
     thanks: 'Merci pour votre demande, je suis ravie que vous ayez pensé à moi !',
     recap: 'Votre demande',
     session: 'Séance', date: 'Date', toPick: 'à choisir ensemble',
     next: 'Je vous réponds personnellement sous 24 h avec mes disponibilités et quelques questions pour tout préparer.',
     meanwhile: 'En attendant, vous pouvez voir mon travail et lire ce que disent les autres couples :',
-    reviews: '★ Lire mes avis 5,0', insta: 'Voir mon travail sur Instagram',
+    reviews: 'Lire mes avis 5,0', insta: 'Voir mon travail sur Instagram',
     giftFor: 'Bon cadeau pour',
     giftNext: 'Je vous réponds personnellement sous 24 h avec le lien de paiement PayPal, puis je vous envoie le bon cadeau en PDF dès réception du paiement.',
     sign: 'À très vite !', foot: 'Paris · français, anglais, arabe',
@@ -40,14 +40,14 @@ const T = {
     dir: 'ltr', reviewsPath: '/fr/avis/',
   },
   ar: {
-    subject: 'وصل طلبكم ✨ Melissa Photography Paris',
+    subject: 'وصل طلبكم · Melissa Photography Paris',
     hi: n => `مرحباً ${n}،`,
     thanks: 'شكراً على طلبكم، سعيدة جداً لأنكم فكّرتم بي!',
     recap: 'طلبكم',
     session: 'الجلسة', date: 'التاريخ', toPick: 'نختاره معاً',
     next: 'سأردّ عليكم شخصياً خلال 24 ساعة بمواعيدي المتاحة وبعض الأسئلة لتحضير كل شيء.',
     meanwhile: 'في الأثناء، يمكنكم مشاهدة أعمالي وقراءة آراء الأزواج الآخرين:',
-    reviews: '★ آراء عملائي 5.0', insta: 'أعمالي على إنستغرام',
+    reviews: 'آراء عملائي 5.0', insta: 'أعمالي على إنستغرام',
     giftFor: 'قسيمة هدية لـ',
     giftNext: 'سأردّ عليكم شخصياً خلال 24 ساعة برابط الدفع عبر PayPal، ثم أرسل لكم قسيمة الهدية كملف PDF فور وصول الدفع.',
     sign: 'إلى اللقاء قريباً!', foot: 'باريس · العربية والفرنسية والإنجليزية',
@@ -71,7 +71,7 @@ function html(t, { name, session, date, gift }) {
 <tr><td style="padding:0;"><img src="${SITE}/images/email/louvre-couple.jpg" width="600" alt="" style="display:block;width:100%;max-width:600px;height:auto;border:0;"></td></tr>
 <tr><td style="padding:26px 30px 8px;font-family:Georgia,serif;font-size:17px;line-height:1.6;color:#1f3a4d;text-align:${t.dir === 'rtl' ? 'right' : 'left'};">
 <p style="margin:0 0 14px;">${esc(t.hi(name))}</p><p style="margin:0 0 14px;">${esc(t.thanks)}</p></td></tr>
-<tr><td style="padding:0 30px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#fff;border:2px dashed #e58aa2;border-radius:12px;font-family:Arial,sans-serif;">
+<tr><td style="padding:0 30px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-top:2px solid #1f3a4d;border-bottom:2px solid #1f3a4d;font-family:Arial,sans-serif;">
 <tr><td colspan="2" style="padding:14px 18px 4px;font-size:11px;font-weight:bold;letter-spacing:2px;text-transform:uppercase;color:#a83a5a;">${esc(t.recap)}</td></tr>
 ${row(t.session, session)}${gift ? row(t.giftFor, gift) : row(t.date, date || t.toPick)}<tr><td colspan="2" style="height:8px;"></td></tr></table></td></tr>
 <tr><td style="padding:20px 30px 6px;font-family:Georgia,serif;font-size:17px;line-height:1.6;color:#1f3a4d;text-align:${t.dir === 'rtl' ? 'right' : 'left'};">

@@ -12,6 +12,8 @@
 
 const REPO = 'Mrxa69K/website1.2';
 const L = require('./_lib');
+const M = require('./_mail');
+const C = require('./_campaigns');
 
 async function tg(method, body) {
   const r = await fetch(`https://api.telegram.org/bot${process.env.TELEGRAM_BOT_TOKEN}/${method}`, {
@@ -49,6 +51,12 @@ function ideaFrom(text, n) {
 const HELP = [
   'Voici comment je fonctionne :',
   '',
+  '<b>Tes clients</b>',
+  '• Chaque demande du site arrive ici, puis une minute après, une réponse prête dans la langue du client. Touche « Envoyer », ou réponds au brouillon pour le modifier (ex. : « pas dispo le 14, propose le 15 »).',
+  '• 3 jours sans réservation après ta réponse : je te prépare une relance.',
+  '• Envoie-moi une photo (avec un petit mot : lieu, artiste, type de séance) : je t’écris les légendes Instagram FR, EN, AR, les hashtags et la story.',
+  '',
+  '<b>Ton blog</b>',
   '• Chaque lundi, je t’envoie 5 idées d’articles. Touche ✅ sous celles que tu veux.',
   '• J’écris l’article en français, anglais et arabe, puis je t’envoie un aperçu.',
   '• Pour corriger : réponds directement au message de l’aperçu avec ce que tu veux changer.',
@@ -58,7 +66,98 @@ const HELP = [
   '/idees : 5 nouvelles idées maintenant',
   '/ecrire ton sujet : un article sur le sujet de ton choix (ajoute tes notes après le sujet)',
   '/google : vérifier si Google a indexé tes articles récents',
+  '/bilan : ton bilan (demandes, Google, à faire)',
+  '/campagne : tes textes prêts pour la prochaine date clé (Noël, Saint-Valentin...)',
+  '/client Prénom e-mail : ajouter un ancien client (ajoute en ou ar à la fin s’il parle anglais ou arabe)',
 ].join('\n');
+
+const DEFAULT_SUBJECT = { fr: 'Votre demande de séance photo', en: 'Your photo session request', ar: 'طلب جلسة التصوير' };
+
+// a draft was sent (by e-mail here, or by Melissa on WhatsApp/Instagram): the request becomes "Répondu"
+async function markSent(lead, kind) {
+  if (kind === 'reply' && lead.status === 'new') {
+    const rows = await L.sb(`leads?id=eq.${lead.id}`, { method: 'PATCH', body: JSON.stringify({ status: 'replied', replied_at: new Date().toISOString() }) });
+    const l2 = (rows && rows[0]) || lead;
+    if (l2.tg_message_id) await tg('editMessageText', { chat_id: process.env.TELEGRAM_CHAT_ID, message_id: Number(l2.tg_message_id), text: L.leadText(l2), parse_mode: 'HTML', disable_web_page_preview: true, reply_markup: L.leadButtons(l2) });
+  }
+}
+
+// draft buttons: send:<id> (send the e-mail) and sent:<id> (already sent elsewhere)
+async function draftAction(cb, data) {
+  const [act, id] = data.split(':');
+  const d = L.parseDraft(cb.message.text);
+  if (!d || d.id !== id) { await tg('answerCallbackQuery', { callback_query_id: cb.id, text: 'Brouillon illisible, réponds-lui pour le refaire', show_alert: true }); return; }
+  if (!L.hasDb()) { await tg('answerCallbackQuery', { callback_query_id: cb.id, text: 'Base de données pas reliée', show_alert: true }); return; }
+  const lead = ((await L.sb(`leads?id=eq.${id}&select=*`)) || [])[0];
+  if (!lead) { await tg('answerCallbackQuery', { callback_query_id: cb.id, text: 'Demande introuvable' }); return; }
+  const owner = process.env.TELEGRAM_CHAT_ID;
+  if (act === 'send') {
+    const to = lead.email || (L.isEmail(lead.contact) ? lead.contact : '');
+    const lc = L.langCode(lead.lang || lead.language);
+    if (!to) { await tg('answerCallbackQuery', { callback_query_id: cb.id, text: 'Pas d’adresse e-mail pour ce client', show_alert: true }); return; }
+    try {
+      await M.send({ to, subject: d.subject || DEFAULT_SUBJECT[lc], lang: lc, body: d.body, image: d.kind !== 'followup' });
+    } catch (e) {
+      console.error('send draft', e.message);
+      await tg('answerCallbackQuery', { callback_query_id: cb.id, text: 'L’e-mail n’est pas parti : ' + e.message.slice(0, 120), show_alert: true });
+      return;
+    }
+  }
+  await markSent(lead, d.kind);
+  const when = new Date().toLocaleString('fr-FR', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Paris' });
+  await tg('editMessageReplyMarkup', { chat_id: owner, message_id: cb.message.message_id, reply_markup: { inline_keyboard: [[{ text: `✅ Envoyé le ${when}`, callback_data: 'noop' }]] } });
+  await tg('answerCallbackQuery', { callback_query_id: cb.id, text: act === 'send' ? 'E-mail envoyé ✅' : 'Noté ✅' });
+}
+
+// campaign buttons: camp:test:<id> (to Melissa) and camp:send:<id> (to past clients)
+async function campaignAction(cb, data) {
+  const [, act, cid] = data.split(':');
+  const camp = C.byId(cid);
+  const owner = process.env.TELEGRAM_CHAT_ID;
+  if (!camp || !camp.email) { await tg('answerCallbackQuery', { callback_query_id: cb.id, text: 'Campagne introuvable' }); return; }
+  const mail = (l, lc, unsub) => {
+    const t = camp.email[lc] || camp.email.fr;
+    return { subject: t.subject, lang: lc, body: t.body(l.name), button: { label: t.button, url: L.SITE + camp.email.link[lc] }, unsubscribe: unsub };
+  };
+  if (act === 'test') {
+    try { await M.send({ to: process.env.MAIL_USER, ...mail({ name: 'Melissa' }, 'fr', L.SITE + '/') }); }
+    catch (e) { await tg('answerCallbackQuery', { callback_query_id: cb.id, text: 'Test pas envoyé : ' + e.message.slice(0, 120), show_alert: true }); return; }
+    await tg('answerCallbackQuery', { callback_query_id: cb.id, text: 'Test envoyé sur ta boîte mail ✅', show_alert: true });
+    return;
+  }
+  const active = C.active();
+  if (!active || active.id !== cid) { await tg('answerCallbackQuery', { callback_query_id: cb.id, text: 'Cette campagne n’a pas encore commencé', show_alert: true }); return; }
+  const key = C.keyOf(camp);
+  await tg('answerCallbackQuery', { callback_query_id: cb.id, text: 'Envoi en cours…' });
+  await tg('editMessageReplyMarkup', { chat_id: owner, message_id: cb.message.message_id, reply_markup: { inline_keyboard: [] } });
+  const list = await L.sb(`leads?email=not.is.null&no_marketing=eq.false&status=in.(booked,delivered)&campaigns_sent=not.cs.{${key}}&select=*`);
+  let ok = 0; const fails = [];
+  for (const l of list) {
+    const lc = L.langCode(l.lang || l.language);
+    try {
+      await M.send({ to: l.email, ...mail(l, lc, L.unsubUrl(l)) });
+      await L.sb(`leads?id=eq.${l.id}`, { method: 'PATCH', body: JSON.stringify({ campaigns_sent: [...(l.campaigns_sent || []), key] }), headers: { Prefer: 'return=minimal' } });
+      ok++;
+    } catch (e) { fails.push(l.name); console.error('campaign mail', e.message); }
+  }
+  await tg('sendMessage', { chat_id: owner, text: `📨 Campagne ${camp.name} : ${ok} e-mail${ok > 1 ? 's' : ''} envoyé${ok > 1 ? 's' : ''}.` + (fails.length ? `
+Pas partis : ${fails.join(', ')}` : '') });
+}
+
+// /client Prénom e-mail [en|ar] : a past client, for the campaigns (no review request)
+async function addClient(text, say) {
+  const rest = text.replace(/^\/client(@\w+)?/i, '').trim();
+  const email = (rest.match(/[^\s@<>]+@[^\s@<>]+\.[a-z]{2,}/i) || [])[0];
+  const lc = /\b(ar|arabe|arabic)\s*$/i.test(rest) ? 'ar' : /\b(en|anglais|english)\s*$/i.test(rest) ? 'en' : 'fr';
+  const name = rest.replace(email || '', '').replace(/\b(ar|arabe|arabic|en|anglais|english|fr)\s*$/i, '').trim();
+  if (!email || !name) { await say('Écris le prénom puis l’e-mail, par exemple :\n/client Sarah sarah@gmail.com\n(ajoute « en » ou « ar » à la fin si la personne parle anglais ou arabe)'); return; }
+  if (!L.hasDb()) { await say('Base de données pas reliée.'); return; }
+  const dup = await L.sb(`leads?email=eq.${encodeURIComponent(email)}&select=id`);
+  if (dup.length) { await say(`ℹ️ ${email} est déjà dans tes clients.`); return; }
+  const now = new Date().toISOString();
+  await L.sb('leads', { method: 'POST', body: JSON.stringify({ name: name.slice(0, 80), contact: email, email, session: 'Ancien client', lang: lc, language: { fr: 'French', en: 'English', ar: 'Arabic' }[lc], status: 'delivered', delivered_at: now, review_sent_at: now }), headers: { Prefer: 'return=minimal' } });
+  await say(`✅ ${name} (${email}) est ajouté·e à tes anciens clients. Il ou elle recevra tes prochaines campagnes, en ${{ fr: 'français', en: 'anglais', ar: 'arabe' }[lc]}.`);
+}
 
 // status buttons under a client request: lead:<r|b|d|x>:<id>
 async function leadStatus(cb, data) {
@@ -114,6 +213,9 @@ module.exports = async (req, res) => {
       { command: 'idees', description: '5 nouvelles idées d’articles' },
       { command: 'ecrire', description: 'Écrire un article sur un sujet' },
       { command: 'google', description: 'Google a-t-il indexé mes articles ?' },
+      { command: 'bilan', description: 'Mon bilan : demandes, Google, à faire' },
+      { command: 'campagne', description: 'Textes prêts pour la prochaine date clé' },
+      { command: 'client', description: 'Ajouter un ancien client (prénom e-mail)' },
       { command: 'aide', description: 'Comment ça marche' },
     ] });
     res.status(200).json({ connected: !!hook.ok, url, telegram: hook.description || '' });
@@ -144,6 +246,10 @@ module.exports = async (req, res) => {
       const data = String(cb.data || '');
       if (data.startsWith('lead:')) {
         await leadStatus(cb, data);
+      } else if (data.startsWith('send:') || data.startsWith('sent:')) {
+        await draftAction(cb, data);
+      } else if (data.startsWith('camp:')) {
+        await campaignAction(cb, data);
       } else if (data.startsWith('pick:')) {
         const idea = ideaFrom(cb.message.text, data.slice(5));
         await tg('answerCallbackQuery', { callback_query_id: cb.id, text: idea ? 'C’est parti ✍️' : 'Idée introuvable' });
@@ -160,13 +266,28 @@ module.exports = async (req, res) => {
         await tg('editMessageReplyMarkup', { chat_id: OWNER, message_id: cb.message.message_id, reply_markup: { inline_keyboard: [] } });
         await go({ action: 'discard', id: data.slice(5) }, '🗑 Brouillon abandonné.');
       } else {
-        await tg('answerCallbackQuery', { callback_query_id: cb.id });
+        await tg('answerCallbackQuery', { callback_query_id: cb.id }); // "noop" and old buttons
       }
+    } else if (msg && (msg.photo || (msg.document && /^image\//.test(msg.document.mime_type || '')))) {
+      // a photo for Instagram captions (in an album, only the photo carrying the caption is used)
+      if (msg.media_group_id && !msg.caption) { res.status(200).end(); return; }
+      const file_id = msg.photo ? msg.photo[msg.photo.length - 1].file_id : msg.document.file_id;
+      await go({ action: 'caption', file_id, note: String(msg.caption || '').slice(0, 800) }, '📸 Je regarde ta photo, tes textes Instagram arrivent dans une minute…');
     } else if (msg && typeof msg.text === 'string') {
       const text = msg.text.trim();
       const reply = msg.reply_to_message && msg.reply_to_message.text;
       const ref = reply && (reply.match(/Réf\s*:\s*blog\/([a-z0-9]+)/) || [])[1];
-      if (ref && !text.startsWith('/')) {
+      const draft = reply && L.parseDraft(reply);
+      if (draft && !text.startsWith('/')) {
+        await tg('editMessageReplyMarkup', { chat_id: OWNER, message_id: msg.reply_to_message.message_id, reply_markup: { inline_keyboard: [] } });
+        await go({ action: 'reply', id: draft.id, kind: draft.kind, comment: text.slice(0, 1500), previous: (draft.subject ? `Objet : ${draft.subject}\n\n` : '') + draft.body.slice(0, 3000) }, '✏️ Bien noté, je réécris la réponse.');
+      } else if (/^\/bilan\b/i.test(text)) {
+        await go({ action: 'report' }, '📊 Je prépare ton bilan…');
+      } else if (/^\/campagnes?\b/i.test(text)) {
+        await go({ action: 'season' }, '📅 Je prépare tes textes…');
+      } else if (/^\/client\b/i.test(text)) {
+        await addClient(text, say);
+      } else if (ref && !text.startsWith('/')) {
         // the old version can no longer be published by mistake: the corrected draft comes with new buttons
         await tg('editMessageReplyMarkup', { chat_id: OWNER, message_id: msg.reply_to_message.message_id, reply_markup: { inline_keyboard: [] } });
         await go({ action: 'revise', id: ref, comment: text.slice(0, 2000) }, '✏️ Bien noté, je corrige et je te renvoie l’aperçu.');
@@ -182,9 +303,9 @@ module.exports = async (req, res) => {
           await go({ action: 'write', title: title.trim().slice(0, 160), notes: notes.join(' ').trim().slice(0, 2000) }, `✍️ J’écris « ${title.trim().slice(0, 80)} ». Je t’envoie l’aperçu dans quelques minutes.`);
         }
       } else if (/^\/(start|aide|help)\b/i.test(text)) {
-        await say(HELP);
+        await tg('sendMessage', { chat_id: OWNER, text: HELP, parse_mode: 'HTML' });
       } else {
-        await say('Pour corriger un brouillon, réponds directement à son message (appui long, puis « Répondre »).\nSinon : /idees, /ecrire ton sujet ou /google.');
+        await say('Pour modifier un brouillon, réponds directement à son message (appui long, puis « Répondre »).\nSinon : /bilan, /campagne, /idees, /ecrire ton sujet, /google, ou envoie-moi une photo.');
       }
     }
   } catch (e) {
