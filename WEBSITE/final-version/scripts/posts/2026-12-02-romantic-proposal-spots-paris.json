@@ -1,0 +1,266 @@
+{
+  "key": "romantic-proposal-spots-paris",
+  "date": "2026-12-02",
+  "updated": "2026-12-02",
+  "category": "places",
+  "service": "proposal",
+  "session": "s-prop",
+  "cover": "https://amrzoqmnkfnewujbeqdn.supabase.co/storage/v1/object/public/photos/1793479770806-vy1gwc.webp",
+  "slug": {
+    "fr": "endroits-romantiques-demande-mariage-paris",
+    "en": "romantic-proposal-spots-paris",
+    "ar": "romantic-proposal-spots-paris"
+  },
+  "fr": {
+    "title": "Les endroits les plus romantiques pour une demande à Paris",
+    "short": "Découvrez les plus beaux lieux de Paris pour déclarer votre flamme et réussir votre demande en mariage surprise.",
+    "desc": "Sélection des endroits les plus romantiques de Paris pour votre demande en mariage : ponts, jardins et points de vue intimes.",
+    "coverAlt": "Une demande en mariage romantique devant la tour Eiffel à Paris",
+    "intro": [
+      "Paris est la capitale du romantisme par excellence. Organiser une demande en mariage dans la ville lumière est le rêve de nombreux couples venu du monde entier ou résidant en Île-de-France.",
+      "Le choix de l'emplacement détermine une grande partie de l'atmosphère de votre déclaration. En tant que photographe spécialisée dans les demandes en mariage à Paris, je vous livre mes endroits préférés pour poser genou à terre et créer des souvenirs inoubliables."
+    ],
+    "sections": [
+      {
+        "h2": "1. Le pont de Bir-Hakeim et l'allée des Cygnes",
+        "p": [
+          "Le pont de Bir-Hakeim est un lieu emblématique de la capitale. Son architecture métallique élégante avec sa colonnade offre un cadre graphique parfait pour des photos de couple. Il offre surtout une vue directe et dégagée sur la tour Eiffel.",
+          "Juste sous le pont se trouve l'accès à l'allée des Cygnes. Cette promenade arborée posée sur la Seine permet de s'éloigner un peu de la circulation. C'est l'endroit parfait si vous souhaitez combiner une vue imprenable et une atmosphère plus paisible pour votre demande."
+        ],
+        "place": {
+          "addr": "Pont de Bir-Hakeim, 75015 Paris",
+          "q": "Pont de Bir-Hakeim Paris"
+        }
+      },
+      {
+        "h2": "2. L'avenue de Camoëns pour une vue intime",
+        "p": [
+          "L'avenue de Camoëns est une petite voie sans issue située dans le 16e arrondissement. Moins connue du grand public que d'autres esplanades, elle possède un charme fou avec ses bâtiments haussmanniens et son grand escalier en pierre.",
+          "Au bout de l'avenue, la perspective sur la tour Eiffel est spectaculaire. C'est un point de vue très élégant qui permet d'organiser une surprise en toute discrétion, particulièrement tôt le matin."
+        ],
+        "place": {
+          "addr": "Avenue de Camoëns, 75116 Paris",
+          "q": "Avenue de Camoëns Paris"
+        }
+      },
+      {
+        "h2": "3. Le square du Vert-Galant au bord de la Seine",
+        "p": [
+          "Situé à la pointe de l'île de la Cité, au pied du Pont-Neuf, le square du Vert-Galant est un véritable cocon de verdure entouré par l'eau. C'est l'un des espaces les plus poétiques du centre de Paris.",
+          "S'installer au bout du square face au fleuve donne le sentiment d'être seuls au monde au cœur de la ville. Les reflets sur la Seine et la présence des saules pleureurs composent un décor naturel idéal pour une demande très romantique."
+        ],
+        "place": {
+          "addr": "1 Square du Vert-Galant, 75001 Paris",
+          "q": "Square du Vert-Galant Paris"
+        }
+      },
+      {
+        "h2": "4. Le domaine du Palais-Royal et ses colonnes",
+        "p": [
+          "Si vous recherchez un cadre élégant, historique et chic, le domaine du Palais-Royal est une option magnifique. Vous y trouverez la fameuse cour d'honneur avec les colonnes de Buren et de magnifiques jardins bordés d'galeries à colonnades.",
+          "Les allées bordées d'arbres et les bancs en pierre apportent une touche de calme raffiné. C'est un décor idéal pour associer des photos d'architecture et des portraits de couple remplis de complicité."
+        ],
+        "place": {
+          "addr": "8 Rue de Montpensier, 75001 Paris",
+          "q": "Domaine national du Palais-Royal Paris"
+        }
+      },
+      {
+        "h2": "5. Les clés pour réussir sa demande en mariage surprise",
+        "p": [
+          "Pour que votre demande se déroule sans stress, l'anticipation est la clé. Il est souvent préférable d'éviter les lieux comme le Trocadéro qui connaissent une très forte affluence tout au long de la journée.",
+          "Le moment de la journée a aussi son importance. Privilégiez les premières lumières du matin pour profiter du calme de la ville, ou le coucher du soleil pour une ambiance dorée et romantique."
+        ],
+        "list": [
+          "Choisir un horaire matinal pour éviter la foule et bénéficier d'une belle lumière.",
+          "Repérer l'itinéraire à l'avance pour arriver sereinement sur le lieu.",
+          "Prévoir une solution de repli en intérieur ou sous un passage couvert en cas de pluie.",
+          "Faire appel à une photographe discrète pour capturer l'émotion de l'instant à votre insu."
+        ],
+        "after": [
+          "Mes formules pour les demandes en mariage vont de 150 € pour une séance express de 30 min (10 photos livrées en 24 h) à 290 € pour 1 h de séance (20+ photos en 24 h), avec des options de décoration sur mesure dès 690 €."
+        ]
+      }
+    ],
+    "tips": [
+      "Optez pour une séance aux premières lueurs du jour pour des photos sans personne en arrière-plan.",
+      "Gardez la bague dans une poche intérieure facile d'accès.",
+      "Pensez à coordonner discrètement vos tenues pour un rendu esthétique harmonieux.",
+      "Laissez la magie opérer sans vous préoccuper de la présence de l'appareil photo."
+    ],
+    "cta": {
+      "title": "Envie d'immortaliser votre demande en mariage à Paris ?",
+      "text": "Je vous aide à planifier la surprise et je capture la magie de cet instant avec discrétion. Galerie privée en ligne et livraison rapide sous 24h.",
+      "btn": "Réserver ma séance demande en mariage",
+      "more": "Découvrez aussi les bons cadeaux à offrir pour une séance photo en couple à Paris."
+    }
+  },
+  "en": {
+    "title": "Most Romantic Spots for a Marriage Proposal in Paris",
+    "short": "Discover the most beautiful spots in Paris to pop the question and capture unforgettable surprise proposal photos.",
+    "desc": "A selection of the most romantic places in Paris for your marriage proposal: iconic bridges, intimate gardens, and quiet views.",
+    "coverAlt": "Romantic marriage proposal in front of the Eiffel Tower in Paris",
+    "intro": [
+      "Paris is known worldwide as the city of love. Planning a marriage proposal in the French capital is a dream for many couples visiting or living in the region.",
+      "Choosing the right location sets the mood for your entire announcement. As a professional photographer specializing in surprise proposals in Paris, I am sharing my favorite locations to drop on one knee and create lasting memories."
+    ],
+    "sections": [
+      {
+        "h2": "1. Bir-Hakeim Bridge and Allée des Cygnes",
+        "p": [
+          "The Bir-Hakeim Bridge is an iconic landmark in Paris. Its steel architecture and elegant colonnade provide a great graphic frame for couple photos. Most importantly, it features an unobstructed view of the Eiffel Tower.",
+          "Right underneath the bridge, you can step onto the Allée des Cygnes. This tree-lined walkway on the Seine River offers a quiet retreat away from traffic, making it ideal to combine iconic views with a peaceful atmosphere."
+        ],
+        "place": {
+          "addr": "Pont de Bir-Hakeim, 75015 Paris",
+          "q": "Pont de Bir-Hakeim Paris"
+        }
+      },
+      {
+        "h2": "2. Avenue de Camoëns for an intimate view",
+        "p": [
+          "Avenue de Camoëns is a small quiet street in the 16th arrondissement. Less crowded than major public plazas, it has immense charm with its Haussmannian buildings and beautiful stone staircase.",
+          "At the end of the street, the view of the Eiffel Tower is breathtaking. It is a stylish location to organize a surprise proposal in complete privacy, especially early in the morning."
+        ],
+        "place": {
+          "addr": "Avenue de Camoëns, 75116 Paris",
+          "q": "Avenue de Camoëns Paris"
+        }
+      },
+      {
+        "h2": "3. Square du Vert-Galant along the Seine",
+        "p": [
+          "Located at the tip of Île de la Cité, at the foot of Pont-Neuf, Square du Vert-Galant is a green haven surrounded by water. It is one of the most romantic spots in central Paris.",
+          "Sitting at the edge of the park facing the river gives you the feeling of being alone in the heart of the city. The reflections on the water and the weeping willows create a perfect natural backdrop for your proposal."
+        ],
+        "place": {
+          "addr": "1 Square du Vert-Galant, 75001 Paris",
+          "q": "Square du Vert-Galant Paris"
+        }
+      },
+      {
+        "h2": "4. Palais-Royal gardens and colonnades",
+        "p": [
+          "If you are looking for an elegant, historical, and chic setting, the Palais-Royal domain is a fantastic choice. It features the famous Cour d'Honneur with the Buren columns and quiet historic gardens.",
+          "Tree-lined paths and stone benches add a refined touch to your photos. It is the perfect backdrop to combine architectural shots with tender couple portraits."
+        ],
+        "place": {
+          "addr": "8 Rue de Montpensier, 75001 Paris",
+          "q": "Domaine national du Palais-Royal Paris"
+        }
+      },
+      {
+        "h2": "5. Essential tips for a successful surprise proposal",
+        "p": [
+          "Good planning is the secret to a stress-free proposal. It is often wiser to avoid spots like Trocadéro, which get extremely crowded throughout the day.",
+          "Timing is also key. Schedule your session during sunrise to enjoy empty streets, or during sunset for golden hour warmth."
+        ],
+        "list": [
+          "Pick an early morning slot to avoid crowds and enjoy soft natural light.",
+          "Check the route in advance so you arrive relaxed at the destination.",
+          "Have a backup plan under covered arcades in case of rain.",
+          "Hire a discrete photographer to capture the emotion without spoiling the surprise."
+        ],
+        "after": [
+          "My proposal photography packages range from 150 € for an express 30 min session (10 photos delivered in 24 hours) to 290 € for 1 hour (20+ photos in 24 hours), with custom decoration setups available from 690 €."
+        ]
+      }
+    ],
+    "tips": [
+      "Plan for sunrise to get photos without tourists in the background.",
+      "Keep the ring box in an easily accessible inner coat pocket.",
+      "Coordinate your outfits subtly for a seamless visual look.",
+      "Focus on each other and let the photographer handle capturing the moment."
+    ],
+    "cta": {
+      "title": "Ready to capture your proposal in Paris?",
+      "text": "I can help you plan the moment and discretely photograph your surprise proposal. Private online gallery with 24-hour fast delivery.",
+      "btn": "Book your proposal session",
+      "more": "Gift vouchers are also available for couple photo shoots in Paris."
+    }
+  },
+  "ar": {
+    "title": "أكثر الأماكن رومانسية لطلب الزواج في باريس",
+    "short": "اكتشف أجمل المواقع في باريس لتقديم عرض الزواج وثق هذه اللحظة الخالدة بالصور.",
+    "desc": "مجموعة من أكثر الأماكن رومانسية في باريس لطلب الزواج: جسور شهيرة، حدائق هادئة وإطلالات مميزة.",
+    "coverAlt": "طلب زواج رومانسي أمام برج إيفل في باريس",
+    "intro": [
+      "تعتبر باريس عاصمة الرومانسية العالمية. والتخطيط لطلب الزواج في عاصمة الأنوار هو حلم لكثير من الثنائيات من مختلف أنحاء العالم.",
+      "اختيار المكان المناسب يحدد طابع هذه اللحظة المميزة. بصفتي مصورة متخصصة في توثيق طلبات الزواج في باريس، أشارككم أماكني المفضلة لتقديم الخاتم وصنع ذكريات لا تُنسى."
+    ],
+    "sections": [
+      {
+        "h2": "1. جسر بئر حكيم وممشى البجع",
+        "p": [
+          "يعتبر جسر بئر حكيم من أشهر المعالم في باريس. يتميز بهندسته المعدنية وأعمدته الأنيقة التي توفر إطاراً رائعاً للصور، إضافة إلى إطلالته المباشرة والواضحة على برج إيفل.",
+          "تحت الجسر مباشرة، يمكنك الوصول إلى ممشى البجع (Allée des Cygnes). هذا الممر المشجر الممتد على نهر السين يتيح لك الابتعاد عن صخب المدينة والتمتع بأجواء هادئة ورومانسية."
+        ],
+        "place": {
+          "addr": "Pont de Bir-Hakeim, 75015 Paris",
+          "q": "Pont de Bir-Hakeim Paris"
+        }
+      },
+      {
+        "h2": "2. شارع كاموان لإطلالة هادئة ومميزة",
+        "p": [
+          "شارع كاموان (Avenue de Camoëns) هو شارع صغير وهادئ في الدائرة السادسة عشرة. يتميز بسلالم حجرية زاهية ومبانٍ كلاسيكية أنيقة.",
+          "في نهاية الشارع، تظهر إطلالة ساحرة ومباشرة على برج إيفل. إنه مكان مثالي لتنظيم مفاجأة بكل خصوصية وسلاسة، خاصة في ساعات الصباح الأولى."
+        ],
+        "place": {
+          "addr": "Avenue de Camoëns, 75116 Paris",
+          "q": "Avenue de Camoëns Paris"
+        }
+      },
+      {
+        "h2": "3. حديقة فير غالون على ضفاف نهر السين",
+        "p": [
+          "تقع حديقة فير غالون (Square du Vert-Galant) في طرف جزيرة سيتي، عند قدم جسر بون نوف. إنها واحة خضراء محاطة بالماء وتعتبر من أكثر الأماكن الشاعرية في وسط باريس.",
+          "الجلوس في نهاية الحديقة أمام النهر يعطي شعوراً بالهدوء التام وسط العاصمة. انعكاس الضوء على الماء وأشجار الصفصاف يخلقان خلفية طبيعية مثالية لطلب الزواج."
+        ],
+        "place": {
+          "addr": "1 Square du Vert-Galant, 75001 Paris",
+          "q": "Square du Vert-Galant Paris"
+        }
+      },
+      {
+        "h2": "4. حدائق وأعمدة الباليه رويال",
+        "p": [
+          "إذا كنت تبحث عن طابع تاريخي وأنيق، فإن نطاق الباليه رويال (Palais-Royal) هو خيار ممتاز. يحتوي على ساحة الأعمدة الشهيرة وحدائق تاريخية هادئة.",
+          "الممرات المشجرة والمقاعد الحجرية تضفي لمسة راقية على الصور. إنه مكان مثالي يجمع بين جمال المعمار والبورتريهات الرومانسية."
+        ],
+        "place": {
+          "addr": "8 Rue de Montpensier, 75001 Paris",
+          "q": "Domaine national du Palais-Royal Paris"
+        }
+      },
+      {
+        "h2": "5. نصائح لضمان نجاح طلب الزواج المفاجئ",
+        "p": [
+          "التخطيط المسبق هو السر لطلب زواج ناجح وبدون توتر. يُفضل تجنب الأماكن المزدحمة جداً مثل ساحة التروكاديرو خلال أوقات الذروة.",
+          "اختيار الوقت المناسب من اليوم مهم جداً. التوقيت الباكر عند الشروق يضمن لك الهدوء وخلفية خالية من المارة، بينما يوفر غروب الشمس إضاءة دافئة ورائعة."
+        ],
+        "list": [
+          "اختر الصباح الباكر لتفادي الازدحام والحصول على إضاءة طبيعية ناعمة.",
+          "تأكد من معرفة الطريق مسبقاً للوصول بهدوء وسلاسة.",
+          "ضع خطة بديلة في مكان مغطى في حال هطول الأمطار.",
+          "استعن بمصورة محترفة لتوثيق المشاعر الصادقة دون إفساد المفاجأة."
+        ],
+        "after": [
+          "تبدأ أسعار جلسات طلب الزواج من 150 يورو للجلسة السريعة مدتها 30 دقيقة (10 صور تُسلم خلال 24 ساعة)، و290 يورو لجلسة مدتها ساعة (20+ صورة تُسلم خلال 24 ساعة)، مع خيارات التزيين الخاص ابتداءً من 690 يورو."
+        ]
+      }
+    ],
+    "tips": [
+      "اختر الصباح الباكر للحصول على صور هادئة بدون ازدحام.",
+      "احتفظ بعبوة الخاتم في جيب داخلي يسهل الوصول إليه.",
+      "نسق الملابس بينكما بشكل متناغم للحصول على صور متناسقة.",
+      "ركز على الشريك واجعل المصورة تتكفل بتوثيق اللحظة."
+    ],
+    "cta": {
+      "title": "هل ترغب في توثيق لحظة طلب الزواج في باريس؟",
+      "text": "أساعدك في التخطيط للمفاجأة وأوثق هذه اللحظة المميزة بكل احترافية وخصوصية. تسليم سريع خلال 24 ساعة عبر معرض إلكتروني خاص.",
+      "btn": "حجز جلسة تصوير طلب الزواج",
+      "more": "تتوفر أيضاً قسائم هدايا لإهداء جلسة تصوير للثنائيات في باريس."
+    }
+  }
+}
