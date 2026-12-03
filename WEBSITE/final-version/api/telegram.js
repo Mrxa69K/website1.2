@@ -14,6 +14,7 @@ const REPO = 'Mrxa69K/website1.2';
 const L = require('./_lib');
 const M = require('./_mail');
 const C = require('./_campaigns');
+const PH = require('./_photos');
 
 async function tg(method, body) {
   const r = await fetch(`https://api.telegram.org/bot${process.env.TELEGRAM_BOT_TOKEN}/${method}`, {
@@ -54,7 +55,8 @@ const HELP = [
   '<b>Tes clients</b>',
   '• Chaque demande du site arrive ici, puis une minute après, une réponse prête dans la langue du client. Touche « Envoyer », ou réponds au brouillon pour le modifier (ex. : « pas dispo le 14, propose le 15 »).',
   '• 3 jours sans réservation après ta réponse : je te prépare une relance.',
-  '• Envoie-moi une photo (avec un petit mot : lieu, artiste, type de séance) : je t’écris les légendes Instagram FR, EN, AR, les hashtags et la story.',
+  '• Envoie-moi tes photos (une ou un album, avec un petit mot : lieu, artiste, type de séance) : je les range dans ta photothèque. Ensuite, un bouton pour écrire un article avec elles, ou pour avoir les légendes Instagram FR, EN, AR.',
+  '• Quand tu choisis une idée d’article, je te montre tes dernières photos : touche celles que tu veux (la première = la couverture), puis ✅.',
   '',
   '<b>Ton blog</b>',
   '• Chaque lundi, je t’envoie 5 idées d’articles. Touche ✅ sous celles que tu veux.',
@@ -250,10 +252,15 @@ module.exports = async (req, res) => {
         await draftAction(cb, data);
       } else if (data.startsWith('camp:')) {
         await campaignAction(cb, data);
+      } else if (data.startsWith('lib:')) {
+        await PH.libAction(cb, data, dispatch);
+      } else if (data.startsWith('pk:')) {
+        await PH.pickerAction(cb, data, dispatch);
       } else if (data.startsWith('pick:')) {
         const idea = ideaFrom(cb.message.text, data.slice(5));
         await tg('answerCallbackQuery', { callback_query_id: cb.id, text: idea ? 'C’est parti ✍️' : 'Idée introuvable' });
-        if (idea) await go({ action: 'write', ...idea }, `✍️ J’écris « ${idea.title} ». Je t’envoie l’aperçu dans quelques minutes.`);
+        // with photos in the library, Melissa first chooses the photos for this article
+        if (idea && !(await PH.showPicker(idea))) await go({ action: 'write', ...idea }, `✍️ J’écris « ${idea.title} ». Je t’envoie l’aperçu dans quelques minutes.`);
       } else if (data === 'more') {
         await tg('answerCallbackQuery', { callback_query_id: cb.id, text: 'Je cherche…' });
         await go({ action: 'ideas' }, '💡 Je cherche 5 autres idées…');
@@ -269,16 +276,23 @@ module.exports = async (req, res) => {
         await tg('answerCallbackQuery', { callback_query_id: cb.id }); // "noop" and old buttons
       }
     } else if (msg && (msg.photo || (msg.document && /^image\//.test(msg.document.mime_type || '')))) {
-      // a photo for Instagram captions (in an album, only the photo carrying the caption is used)
-      if (msg.media_group_id && !msg.caption) { res.status(200).end(); return; }
-      const file_id = msg.photo ? msg.photo[msg.photo.length - 1].file_id : msg.document.file_id;
-      await go({ action: 'caption', file_id, note: String(msg.caption || '').slice(0, 800) }, '📸 Je regarde ta photo, tes textes Instagram arrivent dans une minute…');
+      // every photo goes to the blog photo library; the first of an album asks what to do with it
+      if (!L.hasDb()) {
+        const file_id = msg.photo ? msg.photo[msg.photo.length - 1].file_id : msg.document.file_id;
+        if (!msg.media_group_id || msg.caption) await go({ action: 'caption', file_id, note: String(msg.caption || '').slice(0, 800) }, '📸 Je regarde ta photo, tes textes Instagram arrivent dans une minute…');
+      } else {
+        try { await PH.savePhoto(msg); }
+        catch (e) { console.error('photo library', e.message); await say('❌ Je n’ai pas pu ranger cette photo : ' + e.message.slice(0, 150)); }
+      }
     } else if (msg && typeof msg.text === 'string') {
       const text = msg.text.trim();
       const reply = msg.reply_to_message && msg.reply_to_message.text;
       const ref = reply && (reply.match(/Réf\s*:\s*blog\/([a-z0-9]+)/) || [])[1];
       const draft = reply && L.parseDraft(reply);
-      if (draft && !text.startsWith('/')) {
+      const batch = reply && (reply.match(/Réf\s*:\s*photos\/(\S+)/) || [])[1];
+      if (batch && !text.startsWith('/')) {
+        await PH.writeFromBatch(batch, text, go);
+      } else if (draft && !text.startsWith('/')) {
         await tg('editMessageReplyMarkup', { chat_id: OWNER, message_id: msg.reply_to_message.message_id, reply_markup: { inline_keyboard: [] } });
         await go({ action: 'reply', id: draft.id, kind: draft.kind, comment: text.slice(0, 1500), previous: (draft.subject ? `Objet : ${draft.subject}\n\n` : '') + draft.body.slice(0, 3000) }, '✏️ Bien noté, je réécris la réponse.');
       } else if (/^\/bilan\b/i.test(text)) {
@@ -300,7 +314,8 @@ module.exports = async (req, res) => {
         if (!rest) await say('Écris le sujet juste après la commande, par exemple :\n/ecrire Photos de mariage au parc de Sceaux. Mes notes : …');
         else {
           const [title, ...notes] = rest.split(/\n|Mes notes\s*:/i);
-          await go({ action: 'write', title: title.trim().slice(0, 160), notes: notes.join(' ').trim().slice(0, 2000) }, `✍️ J’écris « ${title.trim().slice(0, 80)} ». Je t’envoie l’aperçu dans quelques minutes.`);
+          const idea = { title: title.trim().replace(/[.\s]+$/, '').slice(0, 160), notes: notes.join(' ').trim().slice(0, 1500) };
+          if (!(await PH.showPicker(idea))) await go({ action: 'write', ...idea }, `✍️ J’écris « ${title.trim().slice(0, 80)} ». Je t’envoie l’aperçu dans quelques minutes.`);
         }
       } else if (/^\/(start|aide|help)\b/i.test(text)) {
         await tg('sendMessage', { chat_id: OWNER, text: HELP, parse_mode: 'HTML' });

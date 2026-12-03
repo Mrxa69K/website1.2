@@ -259,7 +259,60 @@ async function ideas() {
   ] } });
 }
 
-async function write({ title, query, category, notes }) {
+/* ---------- Melissa's own photos (Telegram photo library) ---------- */
+// photos she chose, in her order (the first is the cover), with what the AI needs to see them
+async function chosenPhotos(ids) {
+  if (!ids || !ids.length || !L.hasDb()) return [];
+  const rows = await L.sb(`blog_photos?id=in.(${ids.join(',')})&select=id,url,note`);
+  const ordered = ids.map(id => rows.find(r => r.id === id)).filter(Boolean).slice(0, 10);
+  for (const r of ordered) {
+    const res = await fetch(r.url);
+    r.data = Buffer.from(await res.arrayBuffer()).toString('base64');
+    r.mime = /\.png$/i.test(r.url) ? 'image/png' : /\.webp$/i.test(r.url) ? 'image/webp' : 'image/jpeg';
+  }
+  return ordered;
+}
+
+const PHOTO_PROMPT = n => `\n\nMelissa a choisi ${n} photo${n > 1 ? 's' : ''} pour cet article (jointe${n > 1 ? 's' : ''}, dans l'ordre ; la première est la couverture). Appuie-toi sur ce qu'elles montrent vraiment pour écrire. N'invente aucun nom de personne ni de lieu qui ne soit pas dans les notes. Ajoute au JSON une clé racine "photos" : un tableau dans le même ordre, avec pour chaque photo {"alt":{"fr":"...","en":"...","ar":"..."},"caption":{"fr":"...","en":"...","ar":"..."},"section":n} ; alt = description précise de la photo (une phrase), caption = légende courte et chaleureuse (quelques mots), section = numéro de la section (1 = la première) que la photo illustre le mieux, 0 pour la couverture.`;
+
+// cover + one photo per section where it fits best; the rest goes in a small gallery at the end
+function placePhotos(post, photos, meta) {
+  meta = Array.isArray(meta) ? meta : [];
+  const L3 = ['fr', 'en', 'ar'];
+  const m = i => meta[i] || {};
+  const txt = (o, l, fb) => (o && o[l]) || (o && o.fr) || fb;
+  post.cover = photos[0].url;
+  for (const l of L3) post[l].coverAlt = txt(m(0).alt, l, post[l].coverAlt || post[l].title);
+  const n = (post.fr.sections || []).length;
+  const taken = new Set();
+  const extra = [];
+  photos.slice(1).forEach((ph, k) => {
+    const i = k + 1;
+    let s = Number(m(i).section) - 1;
+    if (!(s >= 0 && s < n) || taken.has(s)) s = [...Array(n).keys()].find(x => !taken.has(x) && !(post.fr.sections[x] || {}).photo);
+    if (s === undefined || s < 0) { extra.push(i); return; }
+    taken.add(s);
+    for (const l of L3) if (post[l].sections && post[l].sections[s]) post[l].sections[s].photo = [ph.url, txt(m(i).alt, l, post[l].title), txt(m(i).caption, l, '')];
+  });
+  if (extra.length) for (const l of L3) post[l].gallery = extra.map(i => [photos[i].url, txt(m(i).alt, l, post[l].title), txt(m(i).caption, l, '')]);
+}
+
+// a correction must never lose the photos: they are taken out before the AI rewrites, then put back
+function takePhotos(t) {
+  const saved = { sections: (t.sections || []).map(x => x.photo || null), gallery: t.gallery || null, coverAlt: t.coverAlt };
+  const bare = { ...t, sections: (t.sections || []).map(({ photo, ...x }) => x) };
+  delete bare.gallery;
+  return { bare, saved };
+}
+function putPhotos(t, saved) {
+  (t.sections || []).forEach((x, i) => { if (saved.sections[i] && !x.photo) x.photo = saved.sections[i]; });
+  const lost = saved.sections.slice((t.sections || []).length).filter(Boolean);
+  const gallery = [...(saved.gallery || []), ...lost];
+  if (gallery.length) t.gallery = gallery;
+  if (saved.coverAlt && !t.coverAlt) t.coverAlt = saved.coverAlt;
+}
+
+async function write({ title, query, category, notes, photos: photoIds }) {
   gitSetup();
   const posts = existingPosts();
   const id = Math.random().toString(36).slice(2, 8);
@@ -272,7 +325,10 @@ async function write({ title, query, category, notes }) {
     'Articles déjà publiés (tu peux citer leur sujet, sans copier) :',
     posts.map(p => `- ${p.fr.title}`).join('\n'),
   ].join('\n');
-  const a = clean(await claude(`Tu es la plume du blog de Melissa Photography Paris. ${FACTS}\n\n${RULES}\n\n${SCHEMA}`, user));
+  const photos = await chosenPhotos(photoIds);
+  const notesOf = photos.map((p, i) => (p.note ? `Note de Melissa sur la photo ${i + 1} : ${p.note}` : '')).filter(Boolean).join('\n');
+  const a = clean(await claude(`Tu es la plume du blog de Melissa Photography Paris. ${FACTS}\n\n${RULES}\n\n${SCHEMA}${photos.length ? PHOTO_PROMPT(photos.length) : ''}`,
+    user + (notesOf ? '\n\n' + notesOf : ''), 16000, photos.map(p => ({ mime: p.mime, data: p.data }))));
   await ensureArabic(a);
   validate(a);
   const taken = new Set(posts.flatMap(p => Object.values(p.slug || {})));
@@ -288,6 +344,10 @@ async function write({ title, query, category, notes }) {
     slug: a.slug, fr: a.fr, en: a.en, ar: a.ar,
   };
   if (alt && !post.en.coverAlt) post.en.coverAlt = alt;
+  if (photos.length) {
+    placePhotos(post, photos, a.photos);
+    try { for (const ph of photos) await L.sb(`blog_photos?id=eq.${ph.id}`, { method: 'PATCH', headers: { Prefer: 'return=minimal' }, body: JSON.stringify({ used_in: [post.key] }) }); } catch (e) { console.error('photos used', e.message); }
+  }
   sh(`git checkout -B blog/${id} origin/main`);
   const file = path.join(POSTS, `${today()}-${a.slug.en.slice(0, 50)}.json`);
   fs.writeFileSync(file, JSON.stringify(post, null, 2) + '\n');
@@ -307,13 +367,15 @@ async function revise({ id, comment }) {
   sh(`git checkout -B blog/${id} origin/blog/${id}`);
   const file = path.join(ROOT, rel);
   const post = JSON.parse(fs.readFileSync(file, 'utf8'));
-  const current = { fr: post.fr, en: post.en, ar: post.ar };
+  const kept = {}, current = {};
+  for (const l of ['fr', 'en', 'ar']) { const { bare, saved } = takePhotos(post[l]); current[l] = bare; kept[l] = saved; }
   const fixed = clean(await claude(
     `Tu es la plume du blog de Melissa Photography Paris. ${FACTS}\n\n${RULES}\nTu reçois un article (JSON avec fr, en, ar) et une correction demandée par Melissa. Applique la correction dans les trois langues, garde tout le reste, et réponds uniquement avec le JSON complet {"fr":{...},"en":{...},"ar":{...}} dans la même structure.`,
     `Correction de Melissa : ${comment}\n\nArticle actuel :\n${JSON.stringify(current)}`));
   for (const l of ['fr', 'en', 'ar']) if (fixed[l] && fixed[l].title) post[l] = fixed[l];
   await ensureArabic(post);
   validate({ ...post });
+  for (const l of ['fr', 'en', 'ar']) putPhotos(post[l], kept[l]);
   post.updated = today();
   fs.writeFileSync(file, JSON.stringify(post, null, 2) + '\n');
   build();

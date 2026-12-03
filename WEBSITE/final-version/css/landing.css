@@ -149,6 +149,8 @@ body.lp { min-height: 100%; }
 .honest .honest-sign { text-align: end; color: var(--rose-ink); font-weight: 700; }
 
 .post-ending { display: flex; justify-content: center; }
+.post-gallery { clear: both; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 22px; margin: 26px 0 8px; }
+.post-gallery .post-print, [dir="rtl"] .post-gallery .post-print { float: none; width: 100%; max-width: none; margin: 0; }
 .post-ending .post-print { float: none; width: min(320px, 70%); margin: 10px auto 0; }
 
 /* scroll reveal: only hidden when JavaScript is running */

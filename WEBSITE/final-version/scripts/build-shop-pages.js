@@ -155,7 +155,7 @@ ${alternates(x => servicePath(s, x))}
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shrikhand&amp;family=Fraunces:ital,opsz,wght,SOFT@0,9..144,400..800,100;1,9..144,400..700,100&amp;family=Caveat:wght@500;700&amp;display=swap">
 ${l === 'ar' ? ARABIC_FONTS + '\n' : ''}<link rel="stylesheet" href="/css/shop.css?v=12">
-<link rel="stylesheet" href="/css/landing.css?v=15">
+<link rel="stylesheet" href="/css/landing.css?v=16">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orestbida/cookieconsent@3.1.0/dist/cookieconsent.css">
 <script>try { localStorage.setItem('shop-lang', '${l}'); } catch (e) {}</script>
 ${jsonld.map(j => `<script type="application/ld+json">${JSON.stringify(j)}</script>`).join('\n')}
@@ -284,7 +284,7 @@ ${alt}
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shrikhand&amp;family=Fraunces:ital,opsz,wght,SOFT@0,9..144,400..800,100;1,9..144,400..700,100&amp;family=Caveat:wght@500;700&amp;display=swap">
 ${l === 'ar' ? ARABIC_FONTS + '\n' : ''}<link rel="stylesheet" href="/css/shop.css?v=12">
-<link rel="stylesheet" href="/css/landing.css?v=15">
+<link rel="stylesheet" href="/css/landing.css?v=16">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orestbida/cookieconsent@3.1.0/dist/cookieconsent.css">
 <script>document.documentElement.classList.add('js'); try { localStorage.setItem('shop-lang', '${l}'); } catch (e) {}</script>
 ${jsonld.map(j => `<script type="application/ld+json">${JSON.stringify(j)}</script>`).join('\n')}
@@ -562,6 +562,9 @@ ${t.tips && t.tips.length ? `      <aside class="lp-card post-tips reveal">
 ${t.tips.map(x => `          <li>${escHTML(x)}</li>`).join('\n')}
         </ul>
       </aside>` : ''}
+${t.gallery && t.gallery.length ? `      <div class="post-gallery reveal">
+${t.gallery.map((g, i) => '        ' + print(g, [-1.6, 1.4, -0.8, 1.9][i % 4], false)).join('\n')}
+      </div>` : ''}
       ${t.ending && t.ending.photo ? `<div class="post-ending reveal">${print(t.ending.photo, -1.5, false)}</div>` : ''}
 ${t.sources && t.sources.length ? `      <aside class="post-sources reveal">
         <h2>${escHTML(u.sources)}</h2>
