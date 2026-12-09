@@ -1,0 +1,21 @@
+# Every morning: review requests, reminders, follow-ups, today's and tomorrow's sessions.
+# (Replaces the Vercel cron.) Secrets: CRON_SECRET (the same value as in Cloudflare Pages).
+name: Daily
+
+on:
+  schedule:
+    - cron: '7 8 * * *'   # 9:07 Paris in winter, 10:07 in summer
+  workflow_dispatch:
+
+jobs:
+  daily:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Call /api/daily
+        env:
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+        run: |
+          code=$(curl -s -o out.json -w "%{http_code}" -X POST -H "Authorization: Bearer $CRON_SECRET" https://www.melissaphotographyparis.fr/api/daily/)
+          cat out.json; echo
+          test "$code" = "200"

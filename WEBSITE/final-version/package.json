@@ -1,8 +1,6 @@
 {
   "name": "melissa-photography-paris",
   "private": true,
-  "description": "Static site; the only dependency is for the /api/confirm email function.",
-  "dependencies": {
-    "nodemailer": "6.9.16"
-  }
+  "description": "Static site on Cloudflare Pages; the API functions (functions/ + api/) need no dependency.",
+  "dependencies": {}
 }

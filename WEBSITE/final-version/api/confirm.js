@@ -1,9 +1,8 @@
 // Sends the client an automatic "I received your request" email, from Melissa's Gmail.
 // Needs two environment variables in Vercel (Settings > Environment Variables):
-//   MAIL_USER          the Gmail address that sends (e.g. melissa.photography.paris@gmail.com)
-//   MAIL_APP_PASSWORD  a Gmail "app password" (16 letters), not the normal password
+//   RESEND_API_KEY     Resend key (see _send.js); MAIL_USER = Melissa's Gmail, where answers go
 // Without them the endpoint does nothing (204), so the site keeps working.
-const nodemailer = require('nodemailer');
+const S = require('./_send');
 
 const SITE = 'https://www.melissaphotographyparis.fr';
 const recent = new Map(); // ip -> [timestamps], simple flood guard per instance
@@ -93,8 +92,8 @@ function text(t, { name, session, date, gift }) {
 module.exports = async (req, res) => {
   if (req.method !== 'POST') { res.status(405).end(); return; }
   const origin = req.headers.origin || '';
-  if (origin && !/^https:\/\/(www\.)?melissaphotographyparis\.fr$/.test(origin) && !/\.vercel\.app$/.test(origin)) { console.log('confirm: blocked origin', origin); res.status(403).end(); return; }
-  if (!process.env.MAIL_USER || !process.env.MAIL_APP_PASSWORD) { res.status(204).end(); return; }
+  if (origin && !/^https:\/\/(www\.)?melissaphotographyparis\.fr$/.test(origin) && !/\.(vercel\.app|pages\.dev)$/.test(origin)) { console.log('confirm: blocked origin', origin); res.status(403).end(); return; }
+  if (!S.ready()) { res.status(204).end(); return; }
 
   const ip = String(req.headers['x-forwarded-for'] || '').split(',')[0].trim() || 'unknown';
   const now = Date.now();
@@ -112,11 +111,8 @@ module.exports = async (req, res) => {
   const data = { name: clean(body.name, 60) || '', session: clean(body.session, 80), date: clean(body.date, 60), gift: clean(body.gift, 60) };
 
   try {
-    const tx = nodemailer.createTransport({ service: 'gmail', auth: { user: process.env.MAIL_USER, pass: process.env.MAIL_APP_PASSWORD } });
-    await tx.sendMail({
-      from: { name: 'Melissa Photography Paris', address: process.env.MAIL_USER },
+    await S.sendMail({
       to: email,
-      replyTo: process.env.MAIL_USER,
       subject: t.subject,
       text: text(t, data),
       html: html(t, data),

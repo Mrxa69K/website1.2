@@ -1,4 +1,4 @@
-# After every change of the site pushed to main: waits for Vercel to put it online, then sends the
+# After every change of the site pushed to main: waits for Cloudflare Pages to put it online, then sends the
 # changed pages to IndexNow (Bing, Yandex...) and the sitemap to Google Search Console.
 # Articles published from Telegram already do this themselves (pushes made by the bot with the
 # workflow token do not start other workflows).
@@ -15,6 +15,7 @@ on:
 permissions:
   contents: read
   statuses: read
+  checks: read
 
 concurrency:
   group: index-on-deploy
@@ -50,19 +51,21 @@ jobs:
             fs.appendFileSync(process.env.GITHUB_OUTPUT, "payload=" + JSON.stringify({ action: "ping", urls }) + "\n");
             fs.appendFileSync(process.env.GITHUB_OUTPUT, "count=" + urls.length + "\n");
           '
-      - name: Wait for Vercel to finish the deployment
+      - name: Wait for Cloudflare Pages to finish the deployment
         if: steps.urls.outputs.count != '0'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           for i in $(seq 1 60); do
-            s=$(gh api repos/${{ github.repository }}/commits/${{ github.sha }}/statuses -q '[.[] | select(.context|test("ercel"))][0].state' 2>/dev/null || true)
-            echo "vercel: ${s:-waiting}"
-            if [ "$s" = "success" ]; then sleep 20; exit 0; fi
-            if [ "$s" = "failure" ] || [ "$s" = "error" ]; then echo "deployment failed, nothing to ping"; exit 1; fi
+            c=$(gh api repos/${{ github.repository }}/commits/${{ github.sha }}/check-runs -q '[.check_runs[] | select(.name|test("Cloudflare|Pages";"i"))][0] | "\(.status) \(.conclusion)"' 2>/dev/null || true)
+            echo "cloudflare: ${c:-waiting}"
+            case "$c" in
+              "completed success") sleep 20; exit 0;;
+              completed*) echo "deployment failed, nothing to ping"; exit 1;;
+            esac
             sleep 10
           done
-          echo "no Vercel status after 10 minutes, pinging anyway"
+          echo "no Cloudflare status after 10 minutes, pinging anyway"
       - name: Tell Bing (IndexNow) and Google
         if: steps.urls.outputs.count != '0'
         run: node automation/bot/run.js

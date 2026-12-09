@@ -9,7 +9,7 @@ const cut = (s, n) => String(s == null ? '' : s).replace(/\r/g, '').trim().slice
 module.exports = async (req, res) => {
   if (req.method !== 'POST') { res.status(405).end(); return; }
   const origin = req.headers.origin || '';
-  if (origin && !/^https:\/\/(www\.)?melissaphotographyparis\.fr$/.test(origin) && !/\.vercel\.app$/.test(origin)) { res.status(403).end(); return; }
+  if (origin && !/^https:\/\/(www\.)?melissaphotographyparis\.fr$/.test(origin) && !/\.(vercel\.app|pages\.dev)$/.test(origin)) { res.status(403).end(); return; }
   if (!process.env.TELEGRAM_BOT_TOKEN || !process.env.TELEGRAM_CHAT_ID) { res.status(503).end(); return; }
 
   const ip = String(req.headers['x-forwarded-for'] || '').split(',')[0].trim() || 'unknown';

@@ -5,7 +5,7 @@
 //   TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID   the blog bot, also used for client alerts
 //   SUPABASE_SECRET_KEY                    Supabase secret key (sb_secret_...) or legacy service_role key
 //   GOOGLE_REVIEW_URL                      optional, the "leave a review" link of the Google profile
-//   MAIL_USER, MAIL_APP_PASSWORD           Gmail, for the review request email
+//   RESEND_API_KEY, MAIL_USER                e-mails (Resend), answers go to MAIL_USER
 
 const SB_URL = 'https://amrzoqmnkfnewujbeqdn.supabase.co';
 const SITE = 'https://www.melissaphotographyparis.fr';

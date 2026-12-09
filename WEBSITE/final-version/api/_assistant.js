@@ -102,8 +102,8 @@ async function run(a, ctx = {}) {
 }
 
 async function chat(text, { forceInvoice = false, dispatch } = {}) {
-  if (!L.hasDb()) { await send('⚠️ Ta base de données n’est pas reliée : ajoute SUPABASE_SECRET_KEY dans Vercel puis redéploie.'); return; }
-  if (!AI.ready()) { await send('⚠️ Pour discuter avec moi, ajoute GEMINI_API_KEY dans Vercel (la même clé que dans GitHub), puis redéploie.'); return; }
+  if (!L.hasDb()) { await send('⚠️ Ta base de données n’est pas reliée : ajoute SUPABASE_SECRET_KEY dans Cloudflare puis redéploie.'); return; }
+  if (!AI.ready()) { await send('⚠️ Pour discuter avec moi, ajoute GEMINI_API_KEY dans Cloudflare (la même clé que dans GitHub), puis redéploie.'); return; }
   await L.tg('sendChatAction', { chat_id: OWNER(), action: 'typing' });
   const [ctx, past] = await Promise.all([B.context(), history()]);
   const msg = forceInvoice ? `Prépare une facture (action "invoice") : ${text}` : text;
@@ -168,7 +168,7 @@ async function action(cb, data, dispatch) {
     }
     await ans('Je prépare le PDF…');
     const ok = await dispatch({ action: 'invoice', no });
-    await send(ok ? `📄 Je fabrique la facture ${no}, elle arrive ici dans une minute.` : '❌ Je n’arrive pas à joindre GitHub. Vérifie le GITHUB_TOKEN dans Vercel.');
+    await send(ok ? `📄 Je fabrique la facture ${no}, elle arrive ici dans une minute.` : '❌ Je n’arrive pas à joindre GitHub. Vérifie le GITHUB_TOKEN dans Cloudflare.');
     return;
   }
   return ans();

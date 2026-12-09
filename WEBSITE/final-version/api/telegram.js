@@ -2,7 +2,7 @@
 // real job (ideas, writing, corrections, publishing) to the GitHub Action "Blog bot", which has
 // all the time it needs. This function just answers fast.
 //
-// Vercel environment variables:
+// Environment variables (Cloudflare Pages > Settings > Variables and secrets):
 //   TELEGRAM_BOT_TOKEN       from @BotFather
 //   TELEGRAM_WEBHOOK_SECRET  any long random string (also used once to connect the bot)
 //   TELEGRAM_CHAT_ID         Melissa's chat id (the bot tells her what it is on the first message)
@@ -247,7 +247,7 @@ module.exports = async (req, res) => {
   const OWNER = String(process.env.TELEGRAM_CHAT_ID || '');
 
   if (!OWNER) {
-    if (chatId) await tg('sendMessage', { chat_id: chatId, text: `Bonjour ! Ton identifiant Telegram est ${chatId}.\nAjoute-le dans Vercel sous le nom TELEGRAM_CHAT_ID (et dans GitHub), puis redéploie le site.` });
+    if (chatId) await tg('sendMessage', { chat_id: chatId, text: `Bonjour ! Ton identifiant Telegram est ${chatId}.\nAjoute-le dans Cloudflare sous le nom TELEGRAM_CHAT_ID (et dans GitHub), puis redéploie le site.` });
     res.status(200).end(); return;
   }
   if (chatId !== OWNER) { res.status(200).end(); return; }
@@ -255,7 +255,7 @@ module.exports = async (req, res) => {
   const say = text => tg('sendMessage', { chat_id: OWNER, text });
   const go = async (payload, okText) => {
     const ok = await dispatch(payload);
-    await say(ok ? okText : '❌ Je n’arrive pas à joindre GitHub. Vérifie le GITHUB_TOKEN dans Vercel.');
+    await say(ok ? okText : '❌ Je n’arrive pas à joindre GitHub. Vérifie le GITHUB_TOKEN dans Cloudflare.');
   };
 
   try {
@@ -313,16 +313,16 @@ module.exports = async (req, res) => {
         await tg('editMessageReplyMarkup', { chat_id: OWNER, message_id: msg.reply_to_message.message_id, reply_markup: { inline_keyboard: [] } });
         await go({ action: 'reply', id: draft.id, kind: draft.kind, comment: text.slice(0, 1500), previous: (draft.subject ? `Objet : ${draft.subject}\n\n` : '') + draft.body.slice(0, 3000) }, '✏️ Bien noté, je réécris la réponse.');
       } else if (/^\/gains?\b/i.test(text)) {
-        if (!L.hasDb()) await say('Base de données pas reliée (SUPABASE_SECRET_KEY dans Vercel).');
+        if (!L.hasDb()) await say('Base de données pas reliée (SUPABASE_SECRET_KEY dans Cloudflare).');
         else await tg('sendMessage', { chat_id: OWNER, text: await B.monthText(B.parseMonth(text.replace(/^\/gains?(@\w+)?/i, ''))), parse_mode: 'HTML' });
       } else if (/^\/(attente|impayes?|du)\b/i.test(text)) {
-        if (!L.hasDb()) await say('Base de données pas reliée (SUPABASE_SECRET_KEY dans Vercel).');
+        if (!L.hasDb()) await say('Base de données pas reliée (SUPABASE_SECRET_KEY dans Cloudflare).');
         else {
           const pend = await B.pendingList();
           await tg('sendMessage', { chat_id: OWNER, parse_mode: 'HTML', text: pend.length ? `⏳ <b>On te doit ${B.eur(pend.reduce((a, p) => a + Number(p.amount), 0))}</b>\n\n` + pend.map(p => `• ${L.esc(p.client)} : ${B.eur(p.amount)}${p.invoice_no ? ` (facture ${p.invoice_no})` : ''}${p.note ? ` · ${L.esc(p.note)}` : ''}`).join('\n') + '\n\nTouche un bouton quand l’argent arrive :' : '✅ Personne ne te doit rien.', reply_markup: pend.length ? await B.pendingButtons() : undefined });
         }
       } else if (/^\/planning\b/i.test(text)) {
-        if (!L.hasDb()) await say('Base de données pas reliée (SUPABASE_SECRET_KEY dans Vercel).');
+        if (!L.hasDb()) await say('Base de données pas reliée (SUPABASE_SECRET_KEY dans Cloudflare).');
         else await tg('sendMessage', { chat_id: OWNER, text: await B.planningText(), parse_mode: 'HTML' });
       } else if (/^\/facture\b/i.test(text)) {
         const rest = text.replace(/^\/facture(@\w+)?/i, '').trim();
@@ -331,7 +331,7 @@ module.exports = async (req, res) => {
       } else if (/^\/note\b/i.test(text)) {
         const rest = text.replace(/^\/note(@\w+)?/i, '').trim();
         if (!rest) await say('Écris ce que je dois retenir juste après, par exemple :\n/note Je ne fais plus de séances avant 8h.');
-        else if (!L.hasDb()) await say('Base de données pas reliée (SUPABASE_SECRET_KEY dans Vercel).');
+        else if (!L.hasDb()) await say('Base de données pas reliée (SUPABASE_SECRET_KEY dans Cloudflare).');
         else { const n = await B.addNote(rest, 'general'); await tg('sendMessage', { chat_id: OWNER, text: '🧠 Retenu.', reply_markup: { inline_keyboard: [[{ text: '↩️ Oublier', callback_data: `biz:undo:n:${n.id}` }]] } }); }
       } else if (/^\/bilan\b/i.test(text)) {
         await go({ action: 'report' }, '📊 Je prépare ton bilan…');

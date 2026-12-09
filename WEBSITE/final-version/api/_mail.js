@@ -1,6 +1,6 @@
 // Shared e-mail look for every message sent to clients (replies, follow-ups, campaigns).
 // Melissa's rule: the colours of the site, no emojis, no coloured boxes.
-const nodemailer = require('nodemailer');
+const S = require('./_send');
 
 const SITE = 'https://www.melissaphotographyparis.fr';
 const INSTA = 'https://www.instagram.com/melissa_photography_paris';
@@ -35,15 +35,11 @@ function text({ body, button, unsubscribe, lang = 'fr' }) {
   return [String(body || '').trim(), button ? `\n${button.label}: ${button.url}` : '', '\nMelissa Photography Paris', SITE, unsubscribe ? `\n${UNSUB[lang] || UNSUB.fr}: ${unsubscribe}` : ''].join('\n');
 }
 
-let tx;
-const ready = () => !!(process.env.MAIL_USER && process.env.MAIL_APP_PASSWORD);
+const ready = () => S.ready();
 async function send({ to, subject, lang, body, button, image, unsubscribe }) {
-  if (!ready()) throw new Error('MAIL_USER / MAIL_APP_PASSWORD manquants dans Vercel');
-  tx = tx || nodemailer.createTransport({ service: 'gmail', auth: { user: process.env.MAIL_USER, pass: process.env.MAIL_APP_PASSWORD } });
   const headers = unsubscribe ? { 'List-Unsubscribe': `<${unsubscribe}>` } : undefined;
-  return tx.sendMail({
-    from: { name: 'Melissa Photography Paris', address: process.env.MAIL_USER },
-    to, replyTo: process.env.MAIL_USER, subject, headers,
+  return S.sendMail({
+    to, subject, headers,
     text: text({ body, button, unsubscribe, lang }), html: html({ lang, body, button, image, unsubscribe }),
   });
 }

@@ -1,0 +1,6 @@
+# Cloudflare Pages settings (the site is already built: plain HTML in this folder).
+# Functions in functions/ use Node.js APIs (Buffer, crypto, process.env): nodejs_compat.
+name = "melissaphotographyparis"
+pages_build_output_dir = "."
+compatibility_date = "2025-09-01"
+compatibility_flags = ["nodejs_compat"]

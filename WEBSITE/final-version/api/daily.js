@@ -1,4 +1,4 @@
-// Runs every morning (Vercel cron, see vercel.json):
+// Runs every morning (GitHub Actions workflow "Daily" calls it with CRON_SECRET):
 //  1. sends the review request e-mail 2 days after a session is marked "Livré" on Telegram
 //  2. reminds Melissa of requests she has not answered yet (more than 8 hours old)
 //  3. follow-ups: 3 days after "Répondu" without "Réservé", a follow-up draft to send in one tap
@@ -27,7 +27,7 @@ async function draft(l, kind, msg) {
 
 module.exports = async (req, res) => {
   const auth = req.headers.authorization || '';
-  if (process.env.CRON_SECRET ? auth !== `Bearer ${process.env.CRON_SECRET}` : !/vercel-cron/i.test(req.headers['user-agent'] || '')) { res.status(401).end(); return; }
+  if (!process.env.CRON_SECRET || auth !== `Bearer ${process.env.CRON_SECRET}`) { res.status(401).end(); return; }
   if (!L.hasDb()) { res.status(200).json({ skipped: 'no database' }); return; }
   const out = { reviews: 0, reminders: 0, followups: 0, anniversaries: 0, sessions: 0, errors: [] };
   const ago = h => new Date(Date.now() - h * 3600e3).toISOString();
