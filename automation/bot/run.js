@@ -7,7 +7,8 @@
 //   discard : delete the draft
 //   check   : ask Google Search Console whether articles are indexed (daily schedule, or /google)
 //   reply   : write a reply draft for a client request (started by api/lead.js), or rewrite it
-//   caption : Instagram captions FR/EN/AR, hashtags and story text for a photo sent to the bot
+//   caption : 3 Instagram captions (story, short, engagement) in FR/EN after a web search for trends
+//   invoice : prints an invoice drafted on Telegram (bot_invoices) to PDF and sends it
 //   report  : Monday report (requests, Google results, opportunities, next key date)
 //   season  : seasonal campaign kit (daily schedule on the first day, or /campagne)
 // Needs secrets: GEMINI_API_KEY (free) or ANTHROPIC_API_KEY, TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID. GH_TOKEN is the workflow token.
@@ -556,16 +557,43 @@ async function reply({ id, comment, previous, kind = 'reply' }) {
 }
 
 /* ---------- Instagram captions for a photo ---------- */
-const CAPTION_SYSTEM = `Tu écris les textes Instagram de Melissa Photography Paris (@melissa_photography_paris) pour la photo jointe. ${FACTS}
-Règles : décris ce qu'on voit vraiment sur la photo. N'invente aucun nom de personne, d'artiste, de lieu ou d'événement : utilise seulement ceux donnés dans la note de Melissa ; si un lieu n'est pas certain, ne le nomme pas. Jamais de tiret cadratin ni demi-cadratin. Un ou deux emojis au maximum par légende. Ton chaleureux et naturel, pas publicitaire.
-- "fr" : 2 à 4 phrases courtes, puis une invitation douce (réserver via le lien en bio ; en décembre, on peut aussi parler du bon cadeau).
-- "en" : la même idée en anglais, ton décontracté et personnel, à la première personne (Melissa raconte ses histoires en anglais).
-- "ar" : la même idée en arabe standard simple.
-- "hashtags" : 15 hashtags pertinents en minuscules, mélange de génériques (#parisphotographer) et de niche selon le type de photo (demande en mariage, concert, mariage oriental, jiu-jitsu...).
-- "location" : le lieu Instagram à taguer seulement s'il est dans la note ou certain, sinon "".
-- "story" : une phrase courte pour une story, avec un appel à l'action.
-- "alt" : une phrase de texte alternatif en français.
-Réponds uniquement en JSON : {"fr":"...","en":"...","ar":"...","hashtags":["#..."],"location":"...","story":"...","alt":"..."}`;
+// 1. a web search (Gemini + Google Search) for what works right now on Instagram for this kind of
+//    photo: hooks, tone, examples from photographers; 2. three captions in different styles,
+//    written like a person telling a story, never a robot describing the picture.
+async function inspiration(note, image) {
+  if (!USE_GEMINI) return '';
+  const q = `Je suis Melissa, photographe à Paris (demandes en mariage, mariages, couples, concerts, jiu-jitsu). Je vais poster sur Instagram la photo jointe. Note : ${note || '(aucune)'}.
+Cherche sur le web ce qui marche en ce moment sur Instagram (${today().slice(0, 4)}) pour ce type de photo : 1) les formats de légende qui engagent le plus chez les photographes (accroche de première ligne, mini-histoire, coulisses, question), 2) les mots-clés que les gens tapent dans la recherche Instagram pour ce sujet, 3) 4 ou 5 exemples courts de très bonnes légendes de photographes ou de comptes inspirants pour une photo similaire (paraphrase-les, ne les copie pas), 4) les tendances ou sons du moment liés à ce sujet si tu en trouves. Réponds en notes brèves (250 mots maximum).`;
+  for (const model of GEMINI_MODELS) {
+    try {
+      const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
+        method: 'POST', headers: { 'content-type': 'application/json', 'x-goog-api-key': process.env.GEMINI_API_KEY },
+        body: JSON.stringify({
+          contents: [{ role: 'user', parts: [...(image ? [{ inline_data: { mime_type: image.mime, data: image.data } }] : []), { text: q }] }],
+          tools: [{ google_search: {} }],
+          generationConfig: { maxOutputTokens: 1500, temperature: 0.7 },
+        }),
+      });
+      const j = await r.json().catch(() => ({}));
+      const c = (j.candidates || [])[0];
+      const text = ((c && c.content && c.content.parts) || []).map(p => p.text || '').join('').trim();
+      if (r.ok && text) { console.log('inspiration by', model); return text.slice(0, 2500); }
+      console.error('inspiration', model, (j.error && j.error.message) || r.status);
+    } catch (e) { console.error('inspiration', model, e.message); }
+  }
+  return '';
+}
+
+const CAPTION_SYSTEM = `Tu es la plume Instagram de Melissa Photography Paris (@melissa_photography_paris). Tu écris comme Melissa, une vraie personne qui raconte, pas comme un robot qui décrit une image. ${FACTS}
+Interdit : décrire littéralement la photo (« sur cette photo on voit... », « un couple s'embrasse devant la tour Eiffel »), les formules toutes faites (« moment magique », « souvenir inoubliable », « capturer / immortaliser l'instant », « l'amour est dans l'air », « quand l'amour... »), le ton publicitaire, plus d'un emoji par légende, tout tiret cadratin ou demi-cadratin, inventer un nom, un lieu, une anecdote ou un fait qui n'est pas dans la note de Melissa.
+À faire : une première ligne qui accroche (moins de 120 caractères, c'est tout ce qu'on voit avant « plus »), une émotion, un détail que seule la photographe a remarqué, un ressenti, une coulisse plausible et générale si la note n'en donne pas (sans inventer de faits précis), des phrases courtes et rythmées, un mot-clé que les gens cherchent glissé naturellement (ex. « photographe demande en mariage Paris »). Inspire-toi des notes de tendances fournies, sans copier.
+Écris 3 légendes de styles différents :
+- "histoire" : une mini-histoire ou une coulisse à la première personne (4 à 6 phrases courtes), qui se termine par une invitation douce (lien en bio pour réserver ; en décembre on peut parler du bon cadeau).
+- "courte" : une ou deux lignes percutantes, poétiques ou drôles, qui donnent envie de s'arrêter.
+- "engagement" : une accroche + une question simple qui donne envie de commenter, partager ou enregistrer.
+Chaque légende en français ("fr") et en anglais ("en", ton naturel et personnel, pas une traduction mot à mot).
+Puis : "hashtags" : exactement 5 hashtags (Instagram en autorise 5 maximum depuis décembre 2025), précis et pertinents, en minuscules ; "keywords" : 3 mots-clés de recherche Instagram à mettre dans la légende ou le texte alternatif ; "location" : le lieu à taguer seulement s'il est dans la note ou certain, sinon "" ; "story" : une phrase courte pour une story avec un appel à l'action ; "alt" : une phrase de texte alternatif en français ; "tip" : un conseil de publication concret (format, heure, son, carrousel, collab) adapté à cette photo.
+Réponds uniquement en JSON : {"histoire":{"fr":"...","en":"..."},"courte":{"fr":"...","en":"..."},"engagement":{"fr":"...","en":"..."},"hashtags":["#..."],"keywords":["..."],"location":"...","story":"...","alt":"...","tip":"..."}`;
 
 async function caption({ file_id, note }) {
   const f = await tg('getFile', { file_id });
@@ -575,17 +603,22 @@ async function caption({ file_id, note }) {
   const data = Buffer.from(await r.arrayBuffer()).toString('base64');
   const ext = (f.result.file_path.split('.').pop() || 'jpg').toLowerCase();
   const mime = { png: 'image/png', webp: 'image/webp', heic: 'image/heic', heif: 'image/heif' }[ext] || 'image/jpeg';
-  const out = clean(await claude(CAPTION_SYSTEM, `Note de Melissa : ${note || '(aucune)'}\nDate du jour : ${today()}`, 3000, [{ mime, data }]));
-  const pre = t => `<pre>${escH(t)}</pre>`;
+  const inspo = await inspiration(note, { mime, data }).catch(() => '');
+  const out = clean(await claude(CAPTION_SYSTEM, `Note de Melissa : ${note || '(aucune)'}\nDate du jour : ${today()}\n\nNotes de tendances trouvées sur le web :\n${inspo || '(pas de recherche disponible, appuie-toi sur ce qui marche chez les photographes)'}`, 4000, [{ mime, data }]));
+  const pre = t => `<pre>${escH(String(t || '').replace(/[—–]/g, ','))}</pre>`;
+  const tags = (out.hashtags || []).slice(0, 5).join(' ');
+  const opt = (emoji, name, o) => o ? `${emoji} <b>${name}</b>\n${pre(o.fr)}\n${pre(o.en)}` : '';
   const parts = [
-    '📸 <b>Textes Instagram</b> (touche un bloc pour le copier)',
-    `<b>Légende FR</b>\n${pre(out.fr)}`,
-    `<b>Caption EN</b>\n${pre(out.en)}`,
-    `<b>تعليق AR</b>\n${pre(out.ar)}`,
-    `<b>Hashtags</b>\n${pre((out.hashtags || []).join(' '))}`,
-    out.location ? `<b>Lieu à taguer</b> : ${escH(out.location)}` : '',
+    '📸 <b>3 légendes au choix</b> (touche un bloc pour le copier)',
+    opt('📖', 'Histoire', out.histoire),
+    opt('⚡️', 'Courte', out.courte),
+    opt('💬', 'Engagement', out.engagement),
+    `<b>5 hashtags</b>\n${pre(tags)}`,
+    out.keywords && out.keywords.length ? `🔎 <b>Mots-clés de recherche</b> : ${escH(out.keywords.join(', '))}` : '',
+    out.location ? `📍 <b>Lieu à taguer</b> : ${escH(out.location)}` : '',
     `<b>Story</b>\n${pre(out.story)}`,
     `<b>Texte alternatif</b> (Paramètres avancés, Accessibilité)\n${pre(out.alt)}`,
+    out.tip ? `💡 ${escH(out.tip)}` : '',
   ].filter(Boolean);
   let msg = '';
   for (const b of parts) {
@@ -593,6 +626,40 @@ async function caption({ file_id, note }) {
     msg = msg ? msg + '\n\n' + b : b;
   }
   if (msg) await say(msg);
+}
+
+/* ---------- invoices drafted on Telegram (bot_invoices) -> PDF ---------- */
+async function sendDocument(file, caption, extra = {}) {
+  const fd = new FormData();
+  fd.append('chat_id', process.env.TELEGRAM_CHAT_ID);
+  fd.append('caption', caption.slice(0, 1000));
+  fd.append('parse_mode', 'HTML');
+  for (const [k, v] of Object.entries(extra)) fd.append(k, typeof v === 'string' ? v : JSON.stringify(v));
+  fd.append('document', new Blob([fs.readFileSync(file)], { type: 'application/pdf' }), path.basename(file));
+  const r = await fetch(`https://api.telegram.org/bot${process.env.TELEGRAM_BOT_TOKEN}/sendDocument`, { method: 'POST', body: fd });
+  const j = await r.json().catch(() => ({}));
+  if (!j.ok) throw new Error('Telegram : ' + (j.description || r.status));
+  return j.result;
+}
+
+async function invoice({ no }) {
+  needDb();
+  const inv = ((await L.sb(`bot_invoices?no=eq.${encodeURIComponent(no)}&select=*`)) || [])[0];
+  if (!inv) throw new Error(`facture ${no} introuvable`);
+  const settings = Object.fromEntries(((await L.sb('bot_settings?select=key,value')) || []).map(r => [r.key, r.value]));
+  if (!settings.legal_name || !settings.siren) throw new Error('il manque tes infos (nom, SIREN) dans la table bot_settings');
+  const file = require('./invoice').render(inv, settings, path.join(SITE_DIR, 'images', 'email', 'logo.png'));
+  const total = (inv.items || []).reduce((a, i) => a + (i.qty || 1) * i.unit, 0);
+  const amount = total.toLocaleString('fr-FR', { minimumFractionDigits: total % 1 ? 2 : 0, maximumFractionDigits: 2 });
+  const first = String(inv.client_block || inv.client).split('\n')[0];
+  const email = (String(inv.client_block || '').match(/[^\s@<>]+@[^\s@<>]+\.[a-z]{2,}/i) || [])[0];
+  const doc = await sendDocument(file, `🧾 <b>Facture ${escH(inv.no)}</b> · ${escH(first)} · ${amount} €` + (email ? `\nÀ envoyer à : ${escH(email)}` : ''));
+  await L.sb(`bot_invoices?no=eq.${encodeURIComponent(no)}`, { method: 'PATCH', body: JSON.stringify({ status: 'sent', tg_file_id: doc.document && doc.document.file_id }), headers: { Prefer: 'return=minimal' } });
+  // the money is now expected: it shows in /attente until Melissa taps "a payé"
+  const already = await L.sb(`bot_payments?invoice_no=eq.${encodeURIComponent(no)}&select=id`);
+  if (!already.length) await L.sb('bot_payments', { method: 'POST', body: JSON.stringify({ client: first, amount: total, kind: 'photo', status: 'pending', invoice_no: no, due_on: today(), note: (inv.items[0] && inv.items[0].desc) || '' }), headers: { Prefer: 'return=minimal' } });
+  const label = (inv.items[0] && inv.items[0].desc) || 'ma prestation';
+  await say(`✉️ <b>Message pour l’envoyer</b>\n<pre>${escH(`Bonjour,\n\nVoici ma facture n° ${inv.no} de ${amount} € (${label}). Mes coordonnées bancaires sont indiquées dessus, et je peux aussi vous envoyer un lien PayPal si c'est plus simple.\n\nMerci beaucoup et belle journée,\nMelissa\n${settings.trade_name || 'Melissa Photography Paris'}`)}</pre>\nJe l’ai ajoutée à l’argent qu’on te doit (/attente).`);
 }
 
 /* ---------- Monday report ---------- */
@@ -699,6 +766,7 @@ async function season({ force } = {}) {
     else if (action === 'publish') await publish(p);
     else if (action === 'discard') await discard(p);
     else if (action === 'check') await check(p);
+    else if (action === 'invoice') await invoice(p);
   } catch (e) {
     console.error(e);
     await say('❌ Oups, ça n’a pas marché (' + escH(String(e.message || e).slice(0, 200)) + '). Réessaie, ou regarde l’onglet Actions sur GitHub.');

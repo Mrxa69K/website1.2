@@ -15,6 +15,8 @@ const L = require('./_lib');
 const M = require('./_mail');
 const C = require('./_campaigns');
 const PH = require('./_photos');
+const A = require('./_assistant');
+const B = require('./_biz');
 
 async function tg(method, body) {
   const r = await fetch(`https://api.telegram.org/bot${process.env.TELEGRAM_BOT_TOKEN}/${method}`, {
@@ -52,10 +54,18 @@ function ideaFrom(text, n) {
 const HELP = [
   'Voici comment je fonctionne :',
   '',
+  '<b>Ton assistante business</b>',
+  '• Écris-moi normalement, comme à une associée : « Zoltán m’a payé 150 € en PayPal », « séance samedi 18h45 avec Tonio à Bir-Hakeim », « combien j’ai gagné en novembre ? », « des idées pour avoir plus de mariages ? ». Je connais ton activité, tes prix, tes paiements et ton planning, et je note ce que tu me dis (avec un bouton pour annuler).',
+  '• /gains : ce que tu as gagné ce mois-ci (ou /gains novembre)',
+  '• /attente : l’argent qu’on te doit, avec un bouton quand c’est payé',
+  '• /planning : tes prochaines séances (je te les rappelle aussi la veille)',
+  '• /facture Lucas 130 € Open de Toulouse du 7 novembre : je prépare la facture, puis le PDF arrive ici',
+  '• /note : quelque chose à retenir sur ton activité (un prix, une règle, un contact)',
+  '',
   '<b>Tes clients</b>',
   '• Chaque demande du site arrive ici, puis une minute après, une réponse prête dans la langue du client. Touche « Envoyer », ou réponds au brouillon pour le modifier (ex. : « pas dispo le 14, propose le 15 »).',
   '• 3 jours sans réservation après ta réponse : je te prépare une relance.',
-  '• Envoie-moi tes photos (une ou un album, avec un petit mot : lieu, artiste, type de séance) : je les range dans ta photothèque. Ensuite, un bouton pour écrire un article avec elles, ou pour avoir les légendes Instagram FR, EN, AR.',
+  '• Envoie-moi tes photos (une ou un album, avec un petit mot : lieu, artiste, type de séance) : je les range dans ta photothèque. Ensuite, un bouton pour écrire un article avec elles, ou pour avoir 3 légendes Instagram (histoire, courte, engagement) inspirées de ce qui marche en ce moment, avec 5 hashtags.',
   '• Quand tu choisis une idée d’article, je te montre tes dernières photos : touche celles que tu veux (la première = la couverture), puis ✅.',
   '',
   '<b>Ton blog</b>',
@@ -212,6 +222,11 @@ module.exports = async (req, res) => {
     const url = `https://${req.headers.host}/api/telegram/`;
     const hook = await tg('setWebhook', { url, secret_token: SECRET, allowed_updates: ['message', 'callback_query'] });
     await tg('setMyCommands', { commands: [
+      { command: 'gains', description: 'Ce que j’ai gagné ce mois-ci' },
+      { command: 'attente', description: 'L’argent qu’on me doit' },
+      { command: 'planning', description: 'Mes prochaines séances' },
+      { command: 'facture', description: 'Préparer une facture' },
+      { command: 'note', description: 'Retenir une info sur mon activité' },
       { command: 'idees', description: '5 nouvelles idées d’articles' },
       { command: 'ecrire', description: 'Écrire un article sur un sujet' },
       { command: 'google', description: 'Google a-t-il indexé mes articles ?' },
@@ -246,7 +261,9 @@ module.exports = async (req, res) => {
   try {
     if (cb) {
       const data = String(cb.data || '');
-      if (data.startsWith('lead:')) {
+      if (data.startsWith('biz:')) {
+        await A.action(cb, data, dispatch);
+      } else if (data.startsWith('lead:')) {
         await leadStatus(cb, data);
       } else if (data.startsWith('send:') || data.startsWith('sent:')) {
         await draftAction(cb, data);
@@ -279,7 +296,7 @@ module.exports = async (req, res) => {
       // every photo goes to the blog photo library; the first of an album asks what to do with it
       if (!L.hasDb()) {
         const file_id = msg.photo ? msg.photo[msg.photo.length - 1].file_id : msg.document.file_id;
-        if (!msg.media_group_id || msg.caption) await go({ action: 'caption', file_id, note: String(msg.caption || '').slice(0, 800) }, '📸 Je regarde ta photo, tes textes Instagram arrivent dans une minute…');
+        if (!msg.media_group_id || msg.caption) await go({ action: 'caption', file_id, note: String(msg.caption || '').slice(0, 800) }, '📸 Je regarde ta photo et je cherche de l’inspiration, tes légendes arrivent dans une à deux minutes…');
       } else {
         try { await PH.savePhoto(msg); }
         catch (e) { console.error('photo library', e.message); await say('❌ Je n’ai pas pu ranger cette photo : ' + e.message.slice(0, 150)); }
@@ -295,6 +312,27 @@ module.exports = async (req, res) => {
       } else if (draft && !text.startsWith('/')) {
         await tg('editMessageReplyMarkup', { chat_id: OWNER, message_id: msg.reply_to_message.message_id, reply_markup: { inline_keyboard: [] } });
         await go({ action: 'reply', id: draft.id, kind: draft.kind, comment: text.slice(0, 1500), previous: (draft.subject ? `Objet : ${draft.subject}\n\n` : '') + draft.body.slice(0, 3000) }, '✏️ Bien noté, je réécris la réponse.');
+      } else if (/^\/gains?\b/i.test(text)) {
+        if (!L.hasDb()) await say('Base de données pas reliée (SUPABASE_SECRET_KEY dans Vercel).');
+        else await tg('sendMessage', { chat_id: OWNER, text: await B.monthText(B.parseMonth(text.replace(/^\/gains?(@\w+)?/i, ''))), parse_mode: 'HTML' });
+      } else if (/^\/(attente|impayes?|du)\b/i.test(text)) {
+        if (!L.hasDb()) await say('Base de données pas reliée (SUPABASE_SECRET_KEY dans Vercel).');
+        else {
+          const pend = await B.pendingList();
+          await tg('sendMessage', { chat_id: OWNER, parse_mode: 'HTML', text: pend.length ? `⏳ <b>On te doit ${B.eur(pend.reduce((a, p) => a + Number(p.amount), 0))}</b>\n\n` + pend.map(p => `• ${L.esc(p.client)} : ${B.eur(p.amount)}${p.invoice_no ? ` (facture ${p.invoice_no})` : ''}${p.note ? ` · ${L.esc(p.note)}` : ''}`).join('\n') + '\n\nTouche un bouton quand l’argent arrive :' : '✅ Personne ne te doit rien.', reply_markup: pend.length ? await B.pendingButtons() : undefined });
+        }
+      } else if (/^\/planning\b/i.test(text)) {
+        if (!L.hasDb()) await say('Base de données pas reliée (SUPABASE_SECRET_KEY dans Vercel).');
+        else await tg('sendMessage', { chat_id: OWNER, text: await B.planningText(), parse_mode: 'HTML' });
+      } else if (/^\/facture\b/i.test(text)) {
+        const rest = text.replace(/^\/facture(@\w+)?/i, '').trim();
+        if (!rest) await say('Dis-moi pour qui, combien et pour quoi, par exemple :\n/facture Cultur’all 50 € concert Raï Roots du 21 novembre');
+        else await A.chat(rest, { forceInvoice: true });
+      } else if (/^\/note\b/i.test(text)) {
+        const rest = text.replace(/^\/note(@\w+)?/i, '').trim();
+        if (!rest) await say('Écris ce que je dois retenir juste après, par exemple :\n/note Je ne fais plus de séances avant 8h.');
+        else if (!L.hasDb()) await say('Base de données pas reliée (SUPABASE_SECRET_KEY dans Vercel).');
+        else { const n = await B.addNote(rest, 'general'); await tg('sendMessage', { chat_id: OWNER, text: '🧠 Retenu.', reply_markup: { inline_keyboard: [[{ text: '↩️ Oublier', callback_data: `biz:undo:n:${n.id}` }]] } }); }
       } else if (/^\/bilan\b/i.test(text)) {
         await go({ action: 'report' }, '📊 Je prépare ton bilan…');
       } else if (/^\/campagnes?\b/i.test(text)) {
@@ -319,8 +357,11 @@ module.exports = async (req, res) => {
         }
       } else if (/^\/(start|aide|help)\b/i.test(text)) {
         await tg('sendMessage', { chat_id: OWNER, text: HELP, parse_mode: 'HTML' });
+      } else if (text.startsWith('/')) {
+        await say('Je ne connais pas cette commande. Tape /aide pour la liste, ou écris-moi normalement.');
       } else {
-        await say('Pour modifier un brouillon, réponds directement à son message (appui long, puis « Répondre »).\nSinon : /bilan, /campagne, /idees, /ecrire ton sujet, /google, ou envoie-moi une photo.');
+        // anything else: a conversation with the business assistant
+        await A.chat(text);
       }
     }
   } catch (e) {

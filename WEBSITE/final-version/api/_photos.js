@@ -74,7 +74,7 @@ async function libAction(cb, data, dispatch) {
   await L.tg('answerCallbackQuery', { callback_query_id: cb.id });
   if (act === 'ig') {
     const ok = await dispatch({ action: 'caption', file_id: rows[0].tg_file_id, note });
-    await L.tg('sendMessage', { chat_id: OWNER(), text: ok ? '📸 Je regarde ta photo, tes textes Instagram arrivent dans une minute…' : '❌ Je n’arrive pas à joindre GitHub.' });
+    await L.tg('sendMessage', { chat_id: OWNER(), text: ok ? '📸 Je regarde ta photo et je cherche de l’inspiration, tes légendes arrivent dans une à deux minutes…' : '❌ Je n’arrive pas à joindre GitHub.' });
   } else {
     await L.tg('sendMessage', {
       chat_id: OWNER(), parse_mode: 'HTML',

@@ -3,6 +3,7 @@
 //  2. reminds Melissa of requests she has not answered yet (more than 8 hours old)
 //  3. follow-ups: 3 days after "Répondu" without "Réservé", a follow-up draft to send in one tap
 //  4. one year after a proposal, a friendly "one year already" draft (couple session, wedding)
+//  5. today's and tomorrow's sessions, and on Mondays the money still owed
 // Protected by CRON_SECRET when it is set; otherwise only the Vercel cron can call it.
 const L = require('./_lib');
 const M = require('./_mail');
@@ -28,7 +29,7 @@ module.exports = async (req, res) => {
   const auth = req.headers.authorization || '';
   if (process.env.CRON_SECRET ? auth !== `Bearer ${process.env.CRON_SECRET}` : !/vercel-cron/i.test(req.headers['user-agent'] || '')) { res.status(401).end(); return; }
   if (!L.hasDb()) { res.status(200).json({ skipped: 'no database' }); return; }
-  const out = { reviews: 0, reminders: 0, followups: 0, anniversaries: 0, errors: [] };
+  const out = { reviews: 0, reminders: 0, followups: 0, anniversaries: 0, sessions: 0, errors: [] };
   const ago = h => new Date(Date.now() - h * 3600e3).toISOString();
 
   // 1. review requests
@@ -79,6 +80,28 @@ module.exports = async (req, res) => {
       out.anniversaries++;
     }
   } catch (e) { out.errors.push('anniversaries ' + e.message); }
+
+  // 5. today's and tomorrow's sessions (planning kept by the business assistant)
+  try {
+    const B = require('./_biz');
+    const day = d => new Intl.DateTimeFormat('en-CA', { timeZone: B.TZ, year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date(d));
+    const today = B.todayParis(), tomorrow = day(Date.now() + 86400e3);
+    const list = await L.sb(`bot_sessions?status=eq.planned&starts_at=gte.${encodeURIComponent(new Date(Date.now() - 6 * 3600e3).toISOString())}&starts_at=lt.${encodeURIComponent(new Date(Date.now() + 54 * 3600e3).toISOString())}&order=starts_at.asc&select=*`);
+    const now = list.filter(x => day(x.starts_at) === today && new Date(x.starts_at) > Date.now());
+    const next = list.filter(x => day(x.starts_at) === tomorrow);
+    if (now.length || next.length) {
+      const parts = [];
+      if (now.length) parts.push('☀️ <b>Aujourd’hui</b>\n' + now.map(B.sessionLine).join('\n'));
+      if (next.length) parts.push('📅 <b>Demain</b>\n' + next.map(B.sessionLine).join('\n') + '\n\nPense à charger tes batteries et vider tes cartes 🔋');
+      await say(parts.join('\n\n'));
+      out.sessions = now.length + next.length;
+    }
+    // every Monday: the money still owed
+    if (new Date().getUTCDay() === 1) {
+      const pend = await B.pendingList();
+      if (pend.length) await say(`⏳ <b>On te doit ${B.eur(pend.reduce((a, p) => a + Number(p.amount), 0))}</b>\n\n` + pend.map(p => `• ${L.esc(p.client)} : ${B.eur(p.amount)}${p.invoice_no ? ` (facture ${p.invoice_no})` : ''}`).join('\n') + '\n\nTouche un bouton quand l’argent arrive :', { reply_markup: await B.pendingButtons() });
+    }
+  } catch (e) { out.errors.push('sessions ' + e.message); }
 
   console.log('daily:', JSON.stringify(out));
   res.status(200).json(out);

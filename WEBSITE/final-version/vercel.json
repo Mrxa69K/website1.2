@@ -383,5 +383,10 @@
       "path": "/api/daily/",
       "schedule": "7 8 * * *"
     }
-  ]
+  ],
+  "functions": {
+    "api/telegram.js": {
+      "maxDuration": 60
+    }
+  }
 }
