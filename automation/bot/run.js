@@ -9,6 +9,7 @@
 //   reply   : write a reply draft for a client request (started by api/lead.js), or rewrite it
 //   caption : 3 Instagram captions (story, short, engagement) in FR/EN after a web search for trends
 //   invoice : prints an invoice drafted on Telegram (bot_invoices) to PDF and sends it
+//   ping    : after a deploy, sends the changed pages to IndexNow and the sitemap to Google
 //   report  : Monday report (requests, Google results, opportunities, next key date)
 //   season  : seasonal campaign kit (daily schedule on the first day, or /campagne)
 // Needs secrets: GEMINI_API_KEY (free) or ANTHROPIC_API_KEY, TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID. GH_TOKEN is the workflow token.
@@ -403,10 +404,7 @@ async function publish({ id }) {
   try { sh(`gh pr close blog/${id} --delete-branch`); } catch (e) { try { sh(`git push -q origin --delete blog/${id}`); } catch (e2) { /* gone */ } }
   const urls = ['fr', 'en', 'ar'].map(l => `${SITE}${l === 'en' ? '' : '/' + l}/blog/${post.slug[l]}/`).concat([`${SITE}/blog/`, `${SITE}/fr/blog/`, `${SITE}/ar/blog/`]);
   await sleep(120000); // let Vercel publish
-  try {
-    await fetch('https://api.indexnow.org/indexnow', { method: 'POST', headers: { 'Content-Type': 'application/json; charset=utf-8' },
-      body: JSON.stringify({ host: 'www.melissaphotographyparis.fr', key: INDEXNOW_KEY, keyLocation: `${SITE}/${INDEXNOW_KEY}.txt`, urlList: urls }) });
-  } catch (e) { console.error('indexnow', e.message); }
+  try { await indexNow(urls); } catch (e) { console.error('indexnow', e.message); }
   let google = false;
   try { google = await submitSitemap(); } catch (e) { console.error('sitemap', e.message); }
   await say(`✅ <b>Publié !</b>\n${escH(post.fr.title)}\n\n${urls[0]}\n\n` + (google
@@ -457,6 +455,27 @@ async function gscSite(token) {
   return pick.siteUrl;
 }
 
+// Bing, Yandex, Seznam... (IndexNow): one request for up to 10 000 URLs
+async function indexNow(urls) {
+  if (!urls.length) return false;
+  const r = await fetch('https://api.indexnow.org/indexnow', { method: 'POST', headers: { 'Content-Type': 'application/json; charset=utf-8' },
+    body: JSON.stringify({ host: 'www.melissaphotographyparis.fr', key: INDEXNOW_KEY, keyLocation: `${SITE}/${INDEXNOW_KEY}.txt`, urlList: urls.slice(0, 10000) }) });
+  console.log('indexnow', r.status, urls.length, 'urls');
+  return r.status === 200 || r.status === 202;
+}
+
+// after every deploy of the site (workflow "Index on deploy"): the changed pages go to IndexNow and
+// Google gets the sitemap again. A message only when a blog article is among them.
+async function ping({ urls = [] }) {
+  const list = [...new Set(urls.filter(u => typeof u === 'string' && u.startsWith(SITE)))];
+  if (!list.length) return;
+  let bing = false, google = false;
+  try { bing = await indexNow(list); } catch (e) { console.error('indexnow', e.message); }
+  try { google = await submitSitemap(); } catch (e) { console.error('sitemap', e.message); }
+  const posts = list.filter(u => /\/blog\/[^/]+\/$/.test(u));
+  if (posts.length) await say(`🔔 <b>Site mis à jour</b> : ${list.length} page${list.length > 1 ? 's' : ''} ${bing ? 'envoyée' + (list.length > 1 ? 's' : '') + ' à Bing' : ''}${bing && google ? ' et ' : ''}${google ? 'plan du site renvoyé à Google' : ''}.\n` + posts.slice(0, 6).map(u => '• ' + escH(u.replace(SITE, ''))).join('\n') + '\nChaque lundi, je te fais le bilan Google de tous tes articles.', { disable_notification: true });
+}
+
 async function submitSitemap() {
   const token = await googleToken();
   if (!token) return false;
@@ -478,26 +497,34 @@ const daysSince = d => Math.floor((Date.now() - new Date(d + 'T00:00:00Z').getTi
 
 // all: every article from the last 30 days (/google). Otherwise (daily): articles published 3, 7 or 14 days ago;
 // after day 3 Melissa only hears about the ones that are still missing.
-async function check({ all }) {
+async function check({ all, sweep }) {
   const token = await googleToken();
   if (!token) { if (all) await say('ℹ️ La vérification Google n’est pas encore configurée (il manque le secret GOOGLE_SERVICE_ACCOUNT dans GitHub).'); return; }
   const site = await gscSite(token);
-  const posts = existingPosts().filter(p => p.date && p.slug && (all ? daysSince(p.date) <= 30 : [3, 7, 14].includes(daysSince(p.date))))
+  // sweep (every Monday): every article, only the ones Google has not indexed yet are shown
+  const posts = existingPosts().filter(p => p.date && p.slug && (sweep ? daysSince(p.date) >= 3 : all ? daysSince(p.date) <= 30 : [3, 7, 14].includes(daysSince(p.date))))
     .sort((a, b) => (a.date < b.date ? 1 : -1));
   if (!posts.length) { if (all) await say('ℹ️ Aucun article publié ces 30 derniers jours.'); return; }
   const blocks = [];
+  let ok = 0;
   for (const post of posts) {
     const res = {};
     for (const l of ['fr', 'en', 'ar']) res[l] = await inspect(token, site, postUrl(post, l));
     const done = Object.values(res).every(x => x.indexed);
-    if (!all && daysSince(post.date) > 3 && done) continue;
+    if (done) ok++;
+    if (sweep && done) continue;
+    if (!all && !sweep && daysSince(post.date) > 3 && done) continue;
     const line = ['fr', 'en', 'ar'].map(l => `${l.toUpperCase()} ${res[l].indexed ? '✅' : '⏳'}`).join(' · ');
     const missing = ['fr', 'en', 'ar'].filter(l => !res[l].indexed);
     const links = missing.map(l => `<a href="https://search.google.com/search-console/inspect?resource_id=${encodeURIComponent(site)}&id=${encodeURIComponent(postUrl(post, l))}">demander pour ${l.toUpperCase()}</a>`).join(' · ');
     blocks.push(`<b>${escH(post.fr.title)}</b>\npublié il y a ${daysSince(post.date)} j : ${line}` + (missing.length ? `\n${links}` : ''));
   }
+  if (sweep) {
+    if (!blocks.length) { await say(`🔎 <b>Google</b> : tes ${ok} articles sont indexés en français, anglais et arabe ✅`, { disable_notification: true }); return; }
+    blocks.unshift(`🔎 <b>Bilan Google de la semaine</b> : ${ok}/${posts.length} articles indexés dans les 3 langues.\nCeux-ci attendent encore (✅ indexé · ⏳ pas encore) :`);
+  }
   if (!blocks.length) return;
-  blocks.unshift('🔎 <b>Google et tes articles</b>\n✅ indexé · ⏳ pas encore');
+  if (!sweep) blocks.unshift('🔎 <b>Google et tes articles</b>\n✅ indexé · ⏳ pas encore');
   blocks.push('Pour un ⏳ : touche le lien, puis « Demander l’indexation ». Google passe aussi tout seul, ça peut prendre 1 à 2 semaines.');
   let msg = '';
   for (const b of blocks) { // Telegram messages stop at 4096 characters
@@ -752,6 +779,7 @@ async function season({ force } = {}) {
   try {
     if (action === 'monday') {
       try { await report(); } catch (e) { console.error('report', e.message); }
+      try { await check({ sweep: true }); } catch (e) { console.error('sweep', e.message); }
       await ideas();
     } else if (action === 'daily') {
       try { await season(); } catch (e) { console.error('season', e.message); }
@@ -767,6 +795,7 @@ async function season({ force } = {}) {
     else if (action === 'discard') await discard(p);
     else if (action === 'check') await check(p);
     else if (action === 'invoice') await invoice(p);
+    else if (action === 'ping') await ping(p);
   } catch (e) {
     console.error(e);
     await say('❌ Oups, ça n’a pas marché (' + escH(String(e.message || e).slice(0, 200)) + '). Réessaie, ou regarde l’onglet Actions sur GitHub.');

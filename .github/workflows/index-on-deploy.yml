@@ -1,0 +1,74 @@
+# After every change of the site pushed to main: waits for Vercel to put it online, then sends the
+# changed pages to IndexNow (Bing, Yandex...) and the sitemap to Google Search Console.
+# Articles published from Telegram already do this themselves (pushes made by the bot with the
+# workflow token do not start other workflows).
+# Secrets used: GOOGLE_SERVICE_ACCOUNT (Search Console), TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID.
+name: Index on deploy
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'WEBSITE/final-version/**.html'
+      - 'WEBSITE/final-version/sitemap.xml'
+
+permissions:
+  contents: read
+  statuses: read
+
+concurrency:
+  group: index-on-deploy
+  cancel-in-progress: false
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Pages changed by this push (only the ones listed in the sitemap)
+        id: urls
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: |
+          node -e '
+            const { execSync } = require("child_process");
+            const fs = require("fs");
+            const before = process.env.BEFORE;
+            const base = /^0+$/.test(before || "") ? "HEAD~1" : before;
+            const changed = new Set(execSync(`git diff --name-only ${base} HEAD -- WEBSITE/final-version`, { encoding: "utf8" }).split("\n").filter(Boolean));
+            const xml = fs.readFileSync("WEBSITE/final-version/sitemap.xml", "utf8");
+            const locs = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]);
+            const fileOf = u => { const p = new URL(u).pathname; return "WEBSITE/final-version" + (p.endsWith("/") ? p + "index.html" : p); };
+            const urls = locs.filter(u => changed.has(fileOf(u)));
+            console.log(urls.length + " page(s):\n" + urls.join("\n"));
+            fs.appendFileSync(process.env.GITHUB_OUTPUT, "payload=" + JSON.stringify({ action: "ping", urls }) + "\n");
+            fs.appendFileSync(process.env.GITHUB_OUTPUT, "count=" + urls.length + "\n");
+          '
+      - name: Wait for Vercel to finish the deployment
+        if: steps.urls.outputs.count != '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for i in $(seq 1 60); do
+            s=$(gh api repos/${{ github.repository }}/commits/${{ github.sha }}/statuses -q '[.[] | select(.context|test("ercel"))][0].state' 2>/dev/null || true)
+            echo "vercel: ${s:-waiting}"
+            if [ "$s" = "success" ]; then sleep 20; exit 0; fi
+            if [ "$s" = "failure" ] || [ "$s" = "error" ]; then echo "deployment failed, nothing to ping"; exit 1; fi
+            sleep 10
+          done
+          echo "no Vercel status after 10 minutes, pinging anyway"
+      - name: Tell Bing (IndexNow) and Google
+        if: steps.urls.outputs.count != '0'
+        run: node automation/bot/run.js
+        env:
+          PAYLOAD: ${{ steps.urls.outputs.payload }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          GOOGLE_SERVICE_ACCOUNT: ${{ secrets.GOOGLE_SERVICE_ACCOUNT }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
