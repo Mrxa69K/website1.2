@@ -10,6 +10,7 @@
 //   caption : 3 Instagram captions (story, short, engagement) in FR/EN after a web search for trends
 //   invoice : prints an invoice drafted on Telegram (bot_invoices) to PDF and sends it
 //   ping    : after a deploy, sends the changed pages to IndexNow and the sitemap to Google
+//   edit_post: applies a change asked on Telegram to an article already online, then pushes it
 //   report  : Monday report (requests, Google results, opportunities, next key date)
 //   season  : seasonal campaign kit (daily schedule on the first day, or /campagne)
 // Needs secrets: GEMINI_API_KEY (free) or ANTHROPIC_API_KEY, TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID. GH_TOKEN is the workflow token.
@@ -385,6 +386,46 @@ async function revise({ id, comment }) {
   sh(`git commit -q -m "Draft revised: ${comment.slice(0, 60).replace(/"/g, "'")}"`);
   sh(`git push -q origin blog/${id}`);
   await sendDraft(id, post, sh('git rev-parse HEAD'), true);
+}
+
+// a change asked on Telegram for an article already online ("change le titre de ..."):
+// the AI applies it in the three languages, the site is rebuilt and pushed, Bing and Google are told
+function findPost(ref) {
+  const n = t => String(t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9\u0600-\u06ff]+/g, ' ').trim();
+  const slug = (String(ref || '').match(/blog\/([^/?#\s]+)/) || [])[1] || String(ref || '').trim();
+  const posts = existingPosts();
+  return posts.find(p => p.slug && Object.values(p.slug).includes(slug))
+    || posts.find(p => ['fr', 'en', 'ar'].some(l => p[l] && n(p[l].title) === n(ref)))
+    || posts.find(p => ['fr', 'en', 'ar'].some(l => p[l] && n(ref).length > 6 && (n(p[l].title).includes(n(ref)) || n(ref).includes(n(p[l].title)))));
+}
+
+async function editPost({ ref, comment }) {
+  gitSetup();
+  sh('git checkout -B main origin/main');
+  const found = findPost(ref);
+  if (!found) { await say(`🤔 Je ne trouve pas l’article « ${escH(String(ref).slice(0, 120))} ». Envoie-moi son lien.`); return; }
+  const file = path.join(POSTS, found.file);
+  const post = JSON.parse(fs.readFileSync(file, 'utf8'));
+  const kept = {}, current = {};
+  for (const l of ['fr', 'en', 'ar']) { const { bare, saved } = takePhotos(post[l]); current[l] = bare; kept[l] = saved; }
+  const fixed = clean(await claude(
+    `Tu es la plume du blog de Melissa Photography Paris. ${FACTS}\n\n${RULES}\nTu reçois un article déjà en ligne (JSON avec fr, en, ar) et une modification demandée par Melissa. Applique exactement la modification (si elle donne un texte précis, reprends-le tel quel dans sa langue et traduis-le fidèlement dans les deux autres), garde tout le reste à l'identique, et réponds uniquement avec le JSON complet {"fr":{...},"en":{...},"ar":{...}} dans la même structure. Les règles de longueur du titre ne s'appliquent pas si Melissa impose son titre.`,
+    `Modification de Melissa : ${comment}\n\nArticle actuel :\n${JSON.stringify(current)}`));
+  for (const l of ['fr', 'en', 'ar']) if (fixed[l] && fixed[l].title) post[l] = fixed[l];
+  await ensureArabic(post);
+  for (const l of ['fr', 'en', 'ar']) putPhotos(post[l], kept[l]);
+  post.updated = today();
+  fs.writeFileSync(file, JSON.stringify(post, null, 2) + '\n');
+  build();
+  sh('git add -A WEBSITE/final-version');
+  if (!sh('git status --porcelain')) { await say('ℹ️ Rien n’a changé dans l’article.'); return; }
+  sh(`git commit -q -m "Edit article from Telegram: ${comment.slice(0, 60).replace(/"/g, "'")}"`);
+  sh('git push -q origin main');
+  const urls = ['fr', 'en', 'ar'].map(l => postUrl(post, l));
+  await say(`✍️ <b>Modifié !</b> En ligne dans 1 à 2 minutes.\nFR : ${escH(post.fr.title)}\nEN : ${escH(post.en.title)}\n\n${urls[0]}`);
+  await sleep(120000);
+  try { await indexNow(urls.concat([`${SITE}/blog/`, `${SITE}/fr/blog/`, `${SITE}/ar/blog/`])); } catch (e) { console.error('indexnow', e.message); }
+  try { await submitSitemap(); } catch (e) { console.error('sitemap', e.message); }
 }
 
 async function publish({ id }) {
@@ -796,6 +837,7 @@ async function season({ force } = {}) {
     else if (action === 'check') await check(p);
     else if (action === 'invoice') await invoice(p);
     else if (action === 'ping') await ping(p);
+    else if (action === 'edit_post') await editPost(p);
   } catch (e) {
     console.error(e);
     await say('❌ Oups, ça n’a pas marché (' + escH(String(e.message || e).slice(0, 200)) + '). Réessaie, ou regarde l’onglet Actions sur GitHub.');

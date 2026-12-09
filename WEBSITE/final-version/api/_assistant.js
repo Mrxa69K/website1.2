@@ -20,7 +20,9 @@ Tu peux enregistrer des choses dans sa base. Ajoute une action SEULEMENT quand M
 - "mark_paid" : un paiement qui était dans « À recevoir » vient d'arriver (client + montant).
 - "session" : une séance réservée. starts_at au format ISO avec le fuseau de Paris (+01:00 en hiver, +02:00 de fin mars à fin octobre). Si l'heure manque, demande-la au lieu d'enregistrer.
 - "note" : une information durable sur son activité à retenir (prix, règle, contact, objectif...). topic court.
+- "edit_article" : modifier un article de blog déjà en ligne (titre, texte, description...). article : le lien, le slug ou le titre de l'article ; change : la modification exacte demandée (recopie mot pour mot le texte qu'elle impose). La modification part en ligne toute seule en 2 ou 3 minutes.
 - "invoice" : une facture à préparer. items : [{"desc":"intitulé court","detail":"lieu, date de la prestation...","qty":1,"unit":montant}]. Ajoute client_address, client_siret, client_email seulement si elle les donne. N'invente aucun montant.
+Tu ne peux RIEN faire d'autre que ces actions : ne prétends jamais avoir modifié, envoyé, publié ou supprimé quelque chose sans l'action correspondante. Si on te demande autre chose (modifier une page du site qui n'est pas un article, envoyer un e-mail, changer un prix sur le site...), dis honnêtement que tu ne peux pas le faire d'ici et propose comment s'y prendre.
 Ne dis pas que c'est enregistré dans ta réponse : la confirmation s'affiche toute seule sous ton message. Si une info indispensable manque (montant, client, date), pose la question au lieu d'agir.
 
 Réponds uniquement en JSON : {"reply":"ton message","actions":[{"type":"...", ...}]}`;
@@ -67,7 +69,7 @@ async function draftInvoice(a) {
   return { text, markup: { inline_keyboard: [[{ text: '📄 Générer le PDF', callback_data: `biz:inv:${no}` }], [{ text: '🗑 Annuler ce brouillon', callback_data: `biz:invdel:${no}` }]] } };
 }
 
-async function run(a) {
+async function run(a, ctx = {}) {
   if (a.type === 'payment') {
     const p = await B.addPayment(a);
     const what = p.status === 'pending' ? `⏳ Noté à recevoir : ${p.client}, ${B.eur(p.amount)}` : `✅ Paiement noté : ${p.client}, ${B.eur(p.amount)}${p.channel ? ' (' + p.channel + ')' : ''}, le ${B.fmtDay(p.paid_on)}`;
@@ -90,10 +92,16 @@ async function run(a) {
     return { text: `🧠 Retenu : ${String(nt.content).slice(0, 140)}`, button: { text: '↩️ Oublier', callback_data: `biz:undo:n:${nt.id}` } };
   }
   if (a.type === 'invoice') return { invoice: await draftInvoice(a) };
+  if (a.type === 'edit_article') {
+    if (!a.article || !a.change) throw new Error('article ou modification manquante');
+    if (!ctx.dispatch) throw new Error('GitHub injoignable');
+    const ok = await ctx.dispatch({ action: 'edit_post', ref: String(a.article).slice(0, 300), comment: String(a.change).slice(0, 1500) });
+    return { text: ok ? '✍️ Je modifie l’article, je te préviens dès que c’est en ligne (2 à 3 minutes).' : '❌ Je n’arrive pas à joindre GitHub, l’article n’a pas été modifié.' };
+  }
   return null;
 }
 
-async function chat(text, { forceInvoice = false } = {}) {
+async function chat(text, { forceInvoice = false, dispatch } = {}) {
   if (!L.hasDb()) { await send('⚠️ Ta base de données n’est pas reliée : ajoute SUPABASE_SECRET_KEY dans Vercel puis redéploie.'); return; }
   if (!AI.ready()) { await send('⚠️ Pour discuter avec moi, ajoute GEMINI_API_KEY dans Vercel (la même clé que dans GitHub), puis redéploie.'); return; }
   await L.tg('sendChatAction', { chat_id: OWNER(), action: 'typing' });
@@ -112,7 +120,7 @@ async function chat(text, { forceInvoice = false } = {}) {
   const done = [], buttons = [], invoices = [];
   for (const a of (Array.isArray(out.actions) ? out.actions : []).slice(0, 8)) {
     try {
-      const r = await run(a);
+      const r = await run(a, { dispatch });
       if (!r) continue;
       if (r.invoice) invoices.push(r.invoice);
       else { done.push(r.text); if (r.button) buttons.push([r.button]); }

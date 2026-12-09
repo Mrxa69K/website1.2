@@ -19,7 +19,7 @@ permissions:
 # Drafts run side by side (picking 3 ideas at once gives 3 drafts). Only publishing, which
 # writes to main, waits for the previous one.
 concurrency:
-  group: ${{ (github.event.client_payload.action == 'publish' || github.event.client_payload.action == 'discard') && 'blog-bot-main' || format('blog-bot-{0}', github.run_id) }}
+  group: ${{ (github.event.client_payload.action == 'publish' || github.event.client_payload.action == 'discard' || github.event.client_payload.action == 'edit_post') && 'blog-bot-main' || format('blog-bot-{0}', github.run_id) }}
   cancel-in-progress: false
 
 jobs:

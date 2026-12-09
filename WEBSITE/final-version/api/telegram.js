@@ -327,7 +327,7 @@ module.exports = async (req, res) => {
       } else if (/^\/facture\b/i.test(text)) {
         const rest = text.replace(/^\/facture(@\w+)?/i, '').trim();
         if (!rest) await say('Dis-moi pour qui, combien et pour quoi, par exemple :\n/facture Cultur’all 50 € concert Raï Roots du 21 novembre');
-        else await A.chat(rest, { forceInvoice: true });
+        else await A.chat(rest, { forceInvoice: true, dispatch });
       } else if (/^\/note\b/i.test(text)) {
         const rest = text.replace(/^\/note(@\w+)?/i, '').trim();
         if (!rest) await say('Écris ce que je dois retenir juste après, par exemple :\n/note Je ne fais plus de séances avant 8h.');
@@ -361,7 +361,7 @@ module.exports = async (req, res) => {
         await say('Je ne connais pas cette commande. Tape /aide pour la liste, ou écris-moi normalement.');
       } else {
         // anything else: a conversation with the business assistant
-        await A.chat(text);
+        await A.chat(text, { dispatch });
       }
     }
   } catch (e) {
