@@ -157,7 +157,7 @@ CookieConsent.run({
     onFirstConsent: function (cookie) {},
 
     onConsent: function (cookie) {
-        if (window.mpAnalytics) window.mpAnalytics.consent(CookieConsent.acceptedCategory('analytics'));
+        if (window.mpAnalytics) { window.mpAnalytics.consent(CookieConsent.acceptedCategory('analytics')); window.mpAnalytics.adsConsent(CookieConsent.acceptedCategory('marketing')); }
 
         if (CookieConsent.acceptedCategory('analytics')) {
             console.log('Analytics cookies accepted');
@@ -169,6 +169,6 @@ CookieConsent.run({
     },
 
     onChange: function (cookie, changedCategories) {
-        if (window.mpAnalytics) window.mpAnalytics.consent(CookieConsent.acceptedCategory('analytics'));
+        if (window.mpAnalytics) { window.mpAnalytics.consent(CookieConsent.acceptedCategory('analytics')); window.mpAnalytics.adsConsent(CookieConsent.acceptedCategory('marketing')); }
     }
 });

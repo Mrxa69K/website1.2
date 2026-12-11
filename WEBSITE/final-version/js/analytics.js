@@ -23,8 +23,26 @@
   });
   try { posthog.register({ site_language: document.documentElement.lang || 'en' }); } catch (e) { /* ignore */ }
 
+  // Google Ads tag (AW-18628516399) with Consent Mode v2: everything "denied" until the visitor
+  // accepts the "marketing" cookies; before that Google only gets cookieless pings.
+  var ADS = 'AW-18628516399';
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = window.gtag || function () { dataLayer.push(arguments); };
+  gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied', wait_for_update: 500 });
+  gtag('js', new Date());
+  gtag('config', ADS);
+  (function () { var g = document.createElement('script'); g.async = true; g.src = 'https://www.googletagmanager.com/gtag/js?id=' + ADS; document.head.appendChild(g); })();
+
   // called by js/cookieconsent-config.js whenever the visitor answers the banner
   window.mpAnalytics = {
+    adsConsent: function (marketing) {
+      var v = marketing ? 'granted' : 'denied';
+      gtag('consent', 'update', { ad_storage: v, ad_user_data: v, ad_personalization: v });
+    },
+    // a booking request was really sent: counts as a Google Ads conversion (200 EUR)
+    leadSent: function () {
+      try { gtag('event', 'conversion', { send_to: ADS + '/7P9dCIKm-MkdEK-04rJF', value: 200, currency: 'EUR' }); } catch (e) { /* ignore */ }
+    },
     consent: function (analytics) {
       if (analytics) {
         posthog.set_config({ persistence: 'localStorage+cookie', disable_session_recording: false });

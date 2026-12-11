@@ -758,6 +758,7 @@
       document.getElementById('ticket-text').textContent = view.ticket;
       ticket.hidden = false; ticket.focus({ preventScroll: true });
       track('Contact', o.row.session);
+      if (!o.spam) { try { if (window.mpAnalytics && mpAnalytics.leadSent) mpAnalytics.leadSent(); } catch (e) { /* ignore */ } }
       if (!o.spam && o.confirm && !o.confirmSent) {
         o.confirmSent = true; // automatic "request received" email to the client
         fetch('/api/confirm/', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(o.confirm) })
