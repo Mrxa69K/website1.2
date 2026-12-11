@@ -90,6 +90,12 @@ function voucherUrl(l) {
   return `${SITE}/bon-cadeau/?${q}`;
 }
 
+// WhatsApp number of a lead: the contact field, or the optional phone line the form adds to the message
+function leadPhone(l) {
+  const m = String((l && l.message) || '').match(/📱[^:\n]*:\s*([^\n]+)/);
+  return phoneOf(l && l.contact) || (m ? phoneOf(m[1]) : null);
+}
+
 function leadText(l) {
   const lines = [
     giftOf(l) ? `🎁 <b>Nouveau bon cadeau</b> · code ${voucherCode(l)}` : `🔔 <b>Nouvelle demande</b>`,
@@ -108,7 +114,7 @@ function leadText(l) {
 function leadButtons(l) {
   const rows = [];
   const lc = langCode(l.lang || l.language);
-  const phone = phoneOf(l.contact), insta = instaOf(l.contact);
+  const phone = leadPhone(l), insta = instaOf(l.contact);
   if (phone) rows.push([{ text: '💬 Répondre sur WhatsApp', url: `https://wa.me/${phone}?text=${encodeURIComponent(GREET[lc](l.name, l.session))}` }]);
   else if (insta) rows.push([{ text: '📷 Répondre sur Instagram', url: `https://ig.me/m/${insta}` }]);
   const vurl = voucherUrl(l);
@@ -231,6 +237,7 @@ async function dispatch(payload) {
 }
 
 module.exports = {
+  leadPhone,
   SITE, REVIEW_URL, INSTA, tg, sb, hasDb, esc, isEmail, langCode, phoneOf, instaOf,
   STATUS, CODES, STAMP, ASK_REVIEW, leadText, leadButtons, giftOf, voucherCode,
   RULE, channelOf, draftText, parseDraft, draftButtons, sessionOf, FOLLOWUP, ANNIV, unsubSig, unsubUrl, dispatch, fmtDate,

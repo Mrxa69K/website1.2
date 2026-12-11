@@ -199,7 +199,7 @@ async function leadStatus(cb, data) {
       note = '📦 Livré';
       const lc = L.langCode(lead.lang || lead.language);
       const text = L.ASK_REVIEW[lc](lead.name);
-      const phone = L.phoneOf(lead.contact);
+      const phone = L.leadPhone(lead);
       await tg('sendMessage', {
         chat_id: owner, reply_to_message_id: cb.message.message_id,
         text: phone

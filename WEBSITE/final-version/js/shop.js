@@ -701,7 +701,8 @@
   const mail = document.getElementById('mail');
   let lastOrder = null;
 
-  async function sendOrder(o, gift) {
+  async function sendOrder(o, gift, extra) {
+    extra = extra || {};
     const jobs = [];
     // 1. email to Melissa (Formspree)
     jobs.push(fetch(FORMSPREE, {
@@ -718,6 +719,8 @@
         message: o.message || '',
         site_language: o.site_lang,
         promo: promo || undefined,
+        phone: extra.phone || undefined,
+        found_via: extra.source || undefined,
       }),
     }).then(r => { if (!r.ok) throw new Error('formspree ' + r.status); }));
     // 2. copy in the database, for the admin page
@@ -750,7 +753,7 @@
     form.hidden = true; ticket.hidden = true; oops.hidden = true;
     document.getElementById('l-body').textContent = view.letter;
     document.getElementById('l-sign').textContent = o.name;
-    const [ok] = await Promise.all([o.spam ? Promise.resolve(true) : sendOrder(o.row, o.gift), playEnvelope()]);
+    const [ok] = await Promise.all([o.spam ? Promise.resolve(true) : sendOrder(o.row, o.gift, o.extra), playEnvelope()]);
     if (ok) {
       document.getElementById('ticket-text').textContent = view.ticket;
       ticket.hidden = false; ticket.focus({ preventScroll: true });
@@ -770,7 +773,7 @@
   form.addEventListener('submit', e => {
     e.preventDefault();
     const fName = document.getElementById('o-name'), fContact = document.getElementById('o-email');
-    const name = fName.value.trim(), contact = fContact.value.trim();
+    const name = fName.value.trim(), contact = fContact.value.trim() || document.getElementById('o-phone').value.trim();
     const err = document.getElementById('o-err');
     if (!name || contact.length < 3) { err.hidden = false; (name ? fContact : fName).focus(); return; }
     err.hidden = true;
@@ -779,6 +782,7 @@
     const gErr = document.getElementById('o-gift-err');
     if (gift && !gift.to) { gErr.hidden = false; document.getElementById('o-gift-to').focus(); return; }
     gErr.hidden = true;
+    const phone = gv('o-phone').slice(0, 40), source = document.getElementById('o-source').value;
     const sess = form.querySelector('input[name="session"]:checked').value;
     const ol = form.querySelector('input[name="lang"]:checked').value;
     const dv = document.getElementById('o-date').value;
@@ -794,11 +798,13 @@
         preferred_date: dv || null,
         language: I18N.langNames.en[ol],
         message: ((gift ? `🎁 BON CADEAU pour ${gift.to}${gift.from ? ` (de ${gift.from})` : ''}\n${gift.msg ? `Message sur le bon : ${gift.msg}\n` : ''}\n` : '')
-          + (document.getElementById('o-msg').value.trim() || '') + (promo ? `\n\n[Code ${promo} : 5 photos retouchées en plus]` : '')).trim() || null,
+          + (document.getElementById('o-msg').value.trim() || '') + (promo ? `\n\n[Code ${promo} : 5 photos retouchées en plus]` : '')
+          + (phone ? `\n\n📱 WhatsApp / tél : ${phone}` : '') + (source ? `${phone ? '\n' : '\n\n'}🔎 M’a trouvée via : ${source}` : '')).trim() || null,
         site_lang: lang,
       },
     };
     lastOrder.gift = gift;
+    lastOrder.extra = { phone, source };
     const view = {
       letter: gift
         ? t("We'd like to offer a {session} session to {to}, as a gift voucher.", { session: lang === 'en' ? sessLabel.toLowerCase() : sessLabel, to: gift.to })

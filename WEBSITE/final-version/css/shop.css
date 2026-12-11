@@ -601,7 +601,7 @@ a { color: inherit; }
 .sess input:focus-visible + label { outline: 3px solid var(--navy); outline-offset: 2px; }
 .row2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
 .field { display: flex; flex-direction: column; min-width: 0; }
-.order input[type="text"], .order input[type="email"], .order input[type="date"], .order textarea, .order select {
+.order input[type="text"], .order input[type="email"], .order input[type="tel"], .order input[type="date"], .order textarea, .order select {
   font: inherit; font-size: 17px; color: var(--ink); background: #f3f9fb;
   border: 0; border-bottom: 2px solid var(--sky-2); border-radius: 6px 6px 0 0; padding: 10px 12px; min-height: 44px;
   box-sizing: border-box; width: 100%;

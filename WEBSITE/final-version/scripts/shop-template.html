@@ -516,17 +516,36 @@
             <input type="text" id="o-name" name="name" autocomplete="name" placeholder="Sofia & Karim" maxlength="120">
           </div>
           <div class="field">
-            <label class="lbl" for="o-email">3 · Email or WhatsApp</label>
+            <label class="lbl" for="o-email">3 · Email</label>
             <input type="text" id="o-email" name="contact" autocomplete="email" inputmode="email" placeholder="you@example.com" maxlength="200">
           </div>
         </div>
         <div class="row2">
           <div class="field">
-            <label class="lbl" for="o-date">4 · Preferred date</label>
+            <label class="lbl" for="o-phone">4 · WhatsApp or phone (optional)</label>
+            <input type="tel" id="o-phone" name="phone" autocomplete="tel" inputmode="tel" placeholder="For a faster reply" maxlength="40">
+          </div>
+          <div class="field">
+            <label class="lbl" for="o-source">5 · How did you find me?</label>
+            <select id="o-source" name="source">
+              <option value="">Choose (optional)</option>
+              <option value="Google">Google</option>
+              <option value="Instagram">Instagram</option>
+              <option value="TikTok">TikTok</option>
+              <option value="Airbnb">Airbnb</option>
+              <option value="ChatGPT / IA">ChatGPT or another AI</option>
+              <option value="Bouche-à-oreille">A friend or family</option>
+              <option value="Autre">Other</option>
+            </select>
+          </div>
+        </div>
+        <div class="row2">
+          <div class="field">
+            <label class="lbl" for="o-date">6 · Preferred date</label>
             <input type="date" id="o-date" name="date">
           </div>
           <fieldset class="field">
-            <legend>5 · Language</legend>
+            <legend>7 · Language</legend>
             <div class="langs">
               <label><input type="radio" name="lang" value="fr" id="o-fr"> FR</label>
               <label><input type="radio" name="lang" value="en" id="o-en" checked> EN</label>
@@ -535,7 +554,7 @@
           </fieldset>
         </div>
         <div class="field">
-          <label class="lbl" for="o-msg">6 · Tell me the story</label>
+          <label class="lbl" for="o-msg">8 · Tell me the story</label>
           <textarea id="o-msg" name="msg" placeholder="He has no idea. Bir-Hakeim at sunset?" maxlength="4000"></textarea>
         </div>
         <div class="gift-box">
