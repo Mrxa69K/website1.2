@@ -4,7 +4,8 @@
 // Cloudflare Pages secrets used here:
 //   GOOGLE_SERVICE_ACCOUNT   JSON key of the Google service account (the one used for Search Console);
 //                            Melissa's calendar must be shared with its e-mail ("make changes to events")
-//   BOOKING_CALENDAR_ID      the calendar to read and write (her Gmail address)
+//   BOOKING_CALENDAR_ID      the calendar(s), comma-separated Gmail addresses: all of them block slots,
+//                            the first one also receives the new bookings
 //   STRIPE_SECRET_KEY        sk_live_... of the Melissa Photography Paris Stripe account
 //   STRIPE_WEBHOOK_SECRET    whsec_... of the webhook pointing to /api/stripe
 //   BOOKING_MIN_HOURS        optional, how long in advance a slot must be booked (default 24)
@@ -176,7 +177,8 @@ async function googleToken() {
   tokenCache = { token: j.access_token, exp: Date.now() + (j.expires_in || 3600) * 1000 };
   return tokenCache.token;
 }
-const calId = () => process.env.BOOKING_CALENDAR_ID || 'primary';
+const calIds = () => String(process.env.BOOKING_CALENDAR_ID || 'primary').split(',').map(x => x.trim()).filter(Boolean);
+const calId = () => calIds()[0];
 async function gcal(path, opts = {}) {
   const r = await fetch('https://www.googleapis.com/calendar/v3/' + path, {
     ...opts, headers: { Authorization: 'Bearer ' + await googleToken(), 'Content-Type': 'application/json', ...(opts.headers || {}) },
@@ -187,10 +189,14 @@ async function gcal(path, opts = {}) {
 }
 // busy intervals [{ s: ms, e: ms }] between two instants: the calendar plus unpaid bookings on hold
 async function busy(from, to) {
-  const fb = await gcal('freeBusy', { method: 'POST', body: JSON.stringify({ timeMin: from.toISOString(), timeMax: to.toISOString(), timeZone: TZ, items: [{ id: calId() }] }) });
-  const cal = (fb.calendars && fb.calendars[calId()]) || {};
-  if (cal.errors && cal.errors.length) throw new Error('calendar not shared with the service account: ' + JSON.stringify(cal.errors[0]));
-  const list = (cal.busy || []).map(b => ({ s: Date.parse(b.start), e: Date.parse(b.end) }));
+  const ids = calIds();
+  const fb = await gcal('freeBusy', { method: 'POST', body: JSON.stringify({ timeMin: from.toISOString(), timeMax: to.toISOString(), timeZone: TZ, items: ids.map(id => ({ id })) }) });
+  const list = [];
+  for (const id of ids) {
+    const cal = (fb.calendars && fb.calendars[id]) || {};
+    if (cal.errors && cal.errors.length) throw new Error(`calendar ${id} not shared with the service account: ` + JSON.stringify(cal.errors[0]));
+    for (const b of cal.busy || []) list.push({ s: Date.parse(b.start), e: Date.parse(b.end) });
+  }
   if (L.hasDb()) {
     const since = new Date(Date.now() - HOLD_MIN * 60000).toISOString();
     const rows = await L.sb(`bookings?select=start_at,end_at,status,created_at&start_at=gte.${from.toISOString()}&start_at=lte.${to.toISOString()}&or=(status.eq.paid,and(status.eq.pending,created_at.gte."${since}"))`).catch(() => []);
