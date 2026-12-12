@@ -60,7 +60,7 @@ module.exports = {
           'When the knee drops, I photograph the whole moment: the surprise, the tears, the ring, the hug. Then we take a few relaxed portraits of the two of you, with Paris right behind you.',
           'Want the full fairytale? I can also set up the decoration for you: lights, candles, flowers, a carpet, or the big "MARRY ME" letters.',
         ],
-        included: ['1 hour on location', '20+ edited photos', 'Delivered within 24 hours', 'A private online gallery to download and share', 'Help choosing the spot and the right time'],
+        included: ['1 hour on location', '20+ edited photos', 'Delivered within 24 hours', 'A private online gallery to download and share', 'Help choosing the spot and the right time', 'Optional: a vertical video (Reel) of the proposal, +€60'],
         guides: [
           {
             h2: 'An Eiffel Tower proposal: where and when',
@@ -91,6 +91,8 @@ module.exports = {
           ['What if it rains?', 'We watch the forecast together. We can move the time, or pick a covered spot such as the Louvre arcades.'],
           ['When do we get the photos?', 'Within 24 hours, in a private online gallery you can download and share with family and friends.'],
           ['Do you also do engagement photos?', 'Yes. If you are already engaged, the couple session (1h30, 25+ photos, from €250) is perfect for engagement photos in Paris, by the Eiffel Tower or in a quieter spot.'],
+          ['Can you also film the proposal?', 'Yes, as an option: a 15 to 30 second vertical video (Reel) of the moment, with royalty-free music, for €60 extra. It is filmed at the same time as the photos and delivered within a week.'],
+          ['Can we ask for changes after delivery?', 'Your photos are delivered fully edited. Any new request to re-edit photos or the video after delivery is charged extra, quoted according to the request.'],
         ],
       },
       fr: {
@@ -104,7 +106,7 @@ module.exports = {
           "Quand le genou touche le sol, je photographie tout le moment : la surprise, les larmes, la bague, l'étreinte. Ensuite, on fait quelques portraits détendus de vous deux, avec Paris juste derrière.",
           'Envie du conte de fées complet ? Je peux aussi installer la décoration : lumières, bougies, fleurs, tapis, ou les grandes lettres « MARRY ME ».',
         ],
-        included: ['1 heure sur place', '20+ photos retouchées', 'Livrées en 24 h', 'Une galerie privée en ligne pour télécharger et partager', "Mes conseils pour choisir le lieu et l'heure"],
+        included: ['1 heure sur place', '20+ photos retouchées', 'Livrées en 24 h', 'Une galerie privée en ligne pour télécharger et partager', "Mes conseils pour choisir le lieu et l'heure", 'En option : une vidéo verticale (Reel) de la demande, +60 €'],
         guides: [
           {
             h2: 'Une demande face à la tour Eiffel : où et quand',
@@ -135,6 +137,8 @@ module.exports = {
           ['Et s’il pleut ?', "On surveille la météo ensemble. On peut décaler l'heure, ou choisir un endroit abrité comme les arcades du Louvre."],
           ['Quand recevons-nous les photos ?', 'Sous 24 h, dans une galerie privée en ligne que vous pouvez télécharger et partager avec vos proches.'],
           ['Combien coûte une photographe de demande en mariage à Paris ?', "Chez moi, une demande express de 30 minutes commence à 150 € (10 photos), 200 € avec 20+ photos, et 290 € pour une heure (20+ photos). Toutes les formules sont livrées en 24 h, express comprise. Sur le marché parisien, comptez en général de 200 € à plus de 500 € pour une heure. J'explique tout dans mon article sur les prix, sur le blog."],
+          ['Pouvez-vous aussi filmer la demande ?', "Oui, en option : une vidéo verticale (Reel) de 15 à 30 secondes du moment, avec une musique libre de droits, pour 60 € de plus. Elle est filmée en même temps que les photos et livrée sous une semaine."],
+          ['Peut-on demander des modifications après la livraison ?', "Vos photos sont livrées entièrement retouchées. Toute nouvelle demande de retouche des photos ou de la vidéo après la livraison est facturée en supplément, sur devis selon la demande."],
         ],
       },
       ar: {
@@ -148,7 +152,7 @@ module.exports = {
           'عندما تركعون، أصوّر اللحظة كاملة: المفاجأة، الدموع، الخاتم، والعناق. ثم نلتقط بعض الصور الهادئة لكما معاً وباريس خلفكما.',
           'تريدون الحكاية كاملة؟ يمكنني أيضاً تجهيز الديكور: أضواء، شموع، زهور، سجادة، أو حروف «MARRY ME» الكبيرة.',
         ],
-        included: ['ساعة في المكان', 'أكثر من 20 صورة معدّلة', 'التسليم خلال 24 ساعة', 'معرض خاص على الإنترنت للتحميل والمشاركة', 'مساعدة في اختيار المكان والتوقيت المناسب'],
+        included: ['ساعة في المكان', 'أكثر من 20 صورة معدّلة', 'التسليم خلال 24 ساعة', 'معرض خاص على الإنترنت للتحميل والمشاركة', 'مساعدة في اختيار المكان والتوقيت المناسب', 'خيار إضافي: فيديو عمودي (ريل) لطلب الزواج، +60 €'],
         guides: [
           {
             h2: 'طلب زواج أمام برج إيفل: أين ومتى',
@@ -178,6 +182,8 @@ module.exports = {
           ['كيف لن يلاحظكِ شريكي؟', 'نتفق مسبقاً على المكان بالضبط وعلى إشارة. أصل مبكراً وأندمج بين الزوار وأبدأ التصوير من بعيد، ثم أقترب بعد قول «نعم».'],
           ['ماذا لو أمطرت؟', 'نتابع حالة الطقس معاً. يمكننا تغيير الموعد أو اختيار مكان مسقوف مثل أروقة اللوفر.'],
           ['متى نستلم الصور؟', 'خلال 24 ساعة، في معرض خاص على الإنترنت يمكنكم تحميله ومشاركته مع العائلة والأصدقاء.'],
+          ['هل يمكنكِ تصوير طلب الزواج بالفيديو أيضاً؟', 'نعم، كخيار إضافي: فيديو عمودي (ريل) من 15 إلى 30 ثانية للحظة، بموسيقى خالية من الحقوق، مقابل 60 € إضافية. يُصوَّر في نفس وقت الصور ويُسلَّم خلال أسبوع.'],
+          ['هل يمكننا طلب تعديلات بعد التسليم؟', 'تُسلَّم الصور معدّلة بالكامل. أي طلب جديد لإعادة تعديل الصور أو الفيديو بعد التسليم يكون بتكلفة إضافية، حسب الطلب.'],
         ],
       },
     },
@@ -202,7 +208,7 @@ module.exports = {
       en: {
         nav: 'Wedding photographer',
         title: 'Wedding Photographer in Paris · From €250 · Melissa Photography',
-        desc: 'Natural wedding photography in Paris and Île-de-France, from the town hall to the last dance. Photos only, French, English, Arabic. From €250.',
+        desc: 'Natural wedding photography in Paris and Île-de-France, from the town hall to the last dance. Photos, with an optional souvenir film. French, English, Arabic. From €250.',
         h1: 'Wedding photographer in Paris',
         lede: 'From the town hall to the last dance: natural, warm wedding photos in Paris and Île-de-France, by a photographer who speaks French, English and Arabic.',
         story: [
@@ -210,18 +216,20 @@ module.exports = {
           'Two families, two cultures? Because I speak French, English and Arabic, I can talk with everyone, guide the group photos quickly and catch the traditions that matter on both sides.',
           'Every wedding is delivered in a private online gallery, in full resolution and easy to share with your guests.',
         ],
-        included: ['Coverage from 2 hours to the whole day', 'Edited photos in colour and black and white', 'Group and family photos, guided calmly', 'A private online gallery for you and your guests', 'One call beforehand to plan the day'],
+        included: ['Coverage from 2 hours to the whole day', 'Edited photos in colour and black and white', 'Group and family photos, guided calmly', 'A private online gallery for you and your guests', 'One call beforehand to plan the day', 'Optional souvenir film: +€120 (town hall), +€200 (half day), +€300 (full day)'],
         faq: [
           ['Can you photograph just the town hall ceremony?', 'Yes. The town hall package starts at 2 hours for €250 (up to €400 depending on length): the ceremony, family photos and a short couple session afterwards.'],
           ['How far ahead should we book?', 'For a Saturday between May and September, as early as possible. For a town hall ceremony on a weekday, a few weeks is often enough.'],
           ['Do you travel outside Paris?', 'Yes, around Paris and Île-de-France, châteaux included. Tell me your venue in the order envelope and I will confirm.'],
           ['We are a bilingual or multicultural couple. Is that a problem?', 'Quite the opposite. I speak French, English and Arabic, so both families can talk to me directly on the day.'],
+          ['Do you also film the wedding?', 'Yes, as an option. I film natural moments while I photograph and edit them into a souvenir film with royalty-free music: 1 to 2 minutes and a vertical Reel for the town hall (+€120), 3 minutes and a Reel for a half day (+€200), 4 to 5 minutes and two Reels for the full day (+€300). The film is delivered within 2 to 3 weeks. Raw footage is not included (+€50 on request).'],
+          ['Can we ask for changes after delivery?', 'Your photos and film are delivered fully edited. Any new request to re-edit photos or the film after delivery is charged extra, quoted according to the request.'],
         ],
       },
       fr: {
         nav: 'Photographe mariage',
         title: 'Photographe mariage à Paris : tarifs dès 250 € · Melissa Photography',
-        desc: "Photographe de mariage à Paris et en Île-de-France, de la mairie à la dernière danse. Photo uniquement, français, anglais, arabe. Dès 250 €.",
+        desc: "Photographe de mariage à Paris et en Île-de-France, de la mairie à la dernière danse. Photo, et film souvenir en option. Français, anglais, arabe. Dès 250 €.",
         h1: 'Photographe de mariage à Paris',
         lede: "De la mairie à la dernière danse : des photos de mariage naturelles et chaleureuses à Paris et en Île-de-France, par une photographe qui parle français, anglais et arabe.",
         story: [
@@ -229,18 +237,20 @@ module.exports = {
           "Deux familles, deux cultures ? Comme je parle français, anglais et arabe, je peux échanger avec tout le monde, organiser vite les photos de groupe et saisir les traditions qui comptent des deux côtés.",
           'Chaque mariage est livré dans une galerie privée en ligne, en pleine résolution, facile à partager avec vos invités.',
         ],
-        included: ["De 2 heures à la journée complète", 'Photos retouchées en couleur et en noir et blanc', 'Photos de groupe et de famille, organisées dans le calme', 'Une galerie privée en ligne pour vous et vos invités', 'Un appel avant le jour J pour tout préparer'],
+        included: ["De 2 heures à la journée complète", 'Photos retouchées en couleur et en noir et blanc', 'Photos de groupe et de famille, organisées dans le calme', 'Une galerie privée en ligne pour vous et vos invités', 'Un appel avant le jour J pour tout préparer', 'Film souvenir en option : +120 € (mairie), +200 € (demi-journée), +300 € (journée)'],
         faq: [
           ['Pouvez-vous photographier seulement la cérémonie à la mairie ?', 'Oui. La formule mairie commence à 2 heures pour 250 € (jusqu’à 400 € selon la durée) : la cérémonie, les photos de famille et une courte séance de couple juste après.'],
           ['Combien de temps à l’avance faut-il réserver ?', "Pour un samedi entre mai et septembre, le plus tôt possible. Pour un mariage civil en semaine, quelques semaines suffisent souvent."],
           ['Vous déplacez-vous en dehors de Paris ?', "Oui, autour de Paris et en Île-de-France, châteaux compris. Indiquez votre lieu dans l'enveloppe de commande et je vous confirme."],
           ['Nous sommes un couple bilingue ou mixte, est-ce un souci ?', "Bien au contraire. Je parle français, anglais et arabe, les deux familles peuvent me parler directement le jour J."],
+          ['Filmez-vous aussi le mariage ?', "Oui, en option. Je filme les moments naturels pendant que je photographie, et je les monte en un film souvenir avec une musique libre de droits : 1 à 2 minutes et un Reel vertical pour la mairie (+120 €), 3 minutes et un Reel pour la demi-journée (+200 €), 4 à 5 minutes et deux Reels pour la journée complète (+300 €). Le film est livré sous 2 à 3 semaines. Les rushs bruts ne sont pas inclus (+50 € sur demande)."],
+          ['Peut-on demander des modifications après la livraison ?', "Vos photos et votre film sont livrés entièrement retouchés. Toute nouvelle demande de retouche ou de montage après la livraison est facturée en supplément, sur devis selon la demande."],
         ],
       },
       ar: {
         nav: 'مصوّرة أعراس',
         title: 'مصوّرة أعراس في باريس · ميليسا للتصوير',
-        desc: 'تصوير أعراس طبيعي ودافئ في باريس وإيل دو فرانس، من البلدية إلى الرقصة الأخيرة. العربية والفرنسية والإنجليزية. تصوير فوتوغرافي فقط، باقات ابتداءً من 250 €.',
+        desc: 'تصوير أعراس طبيعي ودافئ في باريس وإيل دو فرانس، من البلدية إلى الرقصة الأخيرة. العربية والفرنسية والإنجليزية. تصوير فوتوغرافي مع فيلم تذكاري اختياري، باقات ابتداءً من 250 €.',
         h1: 'مصوّرة أعراس في باريس',
         lede: 'من البلدية إلى الرقصة الأخيرة: صور أعراس طبيعية ودافئة في باريس وإيل دو فرانس، مع مصوّرة تتحدث العربية والفرنسية والإنجليزية.',
         story: [
@@ -248,12 +258,14 @@ module.exports = {
           'عائلتان وثقافتان؟ بما أنني أتحدث العربية والفرنسية والإنجليزية، أستطيع التواصل مع الجميع وتنظيم صور المجموعات بسرعة والتقاط التقاليد المهمة لدى الطرفين.',
           'يُسلَّم كل عرس في معرض خاص على الإنترنت، بدقة كاملة ويسهل مشاركته مع الضيوف.',
         ],
-        included: ['تغطية من ساعتين إلى يوم كامل', 'صور معدّلة بالألوان وبالأبيض والأسود', 'صور جماعية وعائلية منظّمة بهدوء', 'معرض خاص على الإنترنت لكم ولضيوفكم', 'مكالمة قبل اليوم الكبير للتحضير'],
+        included: ['تغطية من ساعتين إلى يوم كامل', 'صور معدّلة بالألوان وبالأبيض والأسود', 'صور جماعية وعائلية منظّمة بهدوء', 'معرض خاص على الإنترنت لكم ولضيوفكم', 'مكالمة قبل اليوم الكبير للتحضير', 'فيلم تذكاري اختياري: +120 € (البلدية)، +200 € (نصف يوم)، +300 € (يوم كامل)'],
         faq: [
           ['هل يمكنكِ تصوير عقد القران في البلدية فقط؟', 'نعم. باقة البلدية تبدأ من ساعتين بسعر 250 € (حتى 400 € حسب المدة): المراسم، صور العائلة وجلسة قصيرة للعروسين بعدها.'],
           ['كم من الوقت مسبقاً يجب أن نحجز؟', 'ليوم سبت بين مايو وسبتمبر، في أقرب وقت ممكن. لعقد قران في أيام الأسبوع، تكفي غالباً بضعة أسابيع.'],
           ['هل تتنقلين خارج باريس؟', 'نعم، حول باريس وفي إيل دو فرانس، بما في ذلك القصور. اذكروا مكان الحفل في ظرف الطلب وسأؤكد لكم.'],
           ['نحن زوجان من ثقافتين مختلفتين، هل هذه مشكلة؟', 'على العكس تماماً. أتحدث العربية والفرنسية والإنجليزية، فتستطيع العائلتان التحدث معي مباشرة يوم العرس.'],
+          ['هل تصوّرين العرس بالفيديو أيضاً؟', 'نعم، كخيار إضافي. أصوّر اللحظات الطبيعية أثناء التصوير الفوتوغرافي، وأمنتجها في فيلم تذكاري بموسيقى خالية من الحقوق: من دقيقة إلى دقيقتين مع ريل عمودي للبلدية (+120 €)، 3 دقائق مع ريل لنصف اليوم (+200 €)، من 4 إلى 5 دقائق مع ريلين لليوم الكامل (+300 €). يُسلَّم الفيلم خلال أسبوعين إلى ثلاثة. اللقطات الخام غير مشمولة (+50 € عند الطلب).'],
+          ['هل يمكننا طلب تعديلات بعد التسليم؟', 'تُسلَّم الصور والفيلم معدّلة بالكامل. أي طلب جديد لإعادة تعديل الصور أو الفيلم بعد التسليم يكون بتكلفة إضافية، حسب الطلب.'],
         ],
       },
     },
@@ -514,7 +526,7 @@ module.exports = {
         faq: [
           ['Do you come to Issy-les-Moulineaux, Meudon and Boulogne-Billancourt?', 'Yes, across the whole Hauts-de-Seine (92): Boulogne-Billancourt, Issy-les-Moulineaux, Meudon, Sèvres, Saint-Cloud, Sceaux, Rueil-Malmaison, Neuilly-sur-Seine and the towns around. Just mention the place in the order envelope.'],
           ['And Versailles?', 'Yes, I go as far as Versailles and the towns around it, for a town hall wedding, a couple session or a proposal. For the château estate, permission may be needed: we look into it together.'],
-          ['How much is a photographer for a town hall wedding in the 92?', 'My town hall package starts at €250 for 2 hours and goes up to €400 depending on length. A half day is €500 and a full day €750. Photography only, no video.'],
+          ['How much is a photographer for a town hall wedding in the 92?', 'My town hall package starts at €250 for 2 hours and goes up to €400 depending on length. A half day is €500 and a full day €750. A souvenir film is available as an option, from +€120.'],
           ['Where can we take couple photos near Boulogne and Issy?', 'The Île Saint-Germain in Issy, the Meudon Observatory terrace for the view over Paris, the Domaine national de Saint-Cloud or the banks of the Seine. I will advise you depending on the season and the time.'],
         ],
       },
@@ -533,7 +545,7 @@ module.exports = {
         faq: [
           ['Vous déplacez-vous à Issy-les-Moulineaux, Meudon et Boulogne-Billancourt ?', "Oui, dans tous les Hauts-de-Seine (92) : Boulogne-Billancourt, Issy-les-Moulineaux, Meudon, Sèvres, Saint-Cloud, Sceaux, Rueil-Malmaison, Neuilly-sur-Seine et les villes voisines. Indiquez simplement le lieu dans l'enveloppe de commande."],
           ['Et à Versailles ?', "Oui, je vais jusqu'à Versailles et dans les villes autour, pour un mariage à la mairie, une séance couple ou une demande. Pour le domaine du château, une autorisation peut être nécessaire : on regarde ça ensemble."],
-          ['Combien coûte un photographe pour un mariage à la mairie dans le 92 ?', "Ma formule mairie commence à 250 € pour 2 heures, et va jusqu'à 400 € selon la durée. La demi-journée est à 500 € et la journée complète à 750 €. Photo uniquement, sans vidéo."],
+          ['Combien coûte un photographe pour un mariage à la mairie dans le 92 ?', "Ma formule mairie commence à 250 € pour 2 heures, et va jusqu'à 400 € selon la durée. La demi-journée est à 500 € et la journée complète à 750 €. Un film souvenir est possible en option, dès +120 €."],
           ['Où faire nos photos de couple près de Boulogne et Issy ?', "L'île Saint-Germain à Issy, la terrasse de l'Observatoire de Meudon pour la vue sur Paris, le domaine national de Saint-Cloud ou les bords de Seine. Je vous conseille selon la saison et l'heure."],
         ],
       },
@@ -552,7 +564,7 @@ module.exports = {
         faq: [
           ['هل تأتين إلى إيسي لي مولينو ومودون وبولونيا بيانكور؟', 'نعم، في كل أو دو سين (92): بولونيا بيانكور، إيسي لي مولينو، مودون، سيفر، سان كلو، سو، رواي مالميزون، نويي سور سين والمدن المجاورة. يكفي أن تذكروا المكان في ظرف الطلب.'],
           ['وفي فرساي؟', 'نعم، أصل حتى فرساي والمدن المحيطة بها، لعقد قران في البلدية أو جلسة أزواج أو طلب زواج. بالنسبة لقصر فرساي، قد يلزم إذن: نتحقّق من ذلك معاً.'],
-          ['كم يكلّف تصوير عقد القران في البلدية في الـ92؟', 'تبدأ باقة البلدية من 250 € لساعتين وتصل إلى 400 € حسب المدة. نصف اليوم بـ500 € واليوم الكامل بـ750 €. تصوير فوتوغرافي فقط، دون فيديو.'],
+          ['كم يكلّف تصوير عقد القران في البلدية في الـ92؟', 'تبدأ باقة البلدية من 250 € لساعتين وتصل إلى 400 € حسب المدة. نصف اليوم بـ500 € واليوم الكامل بـ750 €. فيلم تذكاري متاح كخيار إضافي، ابتداءً من +120 €.'],
           ['أين نلتقط صور الأزواج قرب بولونيا وإيسي؟', 'جزيرة سان جيرمان في إيسي، شرفة مرصد مودون للإطلالة على باريس، حديقة سان كلو الوطنية أو ضفاف السين. أنصحكم حسب الموسم والوقت.'],
         ],
       },
