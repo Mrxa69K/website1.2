@@ -19,6 +19,8 @@ module.exports = async (req, res) => {
     });
   } catch (e) {
     console.error('slots', e.message);
-    res.status(503).json({ error: 'calendar_unavailable' });
+    // ?debug=<CRON_SECRET> shows the real error (to check the Google Calendar setup)
+    const dbg = process.env.CRON_SECRET && q.debug === process.env.CRON_SECRET;
+    res.status(503).json(dbg ? { error: 'calendar_unavailable', detail: e.message } : { error: 'calendar_unavailable' });
   }
 };
