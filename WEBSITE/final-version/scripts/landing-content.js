@@ -60,7 +60,7 @@ module.exports = {
           'When the knee drops, I photograph the whole moment: the surprise, the tears, the ring, the hug. Then we take a few relaxed portraits of the two of you, with Paris right behind you.',
           'Want the full fairytale? I can also set up the decoration for you: lights, candles, flowers, a carpet, or the big "MARRY ME" letters.',
         ],
-        included: ['1 hour on location', '20+ edited photos', 'Delivered within 24 hours', 'A private online gallery to download and share', 'Help choosing the spot and the right time', 'Optional: a vertical video (Reel) of the proposal, +€60'],
+        included: ['1 hour on location', '20+ edited photos', 'Delivered within 24 hours', 'A private online gallery to download and share', 'Help choosing the spot and the right time', 'Optional: a vertical video (Reel) of the proposal, +€30'],
         guides: [
           {
             h2: 'An Eiffel Tower proposal: where and when',
@@ -91,7 +91,7 @@ module.exports = {
           ['What if it rains?', 'We watch the forecast together. We can move the time, or pick a covered spot such as the Louvre arcades.'],
           ['When do we get the photos?', 'Within 24 hours, in a private online gallery you can download and share with family and friends.'],
           ['Do you also do engagement photos?', 'Yes. If you are already engaged, the couple session (1h30, 25+ photos, from €250) is perfect for engagement photos in Paris, by the Eiffel Tower or in a quieter spot.'],
-          ['Can you also film the proposal?', 'Yes, as an option: a 15 to 30 second vertical video (Reel) of the moment, with royalty-free music, for €60 extra. It is filmed at the same time as the photos and delivered within a week.'],
+          ['Can you also film the proposal?', 'Yes, as an option: a 15 to 30 second vertical video (Reel) of the moment, with royalty-free music, for €30 extra. It is filmed at the same time as the photos and delivered within a week.'],
           ['Can we ask for changes after delivery?', 'Your photos are delivered fully edited. Any new request to re-edit photos or the video after delivery is charged extra, quoted according to the request.'],
         ],
       },
@@ -106,7 +106,7 @@ module.exports = {
           "Quand le genou touche le sol, je photographie tout le moment : la surprise, les larmes, la bague, l'étreinte. Ensuite, on fait quelques portraits détendus de vous deux, avec Paris juste derrière.",
           'Envie du conte de fées complet ? Je peux aussi installer la décoration : lumières, bougies, fleurs, tapis, ou les grandes lettres « MARRY ME ».',
         ],
-        included: ['1 heure sur place', '20+ photos retouchées', 'Livrées en 24 h', 'Une galerie privée en ligne pour télécharger et partager', "Mes conseils pour choisir le lieu et l'heure", 'En option : une vidéo verticale (Reel) de la demande, +60 €'],
+        included: ['1 heure sur place', '20+ photos retouchées', 'Livrées en 24 h', 'Une galerie privée en ligne pour télécharger et partager', "Mes conseils pour choisir le lieu et l'heure", 'En option : une vidéo verticale (Reel) de la demande, +30 €'],
         guides: [
           {
             h2: 'Une demande face à la tour Eiffel : où et quand',
@@ -137,7 +137,7 @@ module.exports = {
           ['Et s’il pleut ?', "On surveille la météo ensemble. On peut décaler l'heure, ou choisir un endroit abrité comme les arcades du Louvre."],
           ['Quand recevons-nous les photos ?', 'Sous 24 h, dans une galerie privée en ligne que vous pouvez télécharger et partager avec vos proches.'],
           ['Combien coûte une photographe de demande en mariage à Paris ?', "Chez moi, une demande express de 30 minutes commence à 150 € (10 photos), 200 € avec 20+ photos, et 290 € pour une heure (20+ photos). Toutes les formules sont livrées en 24 h, express comprise. Sur le marché parisien, comptez en général de 200 € à plus de 500 € pour une heure. J'explique tout dans mon article sur les prix, sur le blog."],
-          ['Pouvez-vous aussi filmer la demande ?', "Oui, en option : une vidéo verticale (Reel) de 15 à 30 secondes du moment, avec une musique libre de droits, pour 60 € de plus. Elle est filmée en même temps que les photos et livrée sous une semaine."],
+          ['Pouvez-vous aussi filmer la demande ?', "Oui, en option : une vidéo verticale (Reel) de 15 à 30 secondes du moment, avec une musique libre de droits, pour 30 € de plus. Elle est filmée en même temps que les photos et livrée sous une semaine."],
           ['Peut-on demander des modifications après la livraison ?', "Vos photos sont livrées entièrement retouchées. Toute nouvelle demande de retouche des photos ou de la vidéo après la livraison est facturée en supplément, sur devis selon la demande."],
         ],
       },
@@ -152,7 +152,7 @@ module.exports = {
           'عندما تركعون، أصوّر اللحظة كاملة: المفاجأة، الدموع، الخاتم، والعناق. ثم نلتقط بعض الصور الهادئة لكما معاً وباريس خلفكما.',
           'تريدون الحكاية كاملة؟ يمكنني أيضاً تجهيز الديكور: أضواء، شموع، زهور، سجادة، أو حروف «MARRY ME» الكبيرة.',
         ],
-        included: ['ساعة في المكان', 'أكثر من 20 صورة معدّلة', 'التسليم خلال 24 ساعة', 'معرض خاص على الإنترنت للتحميل والمشاركة', 'مساعدة في اختيار المكان والتوقيت المناسب', 'خيار إضافي: فيديو عمودي (ريل) لطلب الزواج، +60 €'],
+        included: ['ساعة في المكان', 'أكثر من 20 صورة معدّلة', 'التسليم خلال 24 ساعة', 'معرض خاص على الإنترنت للتحميل والمشاركة', 'مساعدة في اختيار المكان والتوقيت المناسب', 'خيار إضافي: فيديو عمودي (ريل) لطلب الزواج، +30 €'],
         guides: [
           {
             h2: 'طلب زواج أمام برج إيفل: أين ومتى',
@@ -182,7 +182,7 @@ module.exports = {
           ['كيف لن يلاحظكِ شريكي؟', 'نتفق مسبقاً على المكان بالضبط وعلى إشارة. أصل مبكراً وأندمج بين الزوار وأبدأ التصوير من بعيد، ثم أقترب بعد قول «نعم».'],
           ['ماذا لو أمطرت؟', 'نتابع حالة الطقس معاً. يمكننا تغيير الموعد أو اختيار مكان مسقوف مثل أروقة اللوفر.'],
           ['متى نستلم الصور؟', 'خلال 24 ساعة، في معرض خاص على الإنترنت يمكنكم تحميله ومشاركته مع العائلة والأصدقاء.'],
-          ['هل يمكنكِ تصوير طلب الزواج بالفيديو أيضاً؟', 'نعم، كخيار إضافي: فيديو عمودي (ريل) من 15 إلى 30 ثانية للحظة، بموسيقى خالية من الحقوق، مقابل 60 € إضافية. يُصوَّر في نفس وقت الصور ويُسلَّم خلال أسبوع.'],
+          ['هل يمكنكِ تصوير طلب الزواج بالفيديو أيضاً؟', 'نعم، كخيار إضافي: فيديو عمودي (ريل) من 15 إلى 30 ثانية للحظة، بموسيقى خالية من الحقوق، مقابل 30 € إضافية. يُصوَّر في نفس وقت الصور ويُسلَّم خلال أسبوع.'],
           ['هل يمكننا طلب تعديلات بعد التسليم؟', 'تُسلَّم الصور معدّلة بالكامل. أي طلب جديد لإعادة تعديل الصور أو الفيديو بعد التسليم يكون بتكلفة إضافية، حسب الطلب.'],
         ],
       },
