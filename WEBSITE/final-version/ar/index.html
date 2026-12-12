@@ -24,7 +24,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shrikhand&amp;family=Fraunces:ital,opsz,wght,SOFT@0,9..144,400..800,100;1,9..144,400..700,100&amp;family=Caveat:wght@500;700&amp;display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lalezar&amp;family=Tajawal:wght@400;500;700;800&amp;family=Aref+Ruqaa:wght@400;700&amp;display=swap">
-<link rel="stylesheet" href="/css/shop.css?v=12">
+<link rel="stylesheet" href="/css/shop.css?v=13">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orestbida/cookieconsent@3.1.0/dist/cookieconsent.css">
 <script>
   // This page is in ar. On the English homepage only, send visitors who chose
@@ -538,7 +538,56 @@
         <div class="row2">
           <div class="field">
             <label class="lbl" for="o-phone">4 · واتساب أو الهاتف (اختياري)</label>
-            <input type="tel" id="o-phone" name="phone" autocomplete="tel" inputmode="tel" placeholder="لردّ أسرع" maxlength="40">
+            <div class="phone-row">
+              <select id="o-cc" aria-label="Country code">
+                <option value="+33" data-cc="FR" title="France">🇫🇷 +33</option>
+                <option value="+44" data-cc="GB" title="UK">🇬🇧 +44</option>
+                <option value="+1" data-cc="US" title="USA / Canada">🇺🇸 +1</option>
+                <option value="+41" data-cc="CH" title="Switzerland">🇨🇭 +41</option>
+                <option value="+32" data-cc="BE" title="Belgium">🇧🇪 +32</option>
+                <option value="+49" data-cc="DE" title="Germany">🇩🇪 +49</option>
+                <option value="+39" data-cc="IT" title="Italy">🇮🇹 +39</option>
+                <option value="+34" data-cc="ES" title="Spain">🇪🇸 +34</option>
+                <option value="+31" data-cc="NL" title="Netherlands">🇳🇱 +31</option>
+                <option value="+351" data-cc="PT" title="Portugal">🇵🇹 +351</option>
+                <option value="+353" data-cc="IE" title="Ireland">🇮🇪 +353</option>
+                <option value="+352" data-cc="LU" title="Luxembourg">🇱🇺 +352</option>
+                <option value="+43" data-cc="AT" title="Austria">🇦🇹 +43</option>
+                <option value="+46" data-cc="SE" title="Sweden">🇸🇪 +46</option>
+                <option value="+47" data-cc="NO" title="Norway">🇳🇴 +47</option>
+                <option value="+45" data-cc="DK" title="Denmark">🇩🇰 +45</option>
+                <option value="+48" data-cc="PL" title="Poland">🇵🇱 +48</option>
+                <option value="+30" data-cc="GR" title="Greece">🇬🇷 +30</option>
+                <option value="+213" data-cc="DZ" title="Algeria">🇩🇿 +213</option>
+                <option value="+212" data-cc="MA" title="Morocco">🇲🇦 +212</option>
+                <option value="+216" data-cc="TN" title="Tunisia">🇹🇳 +216</option>
+                <option value="+20" data-cc="EG" title="Egypt">🇪🇬 +20</option>
+                <option value="+971" data-cc="AE" title="UAE">🇦🇪 +971</option>
+                <option value="+966" data-cc="SA" title="Saudi Arabia">🇸🇦 +966</option>
+                <option value="+974" data-cc="QA" title="Qatar">🇶🇦 +974</option>
+                <option value="+965" data-cc="KW" title="Kuwait">🇰🇼 +965</option>
+                <option value="+961" data-cc="LB" title="Lebanon">🇱🇧 +961</option>
+                <option value="+90" data-cc="TR" title="Turkey">🇹🇷 +90</option>
+                <option value="+972" data-cc="IL" title="Israel">🇮🇱 +972</option>
+                <option value="+91" data-cc="IN" title="India">🇮🇳 +91</option>
+                <option value="+92" data-cc="PK" title="Pakistan">🇵🇰 +92</option>
+                <option value="+86" data-cc="CN" title="China">🇨🇳 +86</option>
+                <option value="+81" data-cc="JP" title="Japan">🇯🇵 +81</option>
+                <option value="+82" data-cc="KR" title="South Korea">🇰🇷 +82</option>
+                <option value="+65" data-cc="SG" title="Singapore">🇸🇬 +65</option>
+                <option value="+63" data-cc="PH" title="Philippines">🇵🇭 +63</option>
+                <option value="+61" data-cc="AU" title="Australia">🇦🇺 +61</option>
+                <option value="+64" data-cc="NZ" title="New Zealand">🇳🇿 +64</option>
+                <option value="+27" data-cc="ZA" title="South Africa">🇿🇦 +27</option>
+                <option value="+234" data-cc="NG" title="Nigeria">🇳🇬 +234</option>
+                <option value="+55" data-cc="BR" title="Brazil">🇧🇷 +55</option>
+                <option value="+52" data-cc="MX" title="Mexico">🇲🇽 +52</option>
+                <option value="+54" data-cc="AR" title="Argentina">🇦🇷 +54</option>
+                <option value="+57" data-cc="CO" title="Colombia">🇨🇴 +57</option>
+                <option value="+56" data-cc="CL" title="Chile">🇨🇱 +56</option>
+              </select>
+              <input type="tel" id="o-phone" name="phone" autocomplete="tel-national" inputmode="tel" placeholder="لردّ أسرع" maxlength="30">
+            </div>
           </div>
           <div class="field">
             <label class="lbl" for="o-source">5 · كيف وجدتموني؟</label>
@@ -699,8 +748,8 @@
 </div>
 
 <script src="/js/supabase-config.js"></script>
-<script src="/js/shop-i18n.js?v=16"></script>
-<script src="/js/shop.js?v=22"></script>
+<script src="/js/shop-i18n.js?v=17"></script>
+<script src="/js/shop.js?v=23"></script>
 <script defer src="https://cdn.jsdelivr.net/gh/orestbida/cookieconsent@3.1.0/dist/cookieconsent.umd.js"></script>
 <script src="/js/analytics.js?v=4" defer></script>
 <script src="/js/cookieconsent-config.js" type="module"></script>

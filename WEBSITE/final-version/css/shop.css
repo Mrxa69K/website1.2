@@ -1240,3 +1240,8 @@ body.theme-concert .stage-beams { display: block; position: fixed; inset: 0; poi
 .gift-fields .field { margin-top: 10px; }
 .gift-fields textarea { min-height: 64px; }
 .gift-note { margin: 10px 0 0; font-size: 14px; font-style: italic; color: var(--ink-soft); }
+
+/* WhatsApp field: country code + number */
+.order .phone-row { display: flex; gap: 6px; }
+.order .phone-row select { flex: 0 0 auto; width: 6.2em; padding-left: 8px; padding-right: 4px; }
+.order .phone-row input { flex: 1 1 auto; min-width: 0; }

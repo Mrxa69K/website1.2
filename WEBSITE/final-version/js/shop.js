@@ -771,10 +771,31 @@
     }
   }
 
+  // WhatsApp number = chosen country code + national number ("+44 7700 900123");
+  // a number typed with its own +code wins, a leading 0 is dropped
+  const ccSel = document.getElementById('o-cc');
+  function fullPhone() {
+    const raw = (document.getElementById('o-phone') || {}).value || '';
+    let n = raw.trim().replace(/[^\d+ ]/g, '').replace(/\s+/g, ' ').slice(0, 30);
+    if (!n) return '';
+    if (n.startsWith('00')) n = '+' + n.slice(2);
+    if (n.startsWith('+')) return n;
+    return ((ccSel && ccSel.value) || '+33') + ' ' + n.replace(/^0+/, '');
+  }
+  if (ccSel) {
+    // preselect the visitor's country from the browser language (en-GB -> GB), France otherwise
+    let region = '';
+    try { region = ((navigator.languages && navigator.languages[0]) || navigator.language || '').split('-')[1] || ''; } catch (e) { /* ignore */ }
+    const lang = (document.documentElement.lang || '').slice(0, 2);
+    const opt = (region && ccSel.querySelector('option[data-cc="' + region.toUpperCase() + '"]'))
+      || ccSel.querySelector('option[data-cc="' + (lang === 'en' ? 'GB' : 'FR') + '"]');
+    if (opt) ccSel.value = opt.value;
+  }
+
   form.addEventListener('submit', e => {
     e.preventDefault();
     const fName = document.getElementById('o-name'), fContact = document.getElementById('o-email');
-    const name = fName.value.trim(), contact = fContact.value.trim() || document.getElementById('o-phone').value.trim();
+    const name = fName.value.trim(), contact = fContact.value.trim() || fullPhone();
     const err = document.getElementById('o-err');
     if (!name || contact.length < 3) { err.hidden = false; (name ? fContact : fName).focus(); return; }
     err.hidden = true;
@@ -783,7 +804,7 @@
     const gErr = document.getElementById('o-gift-err');
     if (gift && !gift.to) { gErr.hidden = false; document.getElementById('o-gift-to').focus(); return; }
     gErr.hidden = true;
-    const phone = gv('o-phone').slice(0, 40), source = document.getElementById('o-source').value;
+    const phone = fullPhone(), source = document.getElementById('o-source').value;
     const sess = form.querySelector('input[name="session"]:checked').value;
     const ol = form.querySelector('input[name="lang"]:checked').value;
     const dv = document.getElementById('o-date').value;

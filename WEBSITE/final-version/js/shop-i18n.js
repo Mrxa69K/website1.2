@@ -212,7 +212,7 @@ window.SHOP_I18N = {
     '2 · Your name': { fr: '2 · Votre nom', ar: '2 · اسمكم' },
     '3 · Email': { fr: '3 · E-mail', ar: '3 · البريد الإلكتروني' },
     '4 · WhatsApp or phone (optional)': { fr: '4 · WhatsApp ou téléphone (facultatif)', ar: '4 · واتساب أو الهاتف (اختياري)' },
-    'For a faster reply': { fr: 'Pour une réponse plus rapide', ar: 'لردّ أسرع' },
+    'For a faster reply': { fr: 'Réponse plus rapide', ar: 'لردّ أسرع' },
     '5 · How did you find me?': { fr: '5 · Comment m’avez-vous trouvée ?', ar: '5 · كيف وجدتموني؟' },
     'Choose (optional)': { fr: 'Choisir (facultatif)', ar: 'اختاروا (اختياري)' },
     'ChatGPT or another AI': { fr: 'ChatGPT ou une autre IA', ar: 'ChatGPT أو ذكاء اصطناعي آخر' },
