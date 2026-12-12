@@ -6,8 +6,12 @@ import confirm from '../../api/confirm.js';
 import telegram from '../../api/telegram.js';
 import daily from '../../api/daily.js';
 import unsubscribe from '../../api/unsubscribe.js';
+import slots from '../../api/slots.js';
+import book from '../../api/book.js';
+import stripe from '../../api/stripe.js';
+import booking from '../../api/booking.js';
 
-const ROUTES = { lead, confirm, telegram, daily, unsubscribe };
+const ROUTES = { lead, confirm, telegram, daily, unsubscribe, slots, book, stripe, booking };
 
 export async function onRequest(ctx) {
   const { request, env, params } = ctx;
@@ -24,15 +28,15 @@ export async function onRequest(ctx) {
   for (const [k, v] of request.headers) headers[k.toLowerCase()] = v;
   if (!headers['x-forwarded-for']) headers['x-forwarded-for'] = request.headers.get('cf-connecting-ip') || '';
 
-  let body;
+  let body, raw;
   if (method !== 'GET' && method !== 'HEAD') {
-    const raw = await request.text();
+    raw = await request.text();
     const type = headers['content-type'] || '';
     if (type.includes('application/json')) { try { body = JSON.parse(raw || '{}'); } catch (e) { body = raw; } }
     else if (type.includes('application/x-www-form-urlencoded')) body = Object.fromEntries(new URLSearchParams(raw));
     else body = raw;
   }
-  const req = { method, headers, body, query: Object.fromEntries(url.searchParams), url: url.pathname + url.search };
+  const req = { method, headers, body, rawBody: raw, query: Object.fromEntries(url.searchParams), url: url.pathname + url.search };
 
   let status = 200, payload = null;
   const out = new Headers();

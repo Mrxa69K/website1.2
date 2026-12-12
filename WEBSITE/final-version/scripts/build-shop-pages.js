@@ -23,6 +23,12 @@ const sandbox = { window: {} };
 vm.runInNewContext(fs.readFileSync(path.join(ROOT, 'js/shop-i18n.js'), 'utf8'), sandbox);
 const I18N = sandbox.window.SHOP_I18N;
 const C = require('./landing-content.js');
+// services that can be booked and paid online (scripts/build-booking.js, api/_booking.js)
+// switched on once Stripe and the Google Calendar are connected (set BOOKING_LIVE to true and rebuild)
+const BOOKING_LIVE = false;
+const ONLINE = BOOKING_LIVE ? { proposal: 'proposal', couple: 'couple', group: 'family' } : {};
+const BOOK_PATH = { en: '/book/', fr: '/fr/reserver/', ar: '/ar/book/' };
+const BOOK_ONLINE = { en: 'Book online', fr: 'Réserver en ligne', ar: 'احجزوا عبر الإنترنت' };
 const B = require('./blog-content.js');
 const A = require('./about-content.js');
 const R = require('./reviews-content.js');
@@ -186,7 +192,8 @@ ${pixel}
     <p class="lede">${escHTML(t.lede)}</p>
     <p class="lp-stars"><span aria-hidden="true">★★★★★</span> ${escHTML(ui.reviews)}</p>
     <div class="lp-cta">
-      <a class="btn orange" href="${home}?go=book&amp;session=${s.session}${q}">${escHTML(bookLabel)}</a>
+${ONLINE[s.key] ? `      <a class="btn orange" href="${BOOK_PATH[l]}?type=${ONLINE[s.key]}">${escHTML(BOOK_ONLINE[l])}</a>
+      <a class="btn" href="${home}?go=book&amp;session=${s.session}${q}">${escHTML(bookLabel)}</a>` : `      <a class="btn orange" href="${home}?go=book&amp;session=${s.session}${q}">${escHTML(bookLabel)}</a>`}
       <a class="btn" href="${home}#album/${s.album}">${escHTML(ui.album)}</a>
     </div>
   </header>

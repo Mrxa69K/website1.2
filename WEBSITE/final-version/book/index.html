@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Book a Photo Session in Paris Online · Melissa Photography</title>
+<meta name="description" content="Book your surprise proposal, couple session, portrait or family shoot in Paris online: live free slots, secure payment with Stripe.">
+<meta name="theme-color" content="#f6c3cf">
+<link rel="canonical" href="https://www.melissaphotographyparis.fr/book/">
+<link rel="alternate" hreflang="fr" href="https://www.melissaphotographyparis.fr/fr/reserver/">
+<link rel="alternate" hreflang="en" href="https://www.melissaphotographyparis.fr/book/">
+<link rel="alternate" hreflang="ar" href="https://www.melissaphotographyparis.fr/ar/book/">
+<link rel="alternate" hreflang="x-default" href="https://www.melissaphotographyparis.fr/book/">
+<meta property="og:title" content="Book a Photo Session in Paris Online · Melissa Photography">
+<meta property="og:description" content="Book your surprise proposal, couple session, portrait or family shoot in Paris online: live free slots, secure payment with Stripe.">
+<meta property="og:image" content="https://www.melissaphotographyparis.fr/images/email/proposal-bir-hakeim-night.jpg">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&amp;family=Inter:wght@400;500;600&amp;display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orestbida/cookieconsent@3.1.0/dist/cookieconsent.css">
+<link rel="stylesheet" href="/css/booking.css?v=1">
+<script>try { localStorage.setItem('shop-lang', 'en'); } catch (e) {}</script>
+</head>
+<body>
+<header class="bk-top"><a href="/" class="bk-brand">Melissa Photography Paris</a></header>
+<main class="bk">
+  <section id="bk-form">
+    <h1>Book your session</h1>
+    <p class="bk-lede">Pick your session and a free slot, then pay a deposit or the full amount online.</p>
+    <p class="bk-msg" id="bk-cancel" hidden>The payment was cancelled and the slot is free again. You can start over whenever you like.</p>
+
+    <h2>Your session</h2>
+    <label>Session<select id="bk-type"></select></label>
+    <label>Package<select id="bk-pack"></select><span class="bk-hint" id="bk-pack-info"></span></label>
+    <div class="bk-row">
+      <label>Date<select id="bk-date" disabled><option>Loading free slots…</option></select></label>
+      <label>Time<select id="bk-time" disabled></select></label>
+    </div>
+    <p class="bk-hint" id="bk-slot-note"></p>
+    <label class="bk-check"><input type="checkbox" id="bk-video"><span><b>Add a Reel video</b><small>15 to 30 seconds, vertical format, delivered within a week.</small></span><em id="bk-video-price"></em></label>
+
+    <h2>Your details</h2>
+    <label>Your first names<input id="bk-name" autocomplete="name" maxlength="120" placeholder="E.g. Mark and Huriya"></label>
+    <label>E-mail<input id="bk-email" type="email" autocomplete="email" maxlength="200"></label>
+    <label for="bk-phone">WhatsApp</label>
+    <div class="bk-phone"><select id="bk-cc" aria-label="WhatsApp">
+                <option value="+33" data-cc="FR" title="France">🇫🇷 +33</option>
+                <option value="+44" data-cc="GB" title="UK">🇬🇧 +44</option>
+                <option value="+1" data-cc="US" title="USA / Canada">🇺🇸 +1</option>
+                <option value="+41" data-cc="CH" title="Switzerland">🇨🇭 +41</option>
+                <option value="+32" data-cc="BE" title="Belgium">🇧🇪 +32</option>
+                <option value="+49" data-cc="DE" title="Germany">🇩🇪 +49</option>
+                <option value="+39" data-cc="IT" title="Italy">🇮🇹 +39</option>
+                <option value="+34" data-cc="ES" title="Spain">🇪🇸 +34</option>
+                <option value="+31" data-cc="NL" title="Netherlands">🇳🇱 +31</option>
+                <option value="+351" data-cc="PT" title="Portugal">🇵🇹 +351</option>
+                <option value="+353" data-cc="IE" title="Ireland">🇮🇪 +353</option>
+                <option value="+352" data-cc="LU" title="Luxembourg">🇱🇺 +352</option>
+                <option value="+43" data-cc="AT" title="Austria">🇦🇹 +43</option>
+                <option value="+46" data-cc="SE" title="Sweden">🇸🇪 +46</option>
+                <option value="+47" data-cc="NO" title="Norway">🇳🇴 +47</option>
+                <option value="+45" data-cc="DK" title="Denmark">🇩🇰 +45</option>
+                <option value="+48" data-cc="PL" title="Poland">🇵🇱 +48</option>
+                <option value="+30" data-cc="GR" title="Greece">🇬🇷 +30</option>
+                <option value="+213" data-cc="DZ" title="Algeria">🇩🇿 +213</option>
+                <option value="+212" data-cc="MA" title="Morocco">🇲🇦 +212</option>
+                <option value="+216" data-cc="TN" title="Tunisia">🇹🇳 +216</option>
+                <option value="+20" data-cc="EG" title="Egypt">🇪🇬 +20</option>
+                <option value="+971" data-cc="AE" title="UAE">🇦🇪 +971</option>
+                <option value="+966" data-cc="SA" title="Saudi Arabia">🇸🇦 +966</option>
+                <option value="+974" data-cc="QA" title="Qatar">🇶🇦 +974</option>
+                <option value="+965" data-cc="KW" title="Kuwait">🇰🇼 +965</option>
+                <option value="+961" data-cc="LB" title="Lebanon">🇱🇧 +961</option>
+                <option value="+90" data-cc="TR" title="Turkey">🇹🇷 +90</option>
+                <option value="+972" data-cc="IL" title="Israel">🇮🇱 +972</option>
+                <option value="+91" data-cc="IN" title="India">🇮🇳 +91</option>
+                <option value="+92" data-cc="PK" title="Pakistan">🇵🇰 +92</option>
+                <option value="+86" data-cc="CN" title="China">🇨🇳 +86</option>
+                <option value="+81" data-cc="JP" title="Japan">🇯🇵 +81</option>
+                <option value="+82" data-cc="KR" title="South Korea">🇰🇷 +82</option>
+                <option value="+65" data-cc="SG" title="Singapore">🇸🇬 +65</option>
+                <option value="+63" data-cc="PH" title="Philippines">🇵🇭 +63</option>
+                <option value="+61" data-cc="AU" title="Australia">🇦🇺 +61</option>
+                <option value="+64" data-cc="NZ" title="New Zealand">🇳🇿 +64</option>
+                <option value="+27" data-cc="ZA" title="South Africa">🇿🇦 +27</option>
+                <option value="+234" data-cc="NG" title="Nigeria">🇳🇬 +234</option>
+                <option value="+55" data-cc="BR" title="Brazil">🇧🇷 +55</option>
+                <option value="+52" data-cc="MX" title="Mexico">🇲🇽 +52</option>
+                <option value="+54" data-cc="AR" title="Argentina">🇦🇷 +54</option>
+                <option value="+57" data-cc="CO" title="Colombia">🇨🇴 +57</option>
+                <option value="+56" data-cc="CL" title="Chile">🇨🇱 +56</option>
+              </select><input id="bk-phone" type="tel" autocomplete="tel-national" maxlength="30" placeholder="Number"></div>
+    <label>A word about your plans (optional)<textarea id="bk-notes" rows="3" maxlength="1500" placeholder="Preferred spot, surprise or not, number of people…"></textarea></label>
+    <input id="bk-website" class="bk-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+    <h2>Payment</h2>
+    <label class="bk-radio"><input type="radio" name="bk-pay" value="deposit" checked><span><b>Deposit</b><small id="bk-rest-info">The rest is paid on the day</small></span><em id="bk-dep-amt"></em></label>
+    <label class="bk-radio"><input type="radio" name="bk-pay" value="full"><span><b>Pay in full</b><small>Nothing left to pay on the day</small></span><em id="bk-full-amt"></em></label>
+
+    <div class="bk-total"><span>Total</span><strong id="bk-total"></strong></div>
+    <p class="bk-err" id="bk-err" role="alert"></p>
+    <button type="button" class="bk-btn" id="bk-pay"></button>
+    <p class="bk-hint bk-center">Card, Apple Pay or Google Pay. Secure payment by Stripe.</p>
+    <p class="bk-other"><a href="/#shop">A wedding, an event or a proposal with decoration? Write to me for a quote.</a></p>
+  </section>
+
+  <section id="bk-done" hidden>
+    <div class="bk-ok" aria-hidden="true"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+    <h1 id="bk-done-title">Confirming your payment…</h1>
+    <p class="bk-lede" id="bk-done-lede"></p>
+    <dl class="bk-sum" id="bk-sum" hidden>
+      <div><dt>Session</dt><dd id="d-type"></dd></div>
+      <div><dt>Date</dt><dd id="d-date"></dd></div>
+      <div><dt>Paid</dt><dd id="d-paid"></dd></div>
+      <div><dt>Left to pay on the day</dt><dd id="d-rest"></dd></div>
+    </dl>
+    <p class="bk-lede" id="bk-next" hidden>I will message you on WhatsApp within 24 hours to agree on the exact spot and our discreet signal.</p>
+    <a class="bk-btn bk-btn-ghost" id="bk-ics" hidden href="#">Add to my calendar</a>
+    <p class="bk-center"><a href="/">Back to the website</a></p>
+  </section>
+</main>
+<script>window.BOOKING = {"lang":"en","video":30,"deposit":50,"catalog":{"proposal":{"name":"Marriage proposal","sparkle":true,"packs":[{"id":"express","name":"Express","info":"30 min, 10 edited photos, delivered within 24 h","price":150},{"id":"expressplus","name":"Express+","info":"30 min, 20+ edited photos, delivered within 24 h","price":200},{"id":"hour","name":"One hour","info":"1 h, 20+ edited photos, delivered within 24 h","price":290}]},"couple":{"name":"Couple session","sparkle":false,"packs":[{"id":"couple","name":"Couple session","info":"1h30, 25+ edited photos, private gallery","price":250}]},"portrait":{"name":"Portrait","sparkle":false,"packs":[{"id":"portrait","name":"Portrait","info":"1 h, edited photos, private gallery","price":150}]},"family":{"name":"Family or friends","sparkle":false,"packs":[{"id":"fam4","name":"3 or 4 people","info":"1 h, 25+ edited photos","price":145},{"id":"fam5","name":"5 people","info":"1 h, 25+ edited photos","price":175},{"id":"fam6","name":"6 people","info":"1 h, 25+ edited photos","price":205}]}},"t":{"path":"/book/","lang":"en","dir":"ltr","home":"/","title":"Book a Photo Session in Paris Online · Melissa Photography","desc":"Book your surprise proposal, couple session, portrait or family shoot in Paris online: live free slots, secure payment with Stripe.","h1":"Book your session","lede":"Pick your session and a free slot, then pay a deposit or the full amount online.","step1":"Your session","step2":"Your details","step3":"Payment","type":"Session","pack":"Package","date":"Date","time":"Time","loading":"Loading free slots…","none":"No free slot on these dates","more":"Show more dates","sparkleNote":"After dark, the Eiffel Tower sparkles for 5 minutes at the start of every hour.","sunsetNote":"The sunset slot gives the softest light.","video":"Add a Reel video","videoInfo":"15 to 30 seconds, vertical format, delivered within a week.","name":"Your first names","namePh":"E.g. Mark and Huriya","email":"E-mail","wa":"WhatsApp","waPh":"Number","notes":"A word about your plans (optional)","notesPh":"Preferred spot, surprise or not, number of people…","payDeposit":"Deposit","payDepositInfo":"The rest is paid on the day","payFull":"Pay in full","payFullInfo":"Nothing left to pay on the day","total":"Total","payBtn":"Pay €{x} with Stripe","payNote":"Card, Apple Pay or Google Pay. Secure payment by Stripe.","other":"A wedding, an event or a proposal with decoration? Write to me for a quote.","otherLink":"/#shop","errContact":"Please enter your first names and a valid e-mail.","errSlot":"Please choose a date and a time.","errTaken":"This slot was just booked. Please choose another one.","errDown":"Online booking is unavailable right now. Please write to me through the contact form.","doneTitle":"You're booked!","doneWait":"Confirming your payment…","doneLede":"Thank you {n}. Your payment is received and a confirmation e-mail is on its way.","dType":"Session","dDate":"Date","dPaid":"Paid","dRest":"Left to pay on the day","doneNext":"I will message you on WhatsApp within 24 hours to agree on the exact spot and our discreet signal.","addCal":"Add to my calendar","back":"Back to the website","cancelled":"The payment was cancelled and the slot is free again. You can start over whenever you like.","from":"from"},"euro":"€{x}"};</script>
+<script src="/js/booking.js?v=1" defer></script>
+<script defer src="https://cdn.jsdelivr.net/gh/orestbida/cookieconsent@3.1.0/dist/cookieconsent.umd.js"></script>
+<script src="/js/analytics.js?v=4" defer></script>
+<script src="/js/cookieconsent-config.js" type="module"></script>
+</body>
+</html>

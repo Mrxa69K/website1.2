@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Réserver une séance photo à Paris en ligne · Melissa Photography</title>
+<meta name="description" content="Réservez en ligne votre demande en mariage, séance couple, portrait ou séance famille à Paris : créneaux libres en direct, paiement sécurisé par Stripe.">
+<meta name="theme-color" content="#f6c3cf">
+<link rel="canonical" href="https://www.melissaphotographyparis.fr/fr/reserver/">
+<link rel="alternate" hreflang="fr" href="https://www.melissaphotographyparis.fr/fr/reserver/">
+<link rel="alternate" hreflang="en" href="https://www.melissaphotographyparis.fr/book/">
+<link rel="alternate" hreflang="ar" href="https://www.melissaphotographyparis.fr/ar/book/">
+<link rel="alternate" hreflang="x-default" href="https://www.melissaphotographyparis.fr/book/">
+<meta property="og:title" content="Réserver une séance photo à Paris en ligne · Melissa Photography">
+<meta property="og:description" content="Réservez en ligne votre demande en mariage, séance couple, portrait ou séance famille à Paris : créneaux libres en direct, paiement sécurisé par Stripe.">
+<meta property="og:image" content="https://www.melissaphotographyparis.fr/images/email/proposal-bir-hakeim-night.jpg">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&amp;family=Inter:wght@400;500;600&amp;display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orestbida/cookieconsent@3.1.0/dist/cookieconsent.css">
+<link rel="stylesheet" href="/css/booking.css?v=1">
+<script>try { localStorage.setItem('shop-lang', 'fr'); } catch (e) {}</script>
+</head>
+<body>
+<header class="bk-top"><a href="/fr/" class="bk-brand">Melissa Photography Paris</a></header>
+<main class="bk">
+  <section id="bk-form">
+    <h1>Réserver votre séance</h1>
+    <p class="bk-lede">Choisissez votre séance et un créneau libre, puis réglez un acompte ou la totalité en ligne.</p>
+    <p class="bk-msg" id="bk-cancel" hidden>Le paiement a été annulé et le créneau est de nouveau libre. Vous pouvez recommencer quand vous voulez.</p>
+
+    <h2>Votre séance</h2>
+    <label>Séance<select id="bk-type"></select></label>
+    <label>Formule<select id="bk-pack"></select><span class="bk-hint" id="bk-pack-info"></span></label>
+    <div class="bk-row">
+      <label>Date<select id="bk-date" disabled><option>Chargement des créneaux…</option></select></label>
+      <label>Heure<select id="bk-time" disabled></select></label>
+    </div>
+    <p class="bk-hint" id="bk-slot-note"></p>
+    <label class="bk-check"><input type="checkbox" id="bk-video"><span><b>Ajouter une vidéo Reel</b><small>15 à 30 secondes, au format vertical, livrée sous une semaine.</small></span><em id="bk-video-price"></em></label>
+
+    <h2>Vos coordonnées</h2>
+    <label>Vos prénoms<input id="bk-name" autocomplete="name" maxlength="120" placeholder="Ex. Mark et Huriya"></label>
+    <label>E-mail<input id="bk-email" type="email" autocomplete="email" maxlength="200"></label>
+    <label for="bk-phone">WhatsApp</label>
+    <div class="bk-phone"><select id="bk-cc" aria-label="WhatsApp">
+                <option value="+33" data-cc="FR" title="France">🇫🇷 +33</option>
+                <option value="+44" data-cc="GB" title="UK">🇬🇧 +44</option>
+                <option value="+1" data-cc="US" title="USA / Canada">🇺🇸 +1</option>
+                <option value="+41" data-cc="CH" title="Switzerland">🇨🇭 +41</option>
+                <option value="+32" data-cc="BE" title="Belgium">🇧🇪 +32</option>
+                <option value="+49" data-cc="DE" title="Germany">🇩🇪 +49</option>
+                <option value="+39" data-cc="IT" title="Italy">🇮🇹 +39</option>
+                <option value="+34" data-cc="ES" title="Spain">🇪🇸 +34</option>
+                <option value="+31" data-cc="NL" title="Netherlands">🇳🇱 +31</option>
+                <option value="+351" data-cc="PT" title="Portugal">🇵🇹 +351</option>
+                <option value="+353" data-cc="IE" title="Ireland">🇮🇪 +353</option>
+                <option value="+352" data-cc="LU" title="Luxembourg">🇱🇺 +352</option>
+                <option value="+43" data-cc="AT" title="Austria">🇦🇹 +43</option>
+                <option value="+46" data-cc="SE" title="Sweden">🇸🇪 +46</option>
+                <option value="+47" data-cc="NO" title="Norway">🇳🇴 +47</option>
+                <option value="+45" data-cc="DK" title="Denmark">🇩🇰 +45</option>
+                <option value="+48" data-cc="PL" title="Poland">🇵🇱 +48</option>
+                <option value="+30" data-cc="GR" title="Greece">🇬🇷 +30</option>
+                <option value="+213" data-cc="DZ" title="Algeria">🇩🇿 +213</option>
+                <option value="+212" data-cc="MA" title="Morocco">🇲🇦 +212</option>
+                <option value="+216" data-cc="TN" title="Tunisia">🇹🇳 +216</option>
+                <option value="+20" data-cc="EG" title="Egypt">🇪🇬 +20</option>
+                <option value="+971" data-cc="AE" title="UAE">🇦🇪 +971</option>
+                <option value="+966" data-cc="SA" title="Saudi Arabia">🇸🇦 +966</option>
+                <option value="+974" data-cc="QA" title="Qatar">🇶🇦 +974</option>
+                <option value="+965" data-cc="KW" title="Kuwait">🇰🇼 +965</option>
+                <option value="+961" data-cc="LB" title="Lebanon">🇱🇧 +961</option>
+                <option value="+90" data-cc="TR" title="Turkey">🇹🇷 +90</option>
+                <option value="+972" data-cc="IL" title="Israel">🇮🇱 +972</option>
+                <option value="+91" data-cc="IN" title="India">🇮🇳 +91</option>
+                <option value="+92" data-cc="PK" title="Pakistan">🇵🇰 +92</option>
+                <option value="+86" data-cc="CN" title="China">🇨🇳 +86</option>
+                <option value="+81" data-cc="JP" title="Japan">🇯🇵 +81</option>
+                <option value="+82" data-cc="KR" title="South Korea">🇰🇷 +82</option>
+                <option value="+65" data-cc="SG" title="Singapore">🇸🇬 +65</option>
+                <option value="+63" data-cc="PH" title="Philippines">🇵🇭 +63</option>
+                <option value="+61" data-cc="AU" title="Australia">🇦🇺 +61</option>
+                <option value="+64" data-cc="NZ" title="New Zealand">🇳🇿 +64</option>
+                <option value="+27" data-cc="ZA" title="South Africa">🇿🇦 +27</option>
+                <option value="+234" data-cc="NG" title="Nigeria">🇳🇬 +234</option>
+                <option value="+55" data-cc="BR" title="Brazil">🇧🇷 +55</option>
+                <option value="+52" data-cc="MX" title="Mexico">🇲🇽 +52</option>
+                <option value="+54" data-cc="AR" title="Argentina">🇦🇷 +54</option>
+                <option value="+57" data-cc="CO" title="Colombia">🇨🇴 +57</option>
+                <option value="+56" data-cc="CL" title="Chile">🇨🇱 +56</option>
+              </select><input id="bk-phone" type="tel" autocomplete="tel-national" maxlength="30" placeholder="Numéro"></div>
+    <label>Un mot sur votre projet (facultatif)<textarea id="bk-notes" rows="3" maxlength="1500" placeholder="Lieu souhaité, surprise ou non, nombre de personnes…"></textarea></label>
+    <input id="bk-website" class="bk-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+    <h2>Paiement</h2>
+    <label class="bk-radio"><input type="radio" name="bk-pay" value="deposit" checked><span><b>Acompte</b><small id="bk-rest-info">Le reste se règle sur place</small></span><em id="bk-dep-amt"></em></label>
+    <label class="bk-radio"><input type="radio" name="bk-pay" value="full"><span><b>Tout payer</b><small>Plus rien à prévoir le jour J</small></span><em id="bk-full-amt"></em></label>
+
+    <div class="bk-total"><span>Total</span><strong id="bk-total"></strong></div>
+    <p class="bk-err" id="bk-err" role="alert"></p>
+    <button type="button" class="bk-btn" id="bk-pay"></button>
+    <p class="bk-hint bk-center">Carte, Apple Pay ou Google Pay. Paiement sécurisé par Stripe.</p>
+    <p class="bk-other"><a href="/fr/#shop">Un mariage, un événement ou une demande avec décoration ? Écrivez-moi pour un devis.</a></p>
+  </section>
+
+  <section id="bk-done" hidden>
+    <div class="bk-ok" aria-hidden="true"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+    <h1 id="bk-done-title">Paiement en cours de confirmation…</h1>
+    <p class="bk-lede" id="bk-done-lede"></p>
+    <dl class="bk-sum" id="bk-sum" hidden>
+      <div><dt>Séance</dt><dd id="d-type"></dd></div>
+      <div><dt>Date</dt><dd id="d-date"></dd></div>
+      <div><dt>Payé</dt><dd id="d-paid"></dd></div>
+      <div><dt>Reste sur place</dt><dd id="d-rest"></dd></div>
+    </dl>
+    <p class="bk-lede" id="bk-next" hidden>Je vous écris sur WhatsApp sous 24 h pour convenir du lieu exact et de notre signal discret.</p>
+    <a class="bk-btn bk-btn-ghost" id="bk-ics" hidden href="#">Ajouter à mon calendrier</a>
+    <p class="bk-center"><a href="/fr/">Retour au site</a></p>
+  </section>
+</main>
+<script>window.BOOKING = {"lang":"fr","video":30,"deposit":50,"catalog":{"proposal":{"name":"Demande en mariage","sparkle":true,"packs":[{"id":"express","name":"Express","info":"30 min, 10 photos retouchées, livrées en 24 h","price":150},{"id":"expressplus","name":"Express+","info":"30 min, 20+ photos retouchées, livrées en 24 h","price":200},{"id":"hour","name":"Une heure","info":"1 h, 20+ photos retouchées, livrées en 24 h","price":290}]},"couple":{"name":"Séance couple","sparkle":false,"packs":[{"id":"couple","name":"Séance couple","info":"1 h 30, 25+ photos retouchées, galerie privée","price":250}]},"portrait":{"name":"Portrait","sparkle":false,"packs":[{"id":"portrait","name":"Portrait","info":"1 h, photos retouchées, galerie privée","price":150}]},"family":{"name":"Famille ou amis","sparkle":false,"packs":[{"id":"fam4","name":"3 ou 4 personnes","info":"1 h, 25+ photos retouchées","price":145},{"id":"fam5","name":"5 personnes","info":"1 h, 25+ photos retouchées","price":175},{"id":"fam6","name":"6 personnes","info":"1 h, 25+ photos retouchées","price":205}]}},"t":{"path":"/fr/reserver/","lang":"fr","dir":"ltr","home":"/fr/","title":"Réserver une séance photo à Paris en ligne · Melissa Photography","desc":"Réservez en ligne votre demande en mariage, séance couple, portrait ou séance famille à Paris : créneaux libres en direct, paiement sécurisé par Stripe.","h1":"Réserver votre séance","lede":"Choisissez votre séance et un créneau libre, puis réglez un acompte ou la totalité en ligne.","step1":"Votre séance","step2":"Vos coordonnées","step3":"Paiement","type":"Séance","pack":"Formule","date":"Date","time":"Heure","loading":"Chargement des créneaux…","none":"Aucun créneau libre sur ces dates","more":"Voir plus de dates","sparkleNote":"À la nuit tombée, la tour Eiffel scintille 5 minutes au début de chaque heure.","sunsetNote":"Le créneau du coucher du soleil donne la lumière la plus douce.","video":"Ajouter une vidéo Reel","videoInfo":"15 à 30 secondes, au format vertical, livrée sous une semaine.","name":"Vos prénoms","namePh":"Ex. Mark et Huriya","email":"E-mail","wa":"WhatsApp","waPh":"Numéro","notes":"Un mot sur votre projet (facultatif)","notesPh":"Lieu souhaité, surprise ou non, nombre de personnes…","payDeposit":"Acompte","payDepositInfo":"Le reste se règle sur place","payFull":"Tout payer","payFullInfo":"Plus rien à prévoir le jour J","total":"Total","payBtn":"Payer {x} € avec Stripe","payNote":"Carte, Apple Pay ou Google Pay. Paiement sécurisé par Stripe.","other":"Un mariage, un événement ou une demande avec décoration ? Écrivez-moi pour un devis.","otherLink":"/fr/#shop","errContact":"Indiquez vos prénoms et un e-mail valide.","errSlot":"Choisissez une date et une heure.","errTaken":"Ce créneau vient d’être réservé. Choisissez-en un autre.","errDown":"La réservation en ligne est momentanément indisponible. Écrivez-moi via le formulaire de contact.","doneTitle":"C'est réservé !","doneWait":"Paiement en cours de confirmation…","doneLede":"Merci {n}. Votre paiement est bien reçu et un e-mail de confirmation vient de partir.","dType":"Séance","dDate":"Date","dPaid":"Payé","dRest":"Reste sur place","doneNext":"Je vous écris sur WhatsApp sous 24 h pour convenir du lieu exact et de notre signal discret.","addCal":"Ajouter à mon calendrier","back":"Retour au site","cancelled":"Le paiement a été annulé et le créneau est de nouveau libre. Vous pouvez recommencer quand vous voulez.","from":"dès"},"euro":"{x} €"};</script>
+<script src="/js/booking.js?v=1" defer></script>
+<script defer src="https://cdn.jsdelivr.net/gh/orestbida/cookieconsent@3.1.0/dist/cookieconsent.umd.js"></script>
+<script src="/js/analytics.js?v=4" defer></script>
+<script src="/js/cookieconsent-config.js" type="module"></script>
+</body>
+</html>
