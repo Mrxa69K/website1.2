@@ -34,7 +34,7 @@ window.SHOP_I18N = {
     'Portraits & Couples': { fr: 'Portraits & Couples', ar: 'بورتريه وأزواج' },
     'Open': { fr: 'Ouvert', ar: 'مفتوح' },
     'Enter': { fr: 'Entrer', ar: 'ادخلوا' },
-    'The door is open, darling. Come on in.': { fr: 'La porte est ouverte. Entrez, je vous attends !', ar: 'الباب مفتوح يا أعزّائي، تفضّلوا بالدخول.' },
+    'The door is always open for you, my dears.': { fr: 'La porte est toujours ouverte pour vous, mes chers.', ar: 'الباب مفتوح لكم دائماً يا أعزّائي.' },
     'Choose your language': { fr: 'Choisissez votre langue', ar: 'اختاروا لغتكم' },
 
     // ---------- top bar ----------
