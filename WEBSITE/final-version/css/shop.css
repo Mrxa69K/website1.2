@@ -1249,3 +1249,9 @@ body.theme-concert .stage-beams { display: block; position: fixed; inset: 0; poi
 /* hero: direct link to online booking */
 .hero-book { display: inline-block; margin-top: 14px; font-weight: 700; color: var(--navy); text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 2px; }
 .hero-book:hover { color: var(--rose-ink); }
+
+/* storefront: booking button under the door */
+.shop-book-row { text-align: center; margin: 14px 0 0; position: sticky; bottom: 16px; z-index: 5; }
+.shop-book { display: inline-flex; }
+.topbar nav a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border-radius: 999px; background: var(--pink); color: var(--navy); text-decoration: none; font-family: var(--body); font-size: 15px; font-weight: 700; letter-spacing: .3px; }
+.topbar nav a:hover { background: var(--pink-deep); }
