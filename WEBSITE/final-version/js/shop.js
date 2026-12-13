@@ -669,7 +669,31 @@
   function bookFor(key) {
     const s = SESSIONS.find(x => x.album === key);
     if (s) { document.getElementById(s.id).checked = true; syncSessions(); }
+    openChoice('quote');
     go('book');
+  }
+
+  /* ---------- booking screen: first choose (book and pay / quote / question), then the matching part opens ---------- */
+  const bcWrap = document.getElementById('book-choice'), orderWrap = document.getElementById('order-wrap');
+  function openChoice(kind) {
+    if (!bcWrap) { if (orderWrap) orderWrap.hidden = false; return; }
+    bcWrap.querySelectorAll('.bc-card').forEach(card => {
+      const on = card.dataset.bc === kind;
+      card.classList.toggle('open', on);
+      card.querySelector('.bc-head').setAttribute('aria-expanded', String(on));
+      const panel = card.querySelector('.bc-panel');
+      if (panel) panel.hidden = !on;
+    });
+    if (orderWrap) orderWrap.hidden = !(kind === 'quote' || kind === 'ask');
+    if (kind === 'ask') setTimeout(() => { const m = document.getElementById('o-msg'); if (m) m.focus({ preventScroll: false }); }, 50);
+    else if (kind === 'quote' && orderWrap) setTimeout(() => orderWrap.scrollIntoView({ behavior: 'smooth', block: 'start' }), 50);
+  }
+  if (bcWrap) {
+    bcWrap.querySelectorAll('.bc-card').forEach(card => card.querySelector('.bc-head').addEventListener('click', () => {
+      openChoice(card.classList.contains('open') ? '' : card.dataset.bc);
+    }));
+    const bcType = document.getElementById('bc-type'), bcGo = document.getElementById('bc-go');
+    if (bcType && bcGo) bcType.addEventListener('change', () => { bcGo.href = bcGo.dataset.base + '?type=' + bcType.value; });
   }
 
   const form = document.getElementById('order-form');
@@ -875,7 +899,7 @@
   const params = new URLSearchParams(location.search);
   const goParam = params.get('go');
   const sessParam = params.get('session');
-  if (sessParam && SESSIONS.some(x => x.id === sessParam)) { document.getElementById(sessParam).checked = true; syncSessions(); }
+  if (sessParam && SESSIONS.some(x => x.id === sessParam)) { document.getElementById(sessParam).checked = true; syncSessions(); openChoice('quote'); }
   if (sessParam) params.delete('session');
   if (params.get('gift') === '1') { giftBox.checked = true; syncGift(); params.delete('gift'); if (!goParam) history.replaceState(null, '', location.pathname + (params.toString() ? '?' + params : '') + location.hash); }
   if ((goParam || sessParam) && !location.hash) {
