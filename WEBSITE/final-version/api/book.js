@@ -1,4 +1,4 @@
-// POST /api/book  { type, pack, date, time, video, pay: 'deposit'|'full', name, email, phone, notes, lang, website }
+// POST /api/book  { type, pack, date, time, video, pay: 'deposit'|'full', promo, name, email, phone, notes, lang, website }
 // -> { url } of the Stripe Checkout page. The slot is held for 35 minutes until payment.
 const L = require('./_lib');
 const B = require('./_booking');
@@ -25,15 +25,20 @@ module.exports = async (req, res) => {
     const start = B.parisToDate(o.date, o.time);
     const end = new Date(start.getTime() + sel.p.min * 60000);
     const video = !!o.video, pay = o.pay === 'full' ? 'full' : 'deposit';
-    const a = B.amounts(sel.p, video, pay);
+    let promo = null;
+    if (o.promo) {
+      try { promo = await B.findPromo(o.promo); } catch (e) { return res.status(400).json({ error: 'promo_' + e.message }); }
+    }
+    const a = B.amounts(sel.p, video, pay, promo);
     const row = (await L.sb('bookings', { method: 'POST', body: JSON.stringify({
       status: 'pending', type: o.type, pack: o.pack, start_at: start.toISOString(), end_at: end.toISOString(),
       video, pay_mode: pay, amount_total: a.total, name, email, phone, notes, lang,
+      ...(promo ? { promo_code: promo.code, discount: a.discount } : {}),   // only sent with a code (columns of migration 007)
     }) }))[0];
 
     const back = L.SITE + B.PATHS[lang];
     const what = `${sel.t.name[lang]} · ${sel.p.name[lang]}${video ? ' + Reel' : ''}`;
-    const when = `${o.date} ${o.time}`;
+    const when = `${B.parisDay(start)} ${B.parisHM(start)}`;
     const label = pay === 'full'
       ? { fr: 'Paiement total', en: 'Full payment', ar: 'الدفع الكامل' }[lang]
       : { fr: 'Acompte', en: 'Deposit', ar: 'عربون' }[lang];

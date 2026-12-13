@@ -52,3 +52,33 @@ a:hover { color: var(--navy); }
 .bk-sum dd { margin: 0; font-weight: 600; text-align: end; }
 [dir=rtl] .bk-phone { flex-direction: row-reverse; }
 @media (max-width: 480px) { .bk-row { grid-template-columns: minmax(0, 1fr); gap: 0; } }
+
+/* calendar */
+.bk-lbl { font-size: 14px; font-weight: 600; margin: 0 0 6px; }
+.bk-cal { background: var(--paper); border: 1.5px solid var(--line); border-radius: 14px; padding: 12px; margin-bottom: 14px; }
+.bk-cal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+.bk-cal-head strong { font-family: Fraunces, Georgia, serif; font-size: 18px; font-weight: 600; text-transform: capitalize; }
+.bk-cal-nav { width: 40px; height: 40px; border-radius: 50%; border: 1.5px solid var(--line); background: var(--cream); color: var(--navy); font-size: 22px; line-height: 1; cursor: pointer; }
+.bk-cal-nav:hover:not(:disabled) { border-color: var(--rose); }
+.bk-cal-nav:disabled { opacity: .3; cursor: default; }
+[dir=rtl] .bk-cal-nav { transform: scaleX(-1); }
+.bk-cal-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
+.bk-cal-grid .wd { text-align: center; font-size: 12px; color: var(--ink-soft); padding: 4px 0; text-transform: capitalize; }
+.bk-cal-grid button { aspect-ratio: 1; min-height: 38px; border-radius: 10px; border: 1.5px solid transparent; background: transparent; color: var(--navy); font: 600 15px Inter, system-ui, sans-serif; cursor: pointer; padding: 0; }
+.bk-cal-grid button.free { background: var(--cream); border-color: var(--line); }
+.bk-cal-grid button.free:hover { border-color: var(--rose); }
+.bk-cal-grid button:disabled { color: #b9c3c9; font-weight: 400; cursor: default; }
+.bk-cal-grid button.sel { background: var(--navy); border-color: var(--navy); color: var(--paper); }
+.bk-cal-grid button.today:not(.sel) { text-decoration: underline; }
+.bk-cal-msg { margin: 8px 0 0; font-size: 13px; color: var(--ink-soft); text-align: center; min-height: 1.2em; }
+.bk-cal-msg:empty { display: none; }
+
+/* promo code */
+.bk-promo { display: flex; gap: 8px; margin-top: 14px; }
+.bk-promo input { flex: 1 1 auto; min-width: 0; text-transform: uppercase; }
+.bk-promo button { flex: 0 0 auto; min-height: 48px; padding: 0 18px; border-radius: 10px; border: 1.5px solid var(--navy); background: var(--paper); color: var(--navy); font: 600 15px Inter, system-ui, sans-serif; cursor: pointer; }
+.bk-promo button:hover { background: var(--pink); }
+#bk-promo-msg { margin: 6px 0 0; }
+#bk-promo-msg.ok { color: #1d6b45; font-weight: 600; }
+#bk-promo-msg.bad { color: #9b1c31; font-weight: 600; }
+.bk-total s { color: var(--ink-soft); font-size: 17px; margin-inline-end: 6px; }

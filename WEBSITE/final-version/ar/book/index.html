@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&amp;family=Inter:wght@400;500;600&amp;display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orestbida/cookieconsent@3.1.0/dist/cookieconsent.css">
-<link rel="stylesheet" href="/css/booking.css?v=1">
+<link rel="stylesheet" href="/css/booking.css?v=2">
 <script>try { localStorage.setItem('shop-lang', 'ar'); } catch (e) {}</script>
 </head>
 <body>
@@ -32,10 +32,18 @@
     <h2>الجلسة</h2>
     <label>الجلسة<select id="bk-type"></select></label>
     <label>الباقة<select id="bk-pack"></select><span class="bk-hint" id="bk-pack-info"></span></label>
-    <div class="bk-row">
-      <label>التاريخ<select id="bk-date" disabled><option>جارٍ تحميل المواعيد…</option></select></label>
-      <label>الساعة<select id="bk-time" disabled></select></label>
+    <p class="bk-lbl" id="bk-date-lbl">التاريخ</p>
+    <div class="bk-cal" role="group" aria-labelledby="bk-date-lbl">
+      <div class="bk-cal-head">
+        <button type="button" class="bk-cal-nav" id="bk-mprev" aria-label="الشهر السابق">&lsaquo;</button>
+        <strong id="bk-month"></strong>
+        <button type="button" class="bk-cal-nav" id="bk-mnext" aria-label="الشهر التالي">&rsaquo;</button>
+      </div>
+      <div class="bk-cal-grid" id="bk-grid"></div>
+      <p class="bk-cal-msg" id="bk-cal-msg">جارٍ تحميل المواعيد…</p>
     </div>
+    <input type="hidden" id="bk-date">
+    <label>الساعة<select id="bk-time" disabled><option>اختاروا يوماً من التقويم.</option></select></label>
     <p class="bk-hint" id="bk-slot-note"></p>
     <label class="bk-check"><input type="checkbox" id="bk-video"><span><b>إضافة فيديو ريل</b><small>من 15 إلى 30 ثانية، بصيغة عمودية، يُسلَّم خلال أسبوع.</small></span><em id="bk-video-price"></em></label>
 
@@ -97,7 +105,9 @@
     <label class="bk-radio"><input type="radio" name="bk-pay" value="deposit" checked><span><b>عربون</b><small id="bk-rest-info">يُدفع الباقي يوم الجلسة</small></span><em id="bk-dep-amt"></em></label>
     <label class="bk-radio"><input type="radio" name="bk-pay" value="full"><span><b>الدفع الكامل</b><small>لا شيء للدفع يوم الجلسة</small></span><em id="bk-full-amt"></em></label>
 
-    <div class="bk-total"><span>المجموع</span><strong id="bk-total"></strong></div>
+    <div class="bk-promo"><input id="bk-promo" autocomplete="off" autocapitalize="characters" maxlength="40" placeholder="رمز الخصم" aria-label="رمز الخصم"><button type="button" id="bk-promo-go">تطبيق</button></div>
+    <p class="bk-hint" id="bk-promo-msg" role="status"></p>
+    <div class="bk-total"><span>المجموع</span><span><s id="bk-base" hidden></s> <strong id="bk-total"></strong></span></div>
     <p class="bk-err" id="bk-err" role="alert"></p>
     <button type="button" class="bk-btn" id="bk-pay"></button>
     <p class="bk-hint bk-center">بطاقة بنكية أو Apple Pay أو Google Pay. دفع آمن عبر Stripe.</p>
@@ -119,8 +129,8 @@
     <p class="bk-center"><a href="/ar/">العودة إلى الموقع</a></p>
   </section>
 </main>
-<script>window.BOOKING = {"lang":"ar","video":30,"deposit":50,"catalog":{"proposal":{"name":"طلب الزواج","sparkle":true,"packs":[{"id":"express","name":"إكسبرس","info":"30 دقيقة، 10 صور معدّلة، تُسلَّم خلال 24 ساعة","price":150},{"id":"expressplus","name":"إكسبرس+","info":"30 دقيقة، أكثر من 20 صورة معدّلة، خلال 24 ساعة","price":200},{"id":"hour","name":"ساعة كاملة","info":"ساعة، أكثر من 20 صورة معدّلة، خلال 24 ساعة","price":290}]},"couple":{"name":"جلسة للزوجين","sparkle":false,"packs":[{"id":"couple","name":"جلسة للزوجين","info":"ساعة ونصف، أكثر من 25 صورة معدّلة، معرض خاص","price":250}]},"portrait":{"name":"بورتريه","sparkle":false,"packs":[{"id":"portrait","name":"بورتريه","info":"ساعة، صور معدّلة، معرض خاص","price":150}]},"family":{"name":"عائلة أو أصدقاء","sparkle":false,"packs":[{"id":"fam4","name":"3 أو 4 أشخاص","info":"ساعة، أكثر من 25 صورة معدّلة","price":145},{"id":"fam5","name":"5 أشخاص","info":"ساعة، أكثر من 25 صورة معدّلة","price":175},{"id":"fam6","name":"6 أشخاص","info":"ساعة، أكثر من 25 صورة معدّلة","price":205}]}},"t":{"path":"/ar/book/","lang":"ar","dir":"rtl","home":"/ar/","title":"احجزوا جلسة تصوير في باريس عبر الإنترنت · ميليسا للتصوير","desc":"احجزوا عبر الإنترنت جلسة طلب الزواج أو جلسة الزوجين أو البورتريه أو العائلة في باريس: مواعيد متاحة مباشرة ودفع آمن عبر Stripe.","h1":"احجزوا جلستكم","lede":"اختاروا الجلسة وموعداً متاحاً، ثم ادفعوا عربوناً أو المبلغ كاملاً عبر الإنترنت.","step1":"الجلسة","step2":"معلوماتكم","step3":"الدفع","type":"الجلسة","pack":"الباقة","date":"التاريخ","time":"الساعة","loading":"جارٍ تحميل المواعيد…","none":"لا توجد مواعيد متاحة في هذه الأيام","more":"عرض مواعيد أخرى","sparkleNote":"بعد حلول الظلام، يتلألأ برج إيفل 5 دقائق في بداية كل ساعة.","sunsetNote":"موعد غروب الشمس يمنح أجمل ضوء.","video":"إضافة فيديو ريل","videoInfo":"من 15 إلى 30 ثانية، بصيغة عمودية، يُسلَّم خلال أسبوع.","name":"أسماؤكم","namePh":"مثلاً: مارك وحورية","email":"البريد الإلكتروني","wa":"واتساب","waPh":"الرقم","notes":"كلمة عن مشروعكم (اختياري)","notesPh":"المكان المفضل، مفاجأة أم لا، عدد الأشخاص…","payDeposit":"عربون","payDepositInfo":"يُدفع الباقي يوم الجلسة","payFull":"الدفع الكامل","payFullInfo":"لا شيء للدفع يوم الجلسة","total":"المجموع","payBtn":"ادفعوا {x} € عبر Stripe","payNote":"بطاقة بنكية أو Apple Pay أو Google Pay. دفع آمن عبر Stripe.","other":"عرس أو مناسبة أو طلب زواج مع تزيين؟ راسلوني للحصول على عرض سعر.","otherLink":"/ar/#shop","errContact":"يرجى كتابة الأسماء وبريد إلكتروني صحيح.","errSlot":"يرجى اختيار التاريخ والساعة.","errTaken":"تم حجز هذا الموعد للتو. يرجى اختيار موعد آخر.","errDown":"الحجز عبر الإنترنت غير متاح حالياً. راسلوني عبر نموذج التواصل.","doneTitle":"تم الحجز!","doneWait":"جارٍ تأكيد الدفع…","doneLede":"شكراً {n}. وصلني الدفع وأُرسل إليكم بريد التأكيد.","dType":"الجلسة","dDate":"التاريخ","dPaid":"المدفوع","dRest":"الباقي يوم الجلسة","doneNext":"سأتواصل معكم عبر واتساب خلال 24 ساعة لنتفق على المكان بالضبط.","addCal":"إضافة إلى التقويم","back":"العودة إلى الموقع","cancelled":"تم إلغاء الدفع وأصبح الموعد متاحاً من جديد. يمكنكم المحاولة متى شئتم.","from":"ابتداءً من"},"euro":"{x} €"};</script>
-<script src="/js/booking.js?v=1" defer></script>
+<script>window.BOOKING = {"lang":"ar","video":30,"deposit":50,"catalog":{"proposal":{"name":"طلب الزواج","sparkle":true,"packs":[{"id":"express","name":"إكسبرس","info":"30 دقيقة، 10 صور معدّلة، تُسلَّم خلال 24 ساعة","price":150},{"id":"expressplus","name":"إكسبرس+","info":"30 دقيقة، أكثر من 20 صورة معدّلة، خلال 24 ساعة","price":200},{"id":"hour","name":"ساعة كاملة","info":"ساعة، أكثر من 20 صورة معدّلة، خلال 24 ساعة","price":290}]},"couple":{"name":"جلسة للزوجين","sparkle":false,"packs":[{"id":"couple","name":"جلسة للزوجين","info":"ساعة ونصف، أكثر من 25 صورة معدّلة، معرض خاص","price":250}]},"portrait":{"name":"بورتريه","sparkle":false,"packs":[{"id":"portrait","name":"بورتريه","info":"ساعة، صور معدّلة، معرض خاص","price":150}]},"family":{"name":"عائلة أو أصدقاء","sparkle":false,"packs":[{"id":"fam4","name":"3 أو 4 أشخاص","info":"ساعة، أكثر من 25 صورة معدّلة","price":145},{"id":"fam5","name":"5 أشخاص","info":"ساعة، أكثر من 25 صورة معدّلة","price":175},{"id":"fam6","name":"6 أشخاص","info":"ساعة، أكثر من 25 صورة معدّلة","price":205}]}},"t":{"path":"/ar/book/","lang":"ar","dir":"rtl","home":"/ar/","title":"احجزوا جلسة تصوير في باريس عبر الإنترنت · ميليسا للتصوير","desc":"احجزوا عبر الإنترنت جلسة طلب الزواج أو جلسة الزوجين أو البورتريه أو العائلة في باريس: مواعيد متاحة مباشرة ودفع آمن عبر Stripe.","h1":"احجزوا جلستكم","lede":"اختاروا الجلسة وموعداً متاحاً، ثم ادفعوا عربوناً أو المبلغ كاملاً عبر الإنترنت.","step1":"الجلسة","step2":"معلوماتكم","step3":"الدفع","type":"الجلسة","pack":"الباقة","date":"التاريخ","time":"الساعة","loading":"جارٍ تحميل المواعيد…","none":"لا توجد مواعيد متاحة في هذه الأيام","more":"عرض مواعيد أخرى","sparkleNote":"بعد حلول الظلام، يتلألأ برج إيفل 5 دقائق في بداية كل ساعة.","sunsetNote":"موعد غروب الشمس يمنح أجمل ضوء.","video":"إضافة فيديو ريل","videoInfo":"من 15 إلى 30 ثانية، بصيغة عمودية، يُسلَّم خلال أسبوع.","name":"أسماؤكم","namePh":"مثلاً: مارك وحورية","email":"البريد الإلكتروني","wa":"واتساب","waPh":"الرقم","notes":"كلمة عن مشروعكم (اختياري)","notesPh":"المكان المفضل، مفاجأة أم لا، عدد الأشخاص…","payDeposit":"عربون","payDepositInfo":"يُدفع الباقي يوم الجلسة","payFull":"الدفع الكامل","payFullInfo":"لا شيء للدفع يوم الجلسة","promoPh":"رمز الخصم","promoBtn":"تطبيق","promoOk":"تم تطبيق الرمز {c}: -{x}","promoBad":"هذا الرمز غير صالح.","promoUsed":"تم استخدام هذا الرمز من قبل.","noDay":"لا توجد مواعيد متاحة هذا الشهر.","pickDay":"اختاروا يوماً من التقويم.","prevM":"الشهر السابق","nextM":"الشهر التالي","total":"المجموع","payBtn":"ادفعوا {x} € عبر Stripe","payNote":"بطاقة بنكية أو Apple Pay أو Google Pay. دفع آمن عبر Stripe.","other":"عرس أو مناسبة أو طلب زواج مع تزيين؟ راسلوني للحصول على عرض سعر.","otherLink":"/ar/#shop","errContact":"يرجى كتابة الأسماء وبريد إلكتروني صحيح.","errSlot":"يرجى اختيار التاريخ والساعة.","errTaken":"تم حجز هذا الموعد للتو. يرجى اختيار موعد آخر.","errDown":"الحجز عبر الإنترنت غير متاح حالياً. راسلوني عبر نموذج التواصل.","doneTitle":"تم الحجز!","doneWait":"جارٍ تأكيد الدفع…","doneLede":"شكراً {n}. وصلني الدفع وأُرسل إليكم بريد التأكيد.","dType":"الجلسة","dDate":"التاريخ","dPaid":"المدفوع","dRest":"الباقي يوم الجلسة","doneNext":"سأتواصل معكم عبر واتساب خلال 24 ساعة لنتفق على المكان بالضبط.","addCal":"إضافة إلى التقويم","back":"العودة إلى الموقع","cancelled":"تم إلغاء الدفع وأصبح الموعد متاحاً من جديد. يمكنكم المحاولة متى شئتم.","from":"ابتداءً من"},"euro":"{x} €"};</script>
+<script src="/js/booking.js?v=2" defer></script>
 <script defer src="https://cdn.jsdelivr.net/gh/orestbida/cookieconsent@3.1.0/dist/cookieconsent.umd.js"></script>
 <script src="/js/analytics.js?v=4" defer></script>
 <script src="/js/cookieconsent-config.js" type="module"></script>

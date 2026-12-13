@@ -14,7 +14,7 @@ module.exports = async (req, res) => {
     res.json({
       days: days.map(d => ({
         date: d.date, sunset: d.sunset, label: fmt.format(B.parisToDate(d.date, '12:00')),
-        slots: d.slots.map(s => ({ t: s.t, tag: s.tag, label: s.t + (s.tag ? ' · ' + B.TAGS[s.tag][lang] : '') })),
+        slots: d.slots.map(s => ({ t: s.t, tag: s.tag, label: (s.t === '24:00' ? '00:00' : s.t) + (s.tag ? ' · ' + B.TAGS[s.tag][lang] : '') })),
       })),
     });
   } catch (e) {

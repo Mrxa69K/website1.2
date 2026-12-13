@@ -10,8 +10,9 @@ import slots from '../../api/slots.js';
 import book from '../../api/book.js';
 import stripe from '../../api/stripe.js';
 import booking from '../../api/booking.js';
+import promo from '../../api/promo.js';
 
-const ROUTES = { lead, confirm, telegram, daily, unsubscribe, slots, book, stripe, booking };
+const ROUTES = { lead, confirm, telegram, daily, unsubscribe, slots, book, stripe, booking, promo };
 
 export async function onRequest(ctx) {
   const { request, env, params } = ctx;

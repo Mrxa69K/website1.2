@@ -70,11 +70,32 @@ function pick(type, pack) {
   const p = t && t.packs[pack];
   return t && p ? { t, p } : null;
 }
-const amounts = (p, video, pay) => {
-  const total = p.price + (video ? VIDEO : 0);
-  const now = pay === 'full' ? total : Math.min(DEPOSIT, total);
-  return { total, now, rest: total - now };
+// promo: a row of promo_codes (or null). The total never goes under 1 euro (Stripe needs a real amount).
+const discounted = (base, promo) => {
+  if (!promo) return base;
+  const v = Number(promo.value) || 0;
+  const t = promo.kind === 'percent' ? base * (1 - v / 100) : promo.kind === 'amount' ? base - v : v;
+  return Math.max(1, Math.min(base, Math.round(t)));
 };
+const amounts = (p, video, pay, promo) => {
+  const base = p.price + (video ? VIDEO : 0);
+  const total = discounted(base, promo);
+  const now = pay === 'full' ? total : Math.min(DEPOSIT, total);
+  return { base, total, discount: base - total, now, rest: total - now };
+};
+// checks a promo code: returns the promo_codes row, or throws 'invalid' / 'used'
+async function findPromo(code) {
+  code = String(code || '').trim().toUpperCase().replace(/[^A-Z0-9_-]/g, '').slice(0, 40);
+  if (!code || !L.hasDb()) throw new Error('invalid');
+  const row = ((await L.sb(`promo_codes?code=eq.${encodeURIComponent(code)}&select=*`)) || [])[0];
+  if (!row || !row.active || (row.expires_at && Date.parse(row.expires_at) < Date.now())) throw new Error('invalid');
+  if (row.max_uses != null) {
+    const since = new Date(Date.now() - HOLD_MIN * 60000).toISOString();
+    const used = await L.sb(`bookings?select=id&promo_code=eq.${encodeURIComponent(code)}&or=(status.eq.paid,and(status.eq.pending,created_at.gte."${since}"))`);
+    if ((used || []).length >= row.max_uses) throw new Error('used');
+  }
+  return row;
+}
 
 // ---------------------------------------------------------------- dates (Paris time)
 const pad = n => String(n).padStart(2, '0');
@@ -131,22 +152,15 @@ function candidates(type, pack, day) {
   const dur = sel.p.min;
   const sunset = sunsetMinutes(day);
   const out = [];
+  // a start every 30 minutes from 07:00 to midnight ("24:00" = 00:00 at the end of the day)
+  for (let m = 7 * 60; m <= 24 * 60; m += 30) out.push({ t: hm(m), tag: '' });
+  const tag = (min, name) => { const x = out.find(o => toMin(o.t) === min); if (x && !x.tag) x.tag = name; };
   if (sel.t.plan === 'proposal') {
-    const golden = floor30(sunset - 30);
-    for (const t of ['10:00', '11:30', '14:00', '15:30', '17:00']) {
-      const s = toMin(t);
-      if (s + dur <= golden - 30 && s + dur <= sunset - 15) out.push({ t, tag: '' });
-    }
-    out.push({ t: hm(golden), tag: 'sunset' });
+    tag(floor30(sunset - 30), 'sunset');
     // after dark the Eiffel Tower sparkles for 5 minutes at the start of every hour (last one at 23:00)
-    for (let h = 18; h <= 23; h++) if (h * 60 >= sunset + 45) out.push({ t: hm(h * 60), tag: 'sparkle' });
+    for (let h = 18; h <= 23; h++) if (h * 60 >= sunset + 45) tag(h * 60, 'sparkle');
   } else {
-    const golden = floor30(sunset - dur);
-    for (const t of ['09:00', '10:30', '12:00', '14:00', '15:30', '17:00']) {
-      const s = toMin(t);
-      if (s + dur <= golden) out.push({ t, tag: '' });
-    }
-    out.push({ t: hm(golden), tag: 'sunset' });
+    tag(floor30(sunset - dur), 'sunset');
   }
   const seen = new Set();
   return out.filter(x => !seen.has(x.t) && seen.add(x.t)).sort((a, b) => toMin(a.t) - toMin(b.t));
@@ -289,6 +303,7 @@ function summary(b, lang = 'fr') {
     date: longDate(day, lang),
     time: parisHM(new Date(b.start_at)),
     video: !!b.video,
+    promo: b.promo_code || '', discount: Number(b.discount || 0),
     total: Number(b.amount_total), paid: Number(b.amount_paid || 0), rest: Number(b.amount_total) - Number(b.amount_paid || 0),
     start: new Date(b.start_at).toISOString(), end: new Date(b.end_at).toISOString(),
   };
@@ -350,6 +365,7 @@ async function finalize(bookingId, session) {
           `${s.type} · ${s.pack}${b.video ? ' + vidéo Reel' : ''}`,
           `Client : ${b.name}`, `E-mail : ${b.email}`, b.phone ? `WhatsApp : ${b.phone}` : '',
           `Total ${s.total} € · payé ${s.paid} € (Stripe) · reste ${s.rest} €`,
+          s.promo ? `Code promo ${s.promo} (-${s.discount} €)` : '',
           b.notes ? `Message : ${b.notes}` : '', 'Réservé en ligne sur melissaphotographyparis.fr',
         ].filter(Boolean).join('\n'),
         reminders: { useDefault: false, overrides: [{ method: 'popup', minutes: 120 }] },
@@ -363,7 +379,7 @@ async function finalize(bookingId, session) {
     await L.sb('bot_sessions', { method: 'POST', body: JSON.stringify({
       starts_at: new Date(b.start_at).toISOString(), client: String(b.name).slice(0, 120), kind: `${s.type} (${s.pack})`.slice(0, 80),
       price: s.total, deposit: s.paid, contact: String(b.phone || b.email).slice(0, 120),
-      notes: `Réservé en ligne${b.video ? ', avec vidéo Reel' : ''}. ${b.notes || ''}`.slice(0, 500),
+      notes: `Réservé en ligne${b.video ? ', avec vidéo Reel' : ''}${b.promo_code ? `, code promo ${b.promo_code}` : ''}. ${b.notes || ''}`.slice(0, 500),
     }) });
     await L.sb('bot_payments', { method: 'POST', body: JSON.stringify({
       client: String(b.name).slice(0, 120), amount: s.paid, channel: 'stripe', kind: 'photo', status: 'paid',
@@ -383,6 +399,7 @@ async function finalize(bookingId, session) {
       `📅 ${L.esc(s.date)} à ${s.time}`,
       `👤 ${L.esc(b.name)} · ${L.esc(b.email)}${b.phone ? ' · ' + L.esc(b.phone) : ''}`,
       `💶 Payé ${s.paid} € par Stripe${s.rest > 0 ? ` · reste ${s.rest} € sur place` : ' · tout est payé'}`,
+      s.promo ? `🏷 Code promo ${L.esc(s.promo)} (-${s.discount} €)` : '',
       b.notes ? `💬 ${L.esc(b.notes).slice(0, 600)}` : '',
       `🗣 ${{ fr: 'français', en: 'anglais', ar: 'arabe' }[b.lang] || b.lang}`,
     ].filter(Boolean);
@@ -400,6 +417,6 @@ async function finalize(bookingId, session) {
 }
 
 module.exports = {
-  CATALOG, DEPOSIT, VIDEO, TAGS, PATHS, pick, amounts, candidates, freeSlots, busy, parisToDate, parisDay, parisHM,
+  CATALOG, DEPOSIT, VIDEO, TAGS, PATHS, pick, amounts, findPromo, candidates, freeSlots, busy, parisToDate, parisDay, parisHM,
   addDays, validDay, sunsetMinutes, stripe, stripeVerify, finalize, summary, confirmBody, gcal, googleToken, BUFFER_MIN,
 };
