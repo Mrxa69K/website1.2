@@ -418,5 +418,5 @@ async function finalize(bookingId, session) {
 
 module.exports = {
   CATALOG, DEPOSIT, VIDEO, TAGS, PATHS, pick, amounts, findPromo, candidates, freeSlots, busy, parisToDate, parisDay, parisHM,
-  addDays, validDay, sunsetMinutes, stripe, stripeVerify, finalize, summary, confirmBody, gcal, googleToken, BUFFER_MIN,
+  addDays, validDay, sunsetMinutes, stripe, stripeVerify, finalize, summary, confirmBody, gcal, googleToken, calId, BUFFER_MIN,
 };

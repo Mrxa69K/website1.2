@@ -56,6 +56,7 @@ const HELP = [
   '',
   '<b>Ton assistante business</b>',
   '• Écris-moi normalement, comme à une associée : « Zoltán m’a payé 150 € en PayPal », « séance samedi 18h45 avec Tonio à Bir-Hakeim », « combien j’ai gagné en novembre ? », « des idées pour avoir plus de mariages ? ». Je connais ton activité, tes prix, tes paiements et ton planning, et je note ce que tu me dis (avec un bouton pour annuler).',
+  '• Tu peux aussi modifier ou supprimer : « déplace la séance de Tonio à 19h », « le paiement de Lucas c’était 150 € pas 130 », « supprime la séance de Marc du 20 et son paiement ». Pour une suppression, je te demande de confirmer avec un bouton. Si c’était une réservation en ligne, le créneau se libère aussi sur le site et dans ton agenda.',
   '• /gains : ce que tu as gagné ce mois-ci (ou /gains novembre)',
   '• /attente : l’argent qu’on te doit, avec un bouton quand c’est payé',
   '• /planning : tes prochaines séances (je te les rappelle aussi la veille)',

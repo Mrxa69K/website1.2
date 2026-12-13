@@ -128,6 +128,47 @@ async function addSession(s) {
   return (await L.sb('bot_sessions', { method: 'POST', body: JSON.stringify(row) }))[0];
 }
 
+// sessions or payments matching what Melissa says ("la séance de Tonio du 13", "le paiement de 1 € de meliisaa")
+const nameMatch = (row, name) => { const n = norm(name); if (!n) return true; const c = norm(row); return c.includes(n) || n.includes(c) || n.split(' ').some(w => w.length > 2 && c.includes(w)); };
+const parisDayOf = d => new Intl.DateTimeFormat('en-CA', { timeZone: TZ, year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date(d));
+async function findSessions(client, date) {
+  const rows = await L.sb(`bot_sessions?starts_at=gte.${enc(new Date(Date.now() - 90 * 86400e3).toISOString())}&order=starts_at.asc&select=*`);
+  return (rows || []).filter(r => nameMatch(r.client, client) && (!/^\d{4}-\d\d-\d\d$/.test(date || '') || parisDayOf(r.starts_at) === date));
+}
+async function findPayments(client, amount, date) {
+  const since = new Date(Date.now() - 180 * 86400e3).toISOString().slice(0, 10);
+  const rows = await L.sb(`bot_payments?or=(status.eq.pending,paid_on.gte.${since})&order=created_at.desc&select=*`);
+  let hits = (rows || []).filter(r => nameMatch(r.client, client));
+  if (Number(amount) > 0) hits = hits.filter(r => Number(r.amount) === Number(amount));
+  if (/^\d{4}-\d\d-\d\d$/.test(date || '')) { const d = hits.filter(r => r.paid_on === date || r.due_on === date); if (d.length) hits = d; }
+  return hits;
+}
+const SESSION_FIELDS = ['starts_at', 'client', 'kind', 'place', 'price', 'deposit', 'contact', 'notes'];
+async function updateSession(id, ch) {
+  const row = {};
+  for (const k of SESSION_FIELDS) if (ch && ch[k] != null && ch[k] !== '') row[k] = ch[k];
+  if (row.starts_at) { const at = new Date(row.starts_at); if (isNaN(at)) throw new Error('date de séance illisible'); row.starts_at = at.toISOString(); }
+  for (const k of ['price', 'deposit']) if (k in row) row[k] = Number(row[k]) || null;
+  for (const k of ['client', 'kind', 'place', 'contact', 'notes']) if (k in row) row[k] = String(row[k]).slice(0, k === 'notes' ? 500 : 200);
+  if (!Object.keys(row).length) throw new Error('rien à modifier');
+  return (await L.sb(`bot_sessions?id=eq.${id}`, { method: 'PATCH', body: JSON.stringify(row) }))[0];
+}
+async function updatePayment(id, ch, old) {
+  const row = {};
+  if (ch.client) row.client = String(ch.client).slice(0, 120);
+  if (Number(ch.amount) > 0) row.amount = Math.round(Number(ch.amount) * 100) / 100;
+  if (ch.channel) row.channel = String(ch.channel).toLowerCase().slice(0, 30);
+  if (['photo', 'it', 'chomage', 'autre'].includes(ch.kind)) row.kind = ch.kind;
+  if (ch.note != null && ch.note !== '') row.note = String(ch.note).slice(0, 300);
+  const status = ['paid', 'pending'].includes(ch.status) ? ch.status : old.status;
+  if (status !== old.status) row.status = status;
+  const date = /^\d{4}-\d\d-\d\d$/.test(ch.date || '') ? ch.date : null;
+  if (status === 'paid' && (date || row.status)) { row.paid_on = date || old.paid_on || todayParis(); }
+  if (status === 'pending' && (date || row.status)) { row.due_on = date || old.due_on || null; if (row.status) row.paid_on = null; }
+  if (!Object.keys(row).length) throw new Error('rien à modifier');
+  return (await L.sb(`bot_payments?id=eq.${id}`, { method: 'PATCH', body: JSON.stringify(row) }))[0];
+}
+
 /* ---------- notes, clients, invoices ---------- */
 const notes = () => L.sb('bot_notes?order=created_at.asc&select=topic,content');
 async function addNote(content, topic = 'general') {
@@ -171,6 +212,6 @@ async function context() {
 module.exports = {
   TZ, eur, todayParis, monthLabel, parseMonth, prevMonth, nextMonth, fmtDay, fmtWhen, settings,
   monthData, monthText, pendingList, pendingButtons, addPayment, markPaid,
-  upcoming, planningText, sessionLine, addSession, notes, addNote, findClient, nextInvoiceNo, context,
+  upcoming, planningText, sessionLine, addSession, findSessions, findPayments, updateSession, updatePayment, notes, addNote, findClient, nextInvoiceNo, context,
   _resetCache: () => { settingsCache = null; },
 };

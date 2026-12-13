@@ -22,7 +22,12 @@ Tu peux enregistrer des choses dans sa base. Ajoute une action SEULEMENT quand M
 - "note" : une information durable sur son activité à retenir (prix, règle, contact, objectif...). topic court.
 - "edit_article" : modifier un article de blog déjà en ligne (titre, texte, description...). article : le lien, le slug ou le titre de l'article ; change : la modification exacte demandée (recopie mot pour mot le texte qu'elle impose). La modification part en ligne toute seule en 2 ou 3 minutes.
 - "invoice" : une facture à préparer. items : [{"desc":"intitulé court","detail":"lieu, date de la prestation...","qty":1,"unit":montant}]. Ajoute client_address, client_siret, client_email seulement si elle les donne. N'invente aucun montant.
-Tu ne peux RIEN faire d'autre que ces actions : ne prétends jamais avoir modifié, envoyé, publié ou supprimé quelque chose sans l'action correspondante. Si on te demande autre chose (modifier une page du site qui n'est pas un article, envoyer un e-mail, changer un prix sur le site...), dis honnêtement que tu ne peux pas le faire d'ici et propose comment s'y prendre.
+- "delete_session" : supprimer une séance (annulée, test, erreur). client ; date (AAAA-MM-JJ) si elle la donne. Melissa confirme d'un bouton.
+- "update_session" : modifier une séance. client ; date (AAAA-MM-JJ, le jour actuel de la séance) si elle la donne ; changes : seulement les champs qui changent parmi starts_at (ISO avec fuseau de Paris), client, kind, place, price, deposit, contact, notes.
+- "delete_payment" : supprimer un paiement (erreur, test, remboursé). client ; amount et date si elle les donne. Melissa confirme d'un bouton.
+- "update_payment" : modifier un paiement. client ; amount et date actuels si elle les donne ; changes : seulement ce qui change parmi client, amount, channel, kind, status ("paid" ou "pending"), date (AAAA-MM-JJ), note.
+Si elle demande de supprimer une séance ET son paiement, mets les deux actions.
+Tu ne peux RIEN faire d'autre que ces actions : ne prétends jamais avoir modifié, envoyé, publié ou supprimé quelque chose sans l'action correspondante. Pour une suppression, ne dis pas que c'est supprimé : dis que tu attends sa confirmation avec le bouton. Si on te demande autre chose (modifier une page du site qui n'est pas un article, envoyer un e-mail, changer un prix sur le site...), dis honnêtement que tu ne peux pas le faire d'ici et propose comment s'y prendre.
 Ne dis pas que c'est enregistré dans ta réponse : la confirmation s'affiche toute seule sous ton message. Si une info indispensable manque (montant, client, date), pose la question au lieu d'agir.
 
 Réponds uniquement en JSON : {"reply":"ton message","actions":[{"type":"...", ...}]}`;
@@ -91,6 +96,26 @@ async function run(a, ctx = {}) {
     const nt = await B.addNote(a.content, a.topic);
     return { text: `🧠 Retenu : ${String(nt.content).slice(0, 140)}`, button: { text: '↩️ Oublier', callback_data: `biz:undo:n:${nt.id}` } };
   }
+  if (a.type === 'delete_session' || a.type === 'update_session') {
+    const hits = await B.findSessions(a.client, a.date);
+    if (!hits.length) return { text: `🤔 Je ne trouve pas de séance pour « ${a.client || '?'} »${a.date ? ' le ' + B.fmtDay(a.date) : ''}.` };
+    if (hits.length > 1) return { text: `🤔 J’ai ${hits.length} séances pour « ${a.client} » : ${hits.slice(0, 5).map(x => B.fmtWhen(x.starts_at)).join(' ; ')}. Dis-moi laquelle (la date).` };
+    const x = hits[0];
+    const line = r => `${B.fmtWhen(r.starts_at)}, ${r.client}${r.kind ? ', ' + r.kind : ''}${r.place ? ', ' + r.place : ''}${r.price ? ', ' + B.eur(r.price) : ''}`;
+    if (a.type === 'delete_session') return { text: `🗑 Supprimer la séance : ${line(x)} ?`, button: { text: `🗑 Oui, supprimer la séance de ${String(x.client).slice(0, 20)}`, callback_data: `biz:del:s:${x.id}` } };
+    const u = await B.updateSession(x.id, a.changes || {});
+    return { text: `✏️ Séance modifiée : ${line(u)}` };
+  }
+  if (a.type === 'delete_payment' || a.type === 'update_payment') {
+    const hits = await B.findPayments(a.client, a.amount, a.date);
+    if (!hits.length) return { text: `🤔 Je ne trouve pas de paiement pour « ${a.client || '?'} »${Number(a.amount) > 0 ? ' de ' + B.eur(a.amount) : ''}.` };
+    const line = r => `${r.client}, ${B.eur(r.amount)}${r.channel ? ' (' + r.channel + ')' : ''}, ${r.status === 'pending' ? 'à recevoir' : 'reçu le ' + B.fmtDay(r.paid_on)}`;
+    if (hits.length > 1) return { text: `🤔 J’ai ${hits.length} paiements pour « ${a.client} » : ${hits.slice(0, 5).map(line).join(' ; ')}. Précise le montant ou la date.` };
+    const x = hits[0];
+    if (a.type === 'delete_payment') return { text: `🗑 Supprimer le paiement : ${line(x)} ?`, button: { text: `🗑 Oui, supprimer ${B.eur(x.amount)} de ${String(x.client).slice(0, 16)}`, callback_data: `biz:del:p:${x.id}` } };
+    const u = await B.updatePayment(x.id, a.changes || {}, x);
+    return { text: `✏️ Paiement modifié : ${line(u)}` };
+  }
   if (a.type === 'invoice') return { invoice: await draftInvoice(a) };
   if (a.type === 'edit_article') {
     if (!a.article || !a.change) throw new Error('article ou modification manquante');
@@ -157,6 +182,39 @@ async function action(cb, data, dispatch) {
     await L.sb(`${table}?id=eq.${parts[3]}`, { method: 'DELETE', headers: { Prefer: 'return=minimal' } });
     await strip();
     return ans('↩️ Annulé');
+  }
+  if (act === 'del') {
+    // confirmed deletion of a session (s) or a payment (p)
+    const table = { p: 'bot_payments', s: 'bot_sessions' }[parts[2]];
+    if (!table || !/^[0-9a-f-]{36}$/.test(parts[3] || '')) return ans();
+    const row = ((await L.sb(`${table}?id=eq.${parts[3]}&select=*`)) || [])[0];
+    // remove only this button (the same message may also offer to delete the payment)
+    const kb = ((cb.message.reply_markup || {}).inline_keyboard || []).map(r => r.filter(b => b.callback_data !== data)).filter(r => r.length);
+    await L.tg('editMessageReplyMarkup', { chat_id: OWNER(), message_id: cb.message.message_id, reply_markup: { inline_keyboard: kb } });
+    if (!row) return ans('Déjà supprimé');
+    await L.sb(`${table}?id=eq.${row.id}`, { method: 'DELETE', headers: { Prefer: 'return=minimal' } });
+    let extra = '';
+    if (table === 'bot_sessions') {
+      // a session booked online: free the slot on the website and remove it from the calendar
+      try {
+        const at = Date.parse(row.starts_at);
+        const bk = await L.sb(`bookings?status=eq.paid&start_at=gte.${new Date(at - 60000).toISOString()}&start_at=lte.${new Date(at + 60000).toISOString()}&select=id,name,gcal_event,amount_paid`);
+        for (const b of bk || []) {
+          await L.sb(`bookings?id=eq.${b.id}`, { method: 'PATCH', body: JSON.stringify({ status: 'cancelled' }), headers: { Prefer: 'return=minimal' } });
+          if (b.gcal_event) {
+            const BK = require('./_booking');
+            await BK.gcal(`calendars/${encodeURIComponent(BK.calId())}/events/${encodeURIComponent(b.gcal_event)}`, { method: 'DELETE' }).catch(() => {});
+          }
+          extra = `
+C’était une réservation en ligne : le créneau est de nouveau libre sur le site et l’événement est retiré de ton agenda.${Number(b.amount_paid) > 0 ? ` Pense à rembourser ${B.eur(b.amount_paid)} dans Stripe si besoin.` : ''}`;
+        }
+      } catch (e) { console.error('cancel booking', e.message); }
+    }
+    await ans('🗑 Supprimé');
+    await send(table === 'bot_sessions'
+      ? `🗑 Séance supprimée : ${B.fmtWhen(row.starts_at)}, ${row.client}.${extra}`
+      : `🗑 Paiement supprimé : ${row.client}, ${B.eur(row.amount)}.`);
+    return;
   }
   if (act === 'inv' || act === 'invdel') {
     const no = parts[2];
