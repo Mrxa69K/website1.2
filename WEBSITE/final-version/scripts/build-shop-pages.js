@@ -25,10 +25,11 @@ const I18N = sandbox.window.SHOP_I18N;
 const C = require('./landing-content.js');
 // services that can be booked and paid online (scripts/build-booking.js, api/_booking.js)
 // switched on once Stripe and the Google Calendar are connected (set BOOKING_LIVE to true and rebuild)
-const BOOKING_LIVE = false;
+const BOOKING_LIVE = true;
 const ONLINE = BOOKING_LIVE ? { proposal: 'proposal', couple: 'couple', group: 'family' } : {};
 const BOOK_PATH = { en: '/book/', fr: '/fr/reserver/', ar: '/ar/book/' };
 const BOOK_ONLINE = { en: 'Book online', fr: 'Réserver en ligne', ar: 'احجزوا عبر الإنترنت' };
+const SEND_REQ = { en: 'Send a request', fr: 'Envoyer une demande', ar: 'إرسال طلب' };
 const B = require('./blog-content.js');
 const A = require('./about-content.js');
 const R = require('./reviews-content.js');
@@ -98,6 +99,7 @@ function buildHome(l) {
     CANONICAL: SITE + homePath(l), ALTERNATES: alternates(homePath), OG_LOCALE: ogLocale[l],
     ARABIC_FONTS: l === 'ar' ? ARABIC_FONTS : '',
     CAT_LINKS: serviceLinks(l, 'shelf-links'), SERVICE_LINKS: serviceLinks(l, 'foot-services'),
+    BOOK_HREF: BOOK_PATH[l],
     TERMS: legal(l).terms, PRIVACY: legal(l).privacy, BLOG_HREF: blogPath(BLOG_LANGS.includes(l) ? l : 'en'), REVIEWS_HREF: reviewsPath(l),
     ...switchVars(homePath, l),
   });
@@ -160,7 +162,7 @@ ${alternates(x => servicePath(s, x))}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shrikhand&amp;family=Fraunces:ital,opsz,wght,SOFT@0,9..144,400..800,100;1,9..144,400..700,100&amp;family=Caveat:wght@500;700&amp;display=swap">
-${l === 'ar' ? ARABIC_FONTS + '\n' : ''}<link rel="stylesheet" href="/css/shop.css?v=13">
+${l === 'ar' ? ARABIC_FONTS + '\n' : ''}<link rel="stylesheet" href="/css/shop.css?v=14">
 <link rel="stylesheet" href="/css/landing.css?v=16">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orestbida/cookieconsent@3.1.0/dist/cookieconsent.css">
 <script>try { localStorage.setItem('shop-lang', '${l}'); } catch (e) {}</script>
@@ -175,7 +177,7 @@ ${pixel}
     <nav aria-label="${escAttr(ui.home)}">
       <a href="${home}#catalogue">${escHTML(ui.catalogue)}</a>
       <a href="${aboutPath(l)}">${escHTML(ui.about)}</a>
-      <a href="${home}?go=book&amp;session=${s.session}${q}">${escHTML(ui.bookNav)}</a>
+      <a href="${ONLINE[s.key] ? `${BOOK_PATH[l]}?type=${ONLINE[s.key]}` : `${home}?go=book&amp;session=${s.session}${q}`}">${escHTML(ui.bookNav)}</a>
     </nav>
     <div class="lang-switch" role="group" aria-label="${escAttr(I18N.dict['Choose your language'][l] || 'Choose your language')}">
       ${LANGS.map(x => `<a href="${servicePath(s, x)}" lang="${x}" hreflang="${x}" data-lang="${x}"${x === l ? ' aria-current="true"' : ''}>${x === 'ar' ? 'ع' : x.toUpperCase()}</a>`).join('')}
@@ -193,7 +195,7 @@ ${pixel}
     <p class="lp-stars"><span aria-hidden="true">★★★★★</span> ${escHTML(ui.reviews)}</p>
     <div class="lp-cta">
 ${ONLINE[s.key] ? `      <a class="btn orange" href="${BOOK_PATH[l]}?type=${ONLINE[s.key]}">${escHTML(BOOK_ONLINE[l])}</a>
-      <a class="btn" href="${home}?go=book&amp;session=${s.session}${q}">${escHTML(bookLabel)}</a>` : `      <a class="btn orange" href="${home}?go=book&amp;session=${s.session}${q}">${escHTML(bookLabel)}</a>`}
+      <a class="btn" href="${home}?go=book&amp;session=${s.session}${q}">${escHTML(SEND_REQ[l])}</a>` : `      <a class="btn orange" href="${home}?go=book&amp;session=${s.session}${q}">${escHTML(bookLabel)}</a>`}
       <a class="btn" href="${home}#album/${s.album}">${escHTML(ui.album)}</a>
     </div>
   </header>
@@ -236,7 +238,7 @@ ${t.faq.map(([q, a]) => `    <details><summary>${escHTML(q)}</summary><p>${escHT
   <section class="lp-final">
     <h2>${escHTML(t.finalTitle || ui.finalTitle)}</h2>
     <p>${escHTML(t.finalText || ui.finalText)}</p>
-    <a class="btn orange" href="${home}?go=book&amp;session=${s.session}${q}">${escHTML(bookLabel)}</a>
+    <a class="btn orange" href="${ONLINE[s.key] ? `${BOOK_PATH[l]}?type=${ONLINE[s.key]}` : `${home}?go=book&amp;session=${s.session}${q}`}">${escHTML(ONLINE[s.key] ? BOOK_ONLINE[l] : bookLabel)}</a>
   </section>
 
   <nav class="lp-more" aria-label="${escAttr(ui.more)}">
@@ -290,7 +292,7 @@ ${alt}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shrikhand&amp;family=Fraunces:ital,opsz,wght,SOFT@0,9..144,400..800,100;1,9..144,400..700,100&amp;family=Caveat:wght@500;700&amp;display=swap">
-${l === 'ar' ? ARABIC_FONTS + '\n' : ''}<link rel="stylesheet" href="/css/shop.css?v=13">
+${l === 'ar' ? ARABIC_FONTS + '\n' : ''}<link rel="stylesheet" href="/css/shop.css?v=14">
 <link rel="stylesheet" href="/css/landing.css?v=16">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orestbida/cookieconsent@3.1.0/dist/cookieconsent.css">
 <script>document.documentElement.classList.add('js'); try { localStorage.setItem('shop-lang', '${l}'); } catch (e) {}</script>
@@ -819,6 +821,7 @@ ${posts}
 /* ---------- 4. sitemap ---------- */
 function sitemap() {
   const groups = [homePath, aboutPath, reviewsPath, ...C.services.map(s => l => servicePath(s, l))];
+  if (BOOKING_LIVE) groups.push(l => BOOK_PATH[l]);
   const urls = [];
   groups.forEach((pathFor, gi) => {
     LANGS.forEach(l => {

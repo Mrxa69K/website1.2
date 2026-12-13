@@ -1245,3 +1245,7 @@ body.theme-concert .stage-beams { display: block; position: fixed; inset: 0; poi
 .order .phone-row { display: flex; gap: 6px; }
 .order .phone-row select { flex: 0 0 auto; width: 6.2em; padding-left: 8px; padding-right: 4px; }
 .order .phone-row input { flex: 1 1 auto; min-width: 0; }
+
+/* hero: direct link to online booking */
+.hero-book { display: inline-block; margin-top: 14px; font-weight: 700; color: var(--navy); text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 2px; }
+.hero-book:hover { color: var(--rose-ink); }

@@ -199,6 +199,9 @@ window.SHOP_I18N = {
     },
     'See my albums': { fr: 'Voir mes albums', ar: 'شاهدوا ألبوماتي' },
     'Book me': { fr: 'Me réserver', ar: 'احجزوني' },
+    'Book and pay online': { fr: 'Réserver et payer en ligne', ar: 'احجزوا وادفعوا عبر الإنترنت' },
+    'Book online': { fr: 'Réserver en ligne', ar: 'احجزوا عبر الإنترنت' },
+    'Send a request': { fr: 'Envoyer une demande', ar: 'إرسال طلب' },
 
     // ---------- booking ----------
     'Place your order': { fr: 'Passez commande', ar: 'اطلبوا جلستكم' },
