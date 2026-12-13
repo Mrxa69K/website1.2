@@ -53,6 +53,7 @@ module.exports = async (req, res) => {
     res.json({ url: session.url });
   } catch (e) {
     console.error('book', e.message);
-    res.status(503).json({ error: 'unavailable' });
+    const dbg = process.env.CRON_SECRET && o.debug === process.env.CRON_SECRET;
+    res.status(503).json(dbg ? { error: 'unavailable', detail: e.message } : { error: 'unavailable' });
   }
 };
