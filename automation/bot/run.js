@@ -619,7 +619,7 @@ async function reply({ id, comment, previous, kind = 'reply' }) {
   if (!body) throw new Error('la réponse est vide, réessaie');
   const warning = kind === 'reply' && lead.preferred_date && !comment ? `Vérifie que tu es libre le ${L.fmtDate(lead.preferred_date)} avant d'envoyer.` : '';
   await say(L.draftText(lead, kind, { subject: out.subject || '', body, warning }), {
-    reply_markup: L.draftButtons(lead, body),
+    reply_markup: L.draftButtons(lead, body, out.subject || ''),
     ...(lead.tg_message_id ? { reply_parameters: { message_id: Number(lead.tg_message_id), allow_sending_without_reply: true } } : {}),
   });
 }

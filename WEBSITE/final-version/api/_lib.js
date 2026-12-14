@@ -176,11 +176,21 @@ function parseDraft(text) {
   return { id: ref[1], kind: ref[2], subject, body: inner.trim() };
 }
 
-function draftButtons(l, body) {
+function draftButtons(l, body, subject = '') {
   const ch = channelOf(l);
   const rows = [];
-  if (ch.kind === 'email') rows.push([{ text: '📧 Envoyer l’e-mail', callback_data: `send:${l.id}` }]);
-  else if (ch.kind === 'whatsapp') {
+  if (ch.kind === 'email') {
+    rows.push([{ text: '📧 Envoyer l’e-mail', callback_data: `send:${l.id}` }]);
+    // the same e-mail written from her own Gmail: a personal Gmail message almost always lands in the inbox
+    const gm = `https://mail.google.com/mail/?authuser=${encodeURIComponent(process.env.MAIL_USER || 'melissaphotographyparis@gmail.com')}&view=cm&fs=1&to=${encodeURIComponent(ch.to)}&su=${encodeURIComponent(subject || '')}&body=${encodeURIComponent(body)}`;
+    if (gm.length < 2000) rows.push([{ text: '✉️ Envoyer depuis ma Gmail', url: gm }]);
+    // the client also left a WhatsApp number: often the fastest answer
+    const wa = leadPhone(l);
+    if (wa) {
+      const url = `https://wa.me/${wa}?text=${encodeURIComponent(body)}`;
+      rows.push([{ text: '💬 Envoyer sur WhatsApp', url: url.length < 2000 ? url : `https://wa.me/${wa}` }]);
+    }
+  } else if (ch.kind === 'whatsapp') {
     const url = `https://wa.me/${ch.phone}?text=${encodeURIComponent(body)}`;
     rows.push([{ text: '💬 Envoyer sur WhatsApp', url: url.length < 2000 ? url : `https://wa.me/${ch.phone}` }]);
   } else if (ch.kind === 'instagram') rows.push([{ text: '📷 Ouvrir Instagram', url: `https://ig.me/m/${ch.insta}` }]);

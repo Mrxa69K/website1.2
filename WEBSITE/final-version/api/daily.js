@@ -20,7 +20,7 @@ const patch = (id, body) => L.sb(`leads?id=eq.${id}`, { method: 'PATCH', body: J
 // a ready-to-send draft under the original request
 async function draft(l, kind, msg) {
   return say(L.draftText(l, kind, msg), {
-    reply_markup: L.draftButtons(l, msg.body),
+    reply_markup: L.draftButtons(l, msg.body, msg.subject || ''),
     ...(l.tg_message_id ? { reply_parameters: { message_id: Number(l.tg_message_id), allow_sending_without_reply: true } } : {}),
   });
 }
