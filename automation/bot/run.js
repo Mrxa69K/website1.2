@@ -66,14 +66,23 @@ async function gemini(system, user, maxTokens, images = []) {
   let last = '';
   for (const model of GEMINI_MODELS) {
     for (let attempt = 0; attempt < 2; attempt++) {
-      const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
+      let r;
+      try {
+        r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
+        signal: AbortSignal.timeout(180000),   // a model stuck for 3 minutes: give up and try the next one
         method: 'POST', headers: { 'content-type': 'application/json', 'x-goog-api-key': process.env.GEMINI_API_KEY },
         body: JSON.stringify({
           systemInstruction: { parts: [{ text: system }] },
           contents: [{ role: 'user', parts: [...images.map(i => ({ inline_data: { mime_type: i.mime, data: i.data } })), { text: user }] }],
           generationConfig: { maxOutputTokens: Math.max(maxTokens, 8192), responseMimeType: 'application/json', temperature: 0.7 },
         }),
-      });
+        });
+      } catch (e) {
+        // timeout or network error: retry once, then the next model
+        last = `${model}: ${e.name === 'TimeoutError' ? 'no answer after 3 min' : e.message}`;
+        console.error(last);
+        continue;
+      }
       const j = await r.json().catch(() => ({}));
       if (r.ok) {
         const c = (j.candidates || [])[0];
@@ -635,6 +644,7 @@ Cherche sur le web ce qui marche en ce moment sur Instagram (${today().slice(0, 
   for (const model of GEMINI_MODELS) {
     try {
       const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
+        signal: AbortSignal.timeout(120000),
         method: 'POST', headers: { 'content-type': 'application/json', 'x-goog-api-key': process.env.GEMINI_API_KEY },
         body: JSON.stringify({
           contents: [{ role: 'user', parts: [...(image ? [{ inline_data: { mime_type: image.mime, data: image.data } }] : []), { text: q }] }],
