@@ -87,7 +87,11 @@ async function gemini(system, user, maxTokens, images = []) {
       if (r.ok) {
         const c = (j.candidates || [])[0];
         const text = ((c && c.content && c.content.parts) || []).map(p => p.text || '').join('');
-        if (text) { console.log('written by', model); return parseJson(text); }
+        if (text) {
+          // the free models sometimes return broken JSON (an unescaped quote): ask again rather than crash
+          try { const out = parseJson(text); console.log('written by', model); return out; }
+          catch (e) { last = `${model}: invalid JSON (${e.message.slice(0, 60)})`; console.error(last); continue; }
+        }
         last = `${model}: empty answer (${(c && c.finishReason) || 'no candidate'})`;
         break;
       }
