@@ -117,13 +117,21 @@
 
   // ---------- amounts and promo code
   const payMode = () => (document.querySelector('input[name="bk-pay"]:checked') || {}).value || 'deposit';
-  const baseTotal = () => { const p = curPack(); return p ? p.price + ($('bk-video').checked ? C.video : 0) : 0; };
+  const baseTotal = () => { const p = curPack(); return p ? p.price + ($('bk-video').checked && !p.videoIncluded ? C.video : 0) : 0; };
+  // Express+ includes the Reel video: tick and lock the box
+  function syncVideo() {
+    const p = curPack(), box = $('bk-video');
+    if (!p) return;
+    if (p.videoIncluded) { box.dataset.was = box.dataset.was || (box.checked ? '1' : '0'); box.checked = true; box.disabled = true; }
+    else if (box.disabled) { box.disabled = false; box.checked = box.dataset.was === '1'; delete box.dataset.was; }
+  }
   function update() {
     const p = curPack(); if (!p) return;
+    syncVideo();
     const base = baseTotal();
     const total = state.promo ? state.promo.total : base;
     const dep = Math.min(C.deposit, total);
-    $('bk-video-price').textContent = '+' + euro(C.video);
+    $('bk-video-price').textContent = p.videoIncluded ? t.videoFree : '+' + euro(C.video);
     $('bk-dep-amt').textContent = euro(dep);
     $('bk-full-amt').textContent = euro(total);
     $('bk-rest-info').textContent = `${t.payDepositInfo} (${euro(total - dep)})`;

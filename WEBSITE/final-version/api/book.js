@@ -24,7 +24,7 @@ module.exports = async (req, res) => {
 
     const start = B.parisToDate(o.date, o.time);
     const end = new Date(start.getTime() + sel.p.min * 60000);
-    const video = !!o.video, pay = o.pay === 'full' ? 'full' : 'deposit';
+    const video = !!o.video || !!sel.p.videoIncluded, pay = o.pay === 'full' ? 'full' : 'deposit';
     let promo = null;
     if (o.promo) {
       try { promo = await B.findPromo(o.promo); } catch (e) { return res.status(400).json({ error: 'promo_' + e.message }); }

@@ -29,8 +29,8 @@ const CATALOG = {
     packs: {
       express: { price: 150, min: 30, name: { fr: 'Express', en: 'Express', ar: 'إكسبرس' },
         info: { fr: '30 min, 10 photos retouchées, livrées en 24 h', en: '30 min, 10 edited photos, delivered within 24 h', ar: '30 دقيقة، 10 صور معدّلة، تُسلَّم خلال 24 ساعة' } },
-      expressplus: { price: 200, min: 30, name: { fr: 'Express+', en: 'Express+', ar: 'إكسبرس+' },
-        info: { fr: '30 min, 20+ photos retouchées, livrées en 24 h', en: '30 min, 20+ edited photos, delivered within 24 h', ar: '30 دقيقة، أكثر من 20 صورة معدّلة، خلال 24 ساعة' } },
+      expressplus: { price: 200, min: 30, videoIncluded: true, name: { fr: 'Express+', en: 'Express+', ar: 'إكسبرس+' },
+        info: { fr: '30 min, 20+ photos retouchées et la vidéo Reel offerte, livrées en 24 h', en: '30 min, 20+ edited photos plus the Reel video, delivered within 24 h', ar: '30 دقيقة، أكثر من 20 صورة معدّلة مع فيديو ريل مجاني، خلال 24 ساعة' } },
       hour: { price: 290, min: 60, name: { fr: 'Une heure', en: 'One hour', ar: 'ساعة كاملة' },
         info: { fr: '1 h, 20+ photos retouchées, livrées en 24 h', en: '1 h, 20+ edited photos, delivered within 24 h', ar: 'ساعة، أكثر من 20 صورة معدّلة، خلال 24 ساعة' } },
     },
@@ -78,7 +78,7 @@ const discounted = (base, promo) => {
   return Math.max(1, Math.min(base, Math.round(t)));
 };
 const amounts = (p, video, pay, promo) => {
-  const base = p.price + (video ? VIDEO : 0);
+  const base = p.price + (video && !p.videoIncluded ? VIDEO : 0);
   const total = discounted(base, promo);
   const now = pay === 'full' ? total : Math.min(DEPOSIT, total);
   return { base, total, discount: base - total, now, rest: total - now };

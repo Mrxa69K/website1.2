@@ -21,7 +21,7 @@ const T = {
     step1: 'Votre séance', step2: 'Vos coordonnées', step3: 'Paiement',
     type: 'Séance', pack: 'Formule', date: 'Date', time: 'Heure', loading: 'Chargement des créneaux…', none: 'Aucun créneau libre sur ces dates', more: 'Voir plus de dates',
     sparkleNote: 'À la nuit tombée, la tour Eiffel scintille 5 minutes au début de chaque heure.', sunsetNote: 'Le créneau du coucher du soleil donne la lumière la plus douce.',
-    video: 'Ajouter une vidéo Reel', videoInfo: '15 à 30 secondes, au format vertical, livrée sous une semaine.',
+    videoFree: 'Offerte avec Express+', video: 'Ajouter une vidéo Reel', videoInfo: '15 à 30 secondes, au format vertical, livrée sous une semaine.',
     name: 'Vos prénoms', namePh: 'Ex. Mark et Huriya', email: 'E-mail', wa: 'WhatsApp', waPh: 'Numéro', notes: 'Un mot sur votre projet (facultatif)', notesPh: 'Lieu souhaité, surprise ou non, nombre de personnes…',
     payDeposit: 'Acompte', payDepositInfo: 'Le reste se règle sur place', payFull: 'Tout payer', payFullInfo: 'Plus rien à prévoir le jour J',
     promoPh: 'Code promo', promoBtn: 'Appliquer', promoOk: 'Code {c} appliqué : -{x}', promoBad: 'Ce code n’est pas valide.', promoUsed: 'Ce code a déjà été utilisé.', noDay: 'Aucun créneau libre ce mois-ci.', pickDay: 'Choisissez un jour dans le calendrier.', prevM: 'Mois précédent', nextM: 'Mois suivant',
@@ -41,7 +41,7 @@ const T = {
     step1: 'Your session', step2: 'Your details', step3: 'Payment',
     type: 'Session', pack: 'Package', date: 'Date', time: 'Time', loading: 'Loading free slots…', none: 'No free slot on these dates', more: 'Show more dates',
     sparkleNote: 'After dark, the Eiffel Tower sparkles for 5 minutes at the start of every hour.', sunsetNote: 'The sunset slot gives the softest light.',
-    video: 'Add a Reel video', videoInfo: '15 to 30 seconds, vertical format, delivered within a week.',
+    videoFree: 'Included with Express+', video: 'Add a Reel video', videoInfo: '15 to 30 seconds, vertical format, delivered within a week.',
     name: 'Your first names', namePh: 'E.g. Mark and Huriya', email: 'E-mail', wa: 'WhatsApp', waPh: 'Number', notes: 'A word about your plans (optional)', notesPh: 'Preferred spot, surprise or not, number of people…',
     payDeposit: 'Deposit', payDepositInfo: 'The rest is paid on the day', payFull: 'Pay in full', payFullInfo: 'Nothing left to pay on the day',
     promoPh: 'Promo code', promoBtn: 'Apply', promoOk: 'Code {c} applied: -{x}', promoBad: 'This code is not valid.', promoUsed: 'This code has already been used.', noDay: 'No free slot this month.', pickDay: 'Pick a day in the calendar.', prevM: 'Previous month', nextM: 'Next month',
@@ -61,7 +61,7 @@ const T = {
     step1: 'الجلسة', step2: 'معلوماتكم', step3: 'الدفع',
     type: 'الجلسة', pack: 'الباقة', date: 'التاريخ', time: 'الساعة', loading: 'جارٍ تحميل المواعيد…', none: 'لا توجد مواعيد متاحة في هذه الأيام', more: 'عرض مواعيد أخرى',
     sparkleNote: 'بعد حلول الظلام، يتلألأ برج إيفل 5 دقائق في بداية كل ساعة.', sunsetNote: 'موعد غروب الشمس يمنح أجمل ضوء.',
-    video: 'إضافة فيديو ريل', videoInfo: 'من 15 إلى 30 ثانية، بصيغة عمودية، يُسلَّم خلال أسبوع.',
+    videoFree: 'مجاني مع إكسبرس+', video: 'إضافة فيديو ريل', videoInfo: 'من 15 إلى 30 ثانية، بصيغة عمودية، يُسلَّم خلال أسبوع.',
     name: 'أسماؤكم', namePh: 'مثلاً: مارك وحورية', email: 'البريد الإلكتروني', wa: 'واتساب', waPh: 'الرقم', notes: 'كلمة عن مشروعكم (اختياري)', notesPh: 'المكان المفضل، مفاجأة أم لا، عدد الأشخاص…',
     payDeposit: 'عربون', payDepositInfo: 'يُدفع الباقي يوم الجلسة', payFull: 'الدفع الكامل', payFullInfo: 'لا شيء للدفع يوم الجلسة',
     promoPh: 'رمز الخصم', promoBtn: 'تطبيق', promoOk: 'تم تطبيق الرمز {c}: -{x}', promoBad: 'هذا الرمز غير صالح.', promoUsed: 'تم استخدام هذا الرمز من قبل.', noDay: 'لا توجد مواعيد متاحة هذا الشهر.', pickDay: 'اختاروا يوماً من التقويم.', prevM: 'الشهر السابق', nextM: 'الشهر التالي',
@@ -81,7 +81,7 @@ function page(L) {
   const lang = L.lang;
   const catalog = {};
   for (const [k, t] of Object.entries(CATALOG)) {
-    catalog[k] = { name: t.name[lang], sparkle: t.plan === 'proposal', packs: Object.entries(t.packs).map(([pk, p]) => ({ id: pk, name: p.name[lang], info: p.info[lang], price: p.price })) };
+    catalog[k] = { name: t.name[lang], sparkle: t.plan === 'proposal', packs: Object.entries(t.packs).map(([pk, p]) => ({ id: pk, name: p.name[lang], info: p.info[lang], price: p.price, videoIncluded: !!p.videoIncluded })) };
   }
   const cfg = { lang, video: VIDEO, deposit: DEPOSIT, catalog,
     t: Object.fromEntries(Object.entries(L).filter(([k, v]) => typeof v === 'string')),
@@ -170,7 +170,7 @@ ${alt}
   </section>
 </main>
 <script>window.BOOKING = ${JSON.stringify(cfg).replace(/</g, '\\u003c')};</script>
-<script src="/js/booking.js?v=2" defer></script>
+<script src="/js/booking.js?v=3" defer></script>
 <script defer src="https://cdn.jsdelivr.net/gh/orestbida/cookieconsent@3.1.0/dist/cookieconsent.umd.js"></script>
 <script src="/js/analytics.js?v=4" defer></script>
 <script src="/js/cookieconsent-config.js" type="module"></script>
