@@ -166,6 +166,15 @@ window.SHOP_I18N = {
     'On the mat': { fr: 'Sur le tapis', ar: 'على البساط' },
     'Between rounds': { fr: 'Entre deux rounds', ar: 'بين الجولات' },
     'After the fight': { fr: 'Après le combat', ar: 'بعد النزال' },
+    'Hand raised': { fr: 'Le bras levé', ar: 'اليد مرفوعة' },
+    'Ground game': { fr: 'Le combat au sol', ar: 'القتال الأرضي' },
+    'Pure joy': { fr: 'La joie pure', ar: 'فرحة خالصة' },
+    'The grip fight': { fr: 'La bataille des saisies', ar: 'معركة القبضات' },
+    'Locked in': { fr: 'Concentré', ar: 'تركيز كامل' },
+    'Mat smiles': { fr: 'Sourire sur le tapis', ar: 'ابتسامة على البساط' },
+    'Tying up': { fr: 'On serre la ceinture', ar: 'شدّ الحزام' },
+    'Belt in hand': { fr: 'La ceinture à la main', ar: 'الحزام في اليد' },
+    'Team France': { fr: 'Équipe de France', ar: 'منتخب فرنسا' },
 
     // prices
     'from {price}': { fr: 'dès {price}', ar: 'من {price}' },
