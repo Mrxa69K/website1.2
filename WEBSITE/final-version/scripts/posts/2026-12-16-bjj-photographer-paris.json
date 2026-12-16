@@ -5,7 +5,7 @@
   "category": "stories",
   "service": "sport",
   "session": "s-sport",
-  "cover": "https://amrzoqmnkfnewujbeqdn.supabase.co/storage/v1/object/public/photos/blog/2026-12-15-18684404-58qckd.jpg",
+  "cover": "https://amrzoqmnkfnewujbeqdn.supabase.co/storage/v1/object/public/photos/blog/2026-12-15-18684404-e71ryd.jpg",
   "slug": {
     "fr": "photographe-jiu-jitsu-bresilien-paris",
     "en": "bjj-photographer-paris",
@@ -15,7 +15,7 @@
     "title": "Photographe jiu-jitsu brésilien Paris : sur le tatami",
     "short": "Un regard authentique et dynamique pour immortaliser vos entraînements et combats de jiu-jitsu brésilien à Paris.",
     "desc": "Reportage photo de jiu-jitsu brésilien à Paris et en Île-de-France. Immortalisez vos entraînements, passages de grade et stages dès 100 €.",
-    "coverAlt": "Un combattant en kimono blanc lève le bras de la victoire à côté de l'arbitre, lors d'une compétition de jiu-jitsu brésilien",
+    "coverAlt": "Une combattante ceinture bleue lève les deux bras de joie à côté de l'arbitre après sa victoire",
     "intro": [
       "Le jiu-jitsu brésilien est un art martial fondé sur la technique, la patience et une intensité physique remarquable. Sur le tatami, chaque prise, chaque transition et chaque soumission demande une concentration totale. Les corps sont mis à l'épreuve et les esprits s'aiguisent au fil des rounds de combat.",
       "Photographier ce sport exige une excellente compréhension du rythme des combats et un grand respect de l'espace d'entraînement. À Paris et dans l'ouest parisien, je vous propose un reportage photographique sur mesure, directement au bord du tatami, pour mettre en lumière la beauté brute de votre pratique martiale."
@@ -61,9 +61,9 @@
           "Chaque étape apporte une tonalité différente à votre galerie, des plans larges d'ensemble jusqu'aux gros plans serrés sur les expressions des visages."
         ],
         "photo": [
-          "https://amrzoqmnkfnewujbeqdn.supabase.co/storage/v1/object/public/photos/blog/2026-12-15-18684404-e71ryd.jpg",
-          "Une combattante ceinture bleue lève les deux bras de joie à côté de l'arbitre après sa victoire",
-          "La joie de la victoire"
+          "https://amrzoqmnkfnewujbeqdn.supabase.co/storage/v1/object/public/photos/blog/2026-12-15-18684404-xourxr.jpg",
+          "Un combattant en kimono blanc ajuste sa ceinture avant d'entrer sur le tapis",
+          "Juste avant d'entrer sur le tapis"
         ]
       },
       {
@@ -112,11 +112,6 @@
         "https://amrzoqmnkfnewujbeqdn.supabase.co/storage/v1/object/public/photos/blog/2026-12-15-18684404-hdfkeq.jpg",
         "Portrait d'un combattant en kimono blanc aux couleurs de la France",
         "Un regard, une histoire"
-      ],
-      [
-        "https://amrzoqmnkfnewujbeqdn.supabase.co/storage/v1/object/public/photos/blog/2026-12-15-18684404-xourxr.jpg",
-        "Un combattant en kimono blanc ajuste sa ceinture avant d'entrer sur le tapis",
-        "Juste avant d'entrer sur le tapis"
       ]
     ]
   },
@@ -124,7 +119,7 @@
     "title": "BJJ Photographer in Paris: On the Mat Action",
     "short": "Dynamic and authentic photo coverage to capture your Brazilian Jiu-Jitsu training and sparring in Paris.",
     "desc": "Brazilian Jiu-Jitsu photo sessions in Paris. Capture your training, belt promotions, and sparring sessions from 100 €. Private gallery.",
-    "coverAlt": "A fighter in a white gi raises his arm in victory next to the referee at a Brazilian jiu-jitsu competition",
+    "coverAlt": "A blue belt fighter raises both arms in joy next to the referee after her win",
     "intro": [
       "Brazilian Jiu-Jitsu is a martial art defined by technique, patience, and remarkable physical commitment. On the mat, every grip, sweep, and submission requires complete mental focus. Bodies are pushed to their limits while minds sharpen with every round of rolling.",
       "Photographing this combat sport requires a solid understanding of its rhythm and total respect for the training area. In Paris and the western suburbs, I offer tailored sports photography right from the edge of the mat to showcase the raw beauty of your martial journey."
@@ -170,9 +165,9 @@
           "Each phase brings distinct value to your gallery, combining wide environmental shots with tight portraits focused on effort and determination."
         ],
         "photo": [
-          "https://amrzoqmnkfnewujbeqdn.supabase.co/storage/v1/object/public/photos/blog/2026-12-15-18684404-e71ryd.jpg",
-          "A blue belt fighter raises both arms in joy next to the referee after her win",
-          "The joy of winning"
+          "https://amrzoqmnkfnewujbeqdn.supabase.co/storage/v1/object/public/photos/blog/2026-12-15-18684404-xourxr.jpg",
+          "A fighter in a white gi adjusts his belt before stepping onto the mat",
+          "Just before stepping on the mat"
         ]
       },
       {
@@ -221,11 +216,6 @@
         "https://amrzoqmnkfnewujbeqdn.supabase.co/storage/v1/object/public/photos/blog/2026-12-15-18684404-hdfkeq.jpg",
         "Portrait of a fighter in a white gi with the French flag patch",
         "One look, one story"
-      ],
-      [
-        "https://amrzoqmnkfnewujbeqdn.supabase.co/storage/v1/object/public/photos/blog/2026-12-15-18684404-xourxr.jpg",
-        "A fighter in a white gi adjusts his belt before stepping onto the mat",
-        "Just before stepping on the mat"
       ]
     ]
   },
@@ -233,7 +223,7 @@
     "title": "مصورة جيو جيتسو برازيلي في باريس: على البساط",
     "short": "توثيق فوتوغرافي واقعي ومميز لتدريباتكم ونزالات الجيو جيتسو البرازيلي في باريس.",
     "desc": "جلسات تصوير لرياضة الجيو جيتسو البرازيلي في باريس. وثقوا تدريباتكم وترقيات الأحزمة ابتداء من 100 يورو مع معرض رقمي خاص.",
-    "coverAlt": "مقاتل بزي أبيض يرفع ذراعه احتفالاً بالفوز بجانب الحكم في بطولة جوجيتسو برازيلية",
+    "coverAlt": "مقاتلة بالحزام الأزرق ترفع ذراعيها فرحاً بجانب الحكم بعد فوزها",
     "intro": [
       "تعتبر رياضة الجيو جيتسو البرازيلي فنا قتاليا قائما على التقنية والصبر والجهد البدني العالي. على بساط التدريب، تتطلب كل حركة وانتقال وإخضاع تركيزا ذهنيا كاملا، حيث يختبر المتدربون قدراتهم البدنية ويصقلون مهاراتهم مع كل جولة نزال.",
       "يتطلب تصوير هذه الرياضة فهما عميقا لإيقاع الحركات واحتراما كاملا لمساحة التمارين. في باريس وضواحيها الغربية، أقدم لكم تغطية فوتوغرافية مخصصة من حافة البساط لإبراز جمال هذه الرياضة القتالية بكل صدق."
@@ -279,9 +269,9 @@
           "تمنح هذه المراحل تنوعا جميلا لمجموعتكم من الصور، بين اللقطات الشاملة للقاعة واللقطات القريبة التي تبرز الجهد والتركيز."
         ],
         "photo": [
-          "https://amrzoqmnkfnewujbeqdn.supabase.co/storage/v1/object/public/photos/blog/2026-12-15-18684404-e71ryd.jpg",
-          "مقاتلة بالحزام الأزرق ترفع ذراعيها فرحاً بجانب الحكم بعد فوزها",
-          "فرحة الفوز"
+          "https://amrzoqmnkfnewujbeqdn.supabase.co/storage/v1/object/public/photos/blog/2026-12-15-18684404-xourxr.jpg",
+          "مقاتل بزي أبيض يضبط حزامه قبل دخول البساط",
+          "قبل الدخول إلى البساط"
         ]
       },
       {
@@ -330,11 +320,6 @@
         "https://amrzoqmnkfnewujbeqdn.supabase.co/storage/v1/object/public/photos/blog/2026-12-15-18684404-hdfkeq.jpg",
         "صورة مقاتل بزي أبيض يحمل علم فرنسا",
         "نظرة واحدة، قصة كاملة"
-      ],
-      [
-        "https://amrzoqmnkfnewujbeqdn.supabase.co/storage/v1/object/public/photos/blog/2026-12-15-18684404-xourxr.jpg",
-        "مقاتل بزي أبيض يضبط حزامه قبل دخول البساط",
-        "قبل الدخول إلى البساط"
       ]
     ]
   }
