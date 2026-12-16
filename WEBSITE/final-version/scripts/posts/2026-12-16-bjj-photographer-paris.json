@@ -3,9 +3,9 @@
   "date": "2026-12-16",
   "updated": "2026-12-16",
   "category": "stories",
-  "service": "group",
-  "session": "s-group-4",
-  "cover": "https://amrzoqmnkfnewujbeqdn.supabase.co/storage/v1/object/public/photos/1793479313245-ihdbof.webp",
+  "service": "sport",
+  "session": "s-sport",
+  "cover": "/images/sport/22.webp",
   "slug": {
     "fr": "photographe-jiu-jitsu-bresilien-paris",
     "en": "bjj-photographer-paris",
@@ -75,8 +75,7 @@
     "cta": {
       "title": "Envie d'un reportage photo sur votre tatami ?",
       "text": "Contactez-moi pour organiser une séance photo de jiu-jitsu brésilien à Paris ou dans l'ouest parisien.",
-      "btn": "Réserver une séance sport",
-      "more": "Séance disponible dès 100 €, avec galerie privée en ligne et possibilité de bon cadeau valable 12 mois."
+      "btn": "Réserver une séance sport"
     }
   },
   "en": {
@@ -143,8 +142,7 @@
     "cta": {
       "title": "Ready for a photo report on your training mat?",
       "text": "Get in touch to arrange your Brazilian Jiu-Jitsu photo session in Paris or the western suburbs.",
-      "btn": "Book a sports session",
-      "more": "Sessions starting from 100 € with a private online gallery. Personalized gift vouchers valid for 12 months are also available."
+      "btn": "Book a sports session"
     }
   },
   "ar": {
@@ -211,8 +209,7 @@
     "cta": {
       "title": "هل ترغبون في توثيق تدريباتكم على البساط؟",
       "text": "تواصلوا معي لتنظيم جلسة تصوير لرياضة الجيو جيتسو البرازيلي في باريس أو الضواحي الغربية.",
-      "btn": "حجز جلسة رياضية",
-      "more": "تبدأ الجلسات من 100 يورو مع معرض رقمي خاص وإمكانية الحصول على بطاقة هدية صالحة لمدة 12 شهرا."
+      "btn": "حجز جلسة رياضية"
     }
   }
 }

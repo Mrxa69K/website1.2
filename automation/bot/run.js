@@ -134,7 +134,7 @@ const RULES = `Règles strictes :
 
 const SCHEMA = `Réponds uniquement avec un objet JSON valide, sans texte autour :
 {"slug":{"fr":"...","en":"...","ar":"(identique à en)"},
- "service":"proposal|wedding|couple|concert|oriental|west|gift|group",
+ "service":"proposal|wedding|couple|concert|oriental|west|gift|group|sport",
  "fr":{"title":"...","short":"...","desc":"...","coverAlt":"description de la photo de couverture si pertinente","intro":["..."],
        "sections":[{"h2":"1. ...","p":["..."],"list":["(optionnel)"],"after":["(optionnel)"]}],
        "tips":["3 à 5 conseils courts"],
@@ -144,8 +144,8 @@ const SCHEMA = `Réponds uniquement avec un objet JSON valide, sans texte autour
 Slugs : minuscules, mots séparés par des tirets simples, sans accents, 3 à 7 mots.`;
 
 const CATEGORIES = ['places', 'prices', 'weddings', 'stories', 'live'];
-const SESSION_FOR = { proposal: 's-prop', wedding: 's-wed', couple: 's-couple', concert: 's-event', oriental: 's-wed', west: 's-wed-hall', gift: 's-couple', group: 's-group-4' };
-const PHOTO_CAT_FOR = { proposal: 'proposal', wedding: 'wedding', couple: 'portrait', concert: 'event', oriental: 'wedding', west: 'wedding', gift: 'portrait', group: 'portrait' };
+const SESSION_FOR = { sport: 's-sport', proposal: 's-prop', wedding: 's-wed', couple: 's-couple', concert: 's-event', oriental: 's-wed', west: 's-wed-hall', gift: 's-couple', group: 's-group-4' };
+const PHOTO_CAT_FOR = { sport: 'sport', proposal: 'proposal', wedding: 'wedding', couple: 'portrait', concert: 'event', oriental: 'wedding', west: 'wedding', gift: 'portrait', group: 'portrait' };
 
 function existingPosts() {
   return fs.readdirSync(POSTS).filter(f => f.endsWith('.json')).map(f => ({ file: f, ...JSON.parse(fs.readFileSync(path.join(POSTS, f), 'utf8')) }));
@@ -159,6 +159,11 @@ function clean(v) {
 }
 
 async function pickCover(service, used) {
+  // sport: her own competition photos in images/sport (the photo library has none)
+  if (service === 'sport') {
+    const sp = fs.readdirSync(path.join(SITE_DIR, 'images', 'sport')).filter(f => /\.webp$/.test(f) && f !== 'slider.webp').map(f => '/images/sport/' + f).filter(f => !used.has(f));
+    if (sp.length) return { cover: sp[Math.floor(Math.random() * sp.length)], alt: '' };
+  }
   try {
     const cfg = fs.readFileSync(path.join(SITE_DIR, 'js', 'supabase-config.js'), 'utf8');
     const url = cfg.match(/url:\s*'([^']+)'/)[1], key = cfg.match(/anonKey:\s*'([^']+)'/)[1];
