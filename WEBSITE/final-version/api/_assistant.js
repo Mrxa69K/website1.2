@@ -104,7 +104,27 @@ async function run(a, ctx = {}) {
     const line = r => `${B.fmtWhen(r.starts_at)}, ${r.client}${r.kind ? ', ' + r.kind : ''}${r.place ? ', ' + r.place : ''}${r.price ? ', ' + B.eur(r.price) : ''}`;
     if (a.type === 'delete_session') return { text: `🗑 Supprimer la séance : ${line(x)} ?`, button: { text: `🗑 Oui, supprimer la séance de ${String(x.client).slice(0, 20)}`, callback_data: `biz:del:s:${x.id}` } };
     const u = await B.updateSession(x.id, a.changes || {});
-    return { text: `✏️ Séance modifiée : ${line(u)}` };
+    let extra = '';
+    if (u && u.starts_at && Date.parse(u.starts_at) !== Date.parse(x.starts_at)) {
+      // a session booked online: move the booking on the website and the calendar event too
+      try {
+        const at = Date.parse(x.starts_at), to = Date.parse(u.starts_at);
+        const bk = await L.sb(`bookings?status=eq.paid&start_at=gte.${new Date(at - 60000).toISOString()}&start_at=lte.${new Date(at + 60000).toISOString()}&select=id,start_at,end_at,gcal_event`);
+        for (const b of bk || []) {
+          const dur = Date.parse(b.end_at) - Date.parse(b.start_at);
+          const s = new Date(to).toISOString(), e = new Date(to + dur).toISOString();
+          await L.sb(`bookings?id=eq.${b.id}`, { method: 'PATCH', body: JSON.stringify({ start_at: s, end_at: e }), headers: { Prefer: 'return=minimal' } });
+          if (b.gcal_event) {
+            const BK = require('./_booking');
+            await BK.gcal(`calendars/${encodeURIComponent(BK.calId())}/events/${encodeURIComponent(b.gcal_event)}`, {
+              method: 'PATCH', body: JSON.stringify({ start: { dateTime: s, timeZone: 'Europe/Paris' }, end: { dateTime: e, timeZone: 'Europe/Paris' } }),
+            });
+          }
+          extra = '\nC’était une réservation en ligne : le créneau est aussi déplacé sur le site et dans ton agenda.';
+        }
+      } catch (e) { console.error('move booking', e.message); extra = '\n⚠️ Séance déplacée dans le planning, mais pas sur le site ou l’agenda : ' + e.message; }
+    }
+    return { text: `✏️ Séance modifiée : ${line(u)}${extra}` };
   }
   if (a.type === 'delete_payment' || a.type === 'update_payment') {
     const hits = await B.findPayments(a.client, a.amount, a.date);
