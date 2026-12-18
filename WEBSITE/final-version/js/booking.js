@@ -83,7 +83,9 @@
       b.setAttribute('aria-label', new Intl.DateTimeFormat(loc, { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' }).format(new Date(day + 'T12:00:00Z')));
       grid.appendChild(b);
     }
-    if (state.loaded[m]) calMsg.textContent = free ? '' : t.noDay;
+    if (state.loaded[m]) calMsg.textContent = !free ? t.noDay : dateIn.value
+      ? t.chosen.replace('{d}', new Intl.DateTimeFormat(loc, { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' }).format(new Date(dateIn.value + 'T12:00:00Z')))
+      : t.pickDay;
   }
   grid.addEventListener('click', e => {
     const b = e.target.closest('button.free'); if (!b) return;
@@ -101,7 +103,7 @@
       await loadMonth(m);
       if (!state.loaded[m]) return;
       const firstFree = Object.keys(state.days).filter(d => monthOf(d) === m).sort()[0];
-      if (firstFree) { dateIn.value = firstFree; renderCal(); renderTimes(); return; }
+      if (firstFree) { renderCal(); return; }   // show the month, but let the client pick the day herself
       if (m >= monthOf(lastDay)) return;
       m = shiftMonth(m, 1);
     }

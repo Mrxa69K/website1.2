@@ -24,7 +24,7 @@ const T = {
     videoFree: 'Offerte avec Express+', video: 'Ajouter une vidéo Reel', videoInfo: '15 à 30 secondes, au format vertical, livrée sous une semaine.',
     name: 'Vos prénoms', namePh: 'Ex. Mark et Huriya', email: 'E-mail', wa: 'WhatsApp', waPh: 'Numéro', notes: 'Un mot sur votre projet (facultatif)', notesPh: 'Lieu souhaité, surprise ou non, nombre de personnes…',
     payDeposit: 'Acompte', payDepositInfo: 'Le reste se règle sur place', payFull: 'Tout payer', payFullInfo: 'Plus rien à prévoir le jour J',
-    promoPh: 'Code promo', promoBtn: 'Appliquer', promoOk: 'Code {c} appliqué : -{x}', promoBad: 'Ce code n’est pas valide.', promoUsed: 'Ce code a déjà été utilisé.', noDay: 'Aucun créneau libre ce mois-ci.', pickDay: 'Choisissez un jour dans le calendrier.', prevM: 'Mois précédent', nextM: 'Mois suivant',
+    promoPh: 'Code promo', promoBtn: 'Appliquer', promoOk: 'Code {c} appliqué : -{x}', promoBad: 'Ce code n’est pas valide.', promoUsed: 'Ce code a déjà été utilisé.', noDay: 'Aucun créneau libre ce mois-ci.', pickDay: 'Choisissez un jour dans le calendrier.', chosen: 'Date choisie : {d}', prevM: 'Mois précédent', nextM: 'Mois suivant',
     total: 'Total', payBtn: 'Payer {x} € avec Stripe', payNote: 'Carte, Apple Pay ou Google Pay. Paiement sécurisé par Stripe.',
     other: "Un mariage, un événement ou une demande avec décoration ? Écrivez-moi pour un devis.", otherLink: '/fr/#shop',
     errContact: 'Indiquez vos prénoms et un e-mail valide.', errSlot: 'Choisissez une date et une heure.', errTaken: 'Ce créneau vient d’être réservé. Choisissez-en un autre.', errDown: 'La réservation en ligne est momentanément indisponible. Écrivez-moi via le formulaire de contact.',
@@ -44,7 +44,7 @@ const T = {
     videoFree: 'Included with Express+', video: 'Add a Reel video', videoInfo: '15 to 30 seconds, vertical format, delivered within a week.',
     name: 'Your first names', namePh: 'E.g. Mark and Huriya', email: 'E-mail', wa: 'WhatsApp', waPh: 'Number', notes: 'A word about your plans (optional)', notesPh: 'Preferred spot, surprise or not, number of people…',
     payDeposit: 'Deposit', payDepositInfo: 'The rest is paid on the day', payFull: 'Pay in full', payFullInfo: 'Nothing left to pay on the day',
-    promoPh: 'Promo code', promoBtn: 'Apply', promoOk: 'Code {c} applied: -{x}', promoBad: 'This code is not valid.', promoUsed: 'This code has already been used.', noDay: 'No free slot this month.', pickDay: 'Pick a day in the calendar.', prevM: 'Previous month', nextM: 'Next month',
+    promoPh: 'Promo code', promoBtn: 'Apply', promoOk: 'Code {c} applied: -{x}', promoBad: 'This code is not valid.', promoUsed: 'This code has already been used.', noDay: 'No free slot this month.', pickDay: 'Pick a day in the calendar.', chosen: 'Selected date: {d}', prevM: 'Previous month', nextM: 'Next month',
     total: 'Total', payBtn: 'Pay €{x} with Stripe', payNote: 'Card, Apple Pay or Google Pay. Secure payment by Stripe.',
     other: 'A wedding, an event or a proposal with decoration? Write to me for a quote.', otherLink: '/#shop',
     errContact: 'Please enter your first names and a valid e-mail.', errSlot: 'Please choose a date and a time.', errTaken: 'This slot was just booked. Please choose another one.', errDown: 'Online booking is unavailable right now. Please write to me through the contact form.',
@@ -64,7 +64,7 @@ const T = {
     videoFree: 'مجاني مع إكسبرس+', video: 'إضافة فيديو ريل', videoInfo: 'من 15 إلى 30 ثانية، بصيغة عمودية، يُسلَّم خلال أسبوع.',
     name: 'أسماؤكم', namePh: 'مثلاً: مارك وحورية', email: 'البريد الإلكتروني', wa: 'واتساب', waPh: 'الرقم', notes: 'كلمة عن مشروعكم (اختياري)', notesPh: 'المكان المفضل، مفاجأة أم لا، عدد الأشخاص…',
     payDeposit: 'عربون', payDepositInfo: 'يُدفع الباقي يوم الجلسة', payFull: 'الدفع الكامل', payFullInfo: 'لا شيء للدفع يوم الجلسة',
-    promoPh: 'رمز الخصم', promoBtn: 'تطبيق', promoOk: 'تم تطبيق الرمز {c}: -{x}', promoBad: 'هذا الرمز غير صالح.', promoUsed: 'تم استخدام هذا الرمز من قبل.', noDay: 'لا توجد مواعيد متاحة هذا الشهر.', pickDay: 'اختاروا يوماً من التقويم.', prevM: 'الشهر السابق', nextM: 'الشهر التالي',
+    promoPh: 'رمز الخصم', promoBtn: 'تطبيق', promoOk: 'تم تطبيق الرمز {c}: -{x}', promoBad: 'هذا الرمز غير صالح.', promoUsed: 'تم استخدام هذا الرمز من قبل.', noDay: 'لا توجد مواعيد متاحة هذا الشهر.', pickDay: 'اختاروا يوماً من التقويم.', chosen: 'التاريخ المختار: {d}', prevM: 'الشهر السابق', nextM: 'الشهر التالي',
     total: 'المجموع', payBtn: 'ادفعوا {x} € عبر Stripe', payNote: 'بطاقة بنكية أو Apple Pay أو Google Pay. دفع آمن عبر Stripe.',
     other: 'عرس أو مناسبة أو طلب زواج مع تزيين؟ راسلوني للحصول على عرض سعر.', otherLink: '/ar/#shop',
     errContact: 'يرجى كتابة الأسماء وبريد إلكتروني صحيح.', errSlot: 'يرجى اختيار التاريخ والساعة.', errTaken: 'تم حجز هذا الموعد للتو. يرجى اختيار موعد آخر.', errDown: 'الحجز عبر الإنترنت غير متاح حالياً. راسلوني عبر نموذج التواصل.',
@@ -170,7 +170,7 @@ ${alt}
   </section>
 </main>
 <script>window.BOOKING = ${JSON.stringify(cfg).replace(/</g, '\\u003c')};</script>
-<script src="/js/booking.js?v=3" defer></script>
+<script src="/js/booking.js?v=4" defer></script>
 <script defer src="https://cdn.jsdelivr.net/gh/orestbida/cookieconsent@3.1.0/dist/cookieconsent.umd.js"></script>
 <script src="/js/analytics.js?v=4" defer></script>
 <script src="/js/cookieconsent-config.js" type="module"></script>
