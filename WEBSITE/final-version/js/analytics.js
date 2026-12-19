@@ -40,8 +40,11 @@
       gtag('consent', 'update', { ad_storage: v, ad_user_data: v, ad_personalization: v });
     },
     // a booking request was really sent: counts as a Google Ads conversion (200 EUR)
-    leadSent: function () {
-      try { gtag('event', 'conversion', { send_to: ADS + '/7P9dCIKm-MkdEK-04rJF', value: 200, currency: 'EUR' }); } catch (e) { /* ignore */ }
+    // a paid online booking passes its real total and its id (so Google never counts it twice)
+    leadSent: function (value, id) {
+      var ev = { send_to: ADS + '/7P9dCIKm-MkdEK-04rJF', value: Number(value) > 0 ? Number(value) : 200, currency: 'EUR' };
+      if (id) ev.transaction_id = String(id);
+      try { gtag('event', 'conversion', ev); } catch (e) { /* ignore */ }
     },
     consent: function (analytics) {
       if (analytics) {

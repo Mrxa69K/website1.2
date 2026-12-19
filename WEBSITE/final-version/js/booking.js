@@ -228,7 +228,7 @@
           try {
             if (!sessionStorage.getItem('bk-conv-' + id)) {
               sessionStorage.setItem('bk-conv-' + id, '1');
-              if (window.mpAnalytics && window.mpAnalytics.leadSent) window.mpAnalytics.leadSent();
+              if (window.mpAnalytics && window.mpAnalytics.leadSent) window.mpAnalytics.leadSent((Number(b.paid) || 0) + (Number(b.rest) || 0), id);
             }
           } catch (e) { /* ignore */ }
           return;
