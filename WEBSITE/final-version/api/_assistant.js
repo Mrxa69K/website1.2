@@ -171,7 +171,9 @@ async function chat(text, { forceInvoice = false, dispatch } = {}) {
       else { done.push(r.text); if (r.button) buttons.push([r.button]); }
     } catch (e) { done.push(`⚠️ Pas enregistré (${a.type}) : ${e.message}`); }
   }
-  const body = [reply, done.length ? done.join('\n') : ''].filter(Boolean).join('\n\n');
+  // if an action needs a question or failed, don't show a reply that claims it's done
+  const blocked = done.length && done.every(d => /^(🤔|⚠️)/u.test(d));
+  const body = [blocked ? '' : reply, done.length ? done.join('\n') : ''].filter(Boolean).join('\n\n');
   if (body) await send(body, buttons.length ? { reply_markup: { inline_keyboard: buttons } } : {});
   for (const inv of invoices) await send(inv.text, { reply_markup: inv.markup });
 }

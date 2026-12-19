@@ -129,16 +129,23 @@ async function addSession(s) {
 }
 
 // sessions or payments matching what Melissa says ("la séance de Tonio du 13", "le paiement de 1 € de meliisaa")
-const nameMatch = (row, name) => { const n = norm(name); if (!n) return true; const c = norm(row); return c.includes(n) || n.includes(c) || n.split(' ').some(w => w.length > 2 && c.includes(w)); };
+// "and", "et"... must not make "Matthew and Megan" match "Carlo and Lisa"
+const STOP = new Set(['and', 'et', 'the', 'les', 'des', 'de', 'du', 'la', 'le', 'mr', 'mrs', 'mme', 'mlle', 'm']);
+const nameWords = s => norm(s).split(' ').filter(w => w.length > 2 && !STOP.has(w));
+const strongMatch = (row, name) => { const n = norm(name), c = norm(row); return !!n && (c.includes(n) || n.includes(c)); };
+const nameMatch = (row, name) => { const n = norm(name); if (!n) return true; if (strongMatch(row, name)) return true; const cw = nameWords(row); return nameWords(name).some(w => cw.includes(w)); };
+// keep the full-name matches when there are some, so a shared first name doesn't make it ambiguous
+const bestMatches = (rows, name, key) => { const strong = rows.filter(r => strongMatch(r[key], name)); return strong.length ? strong : rows; };
 const parisDayOf = d => new Intl.DateTimeFormat('en-CA', { timeZone: TZ, year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date(d));
 async function findSessions(client, date) {
   const rows = await L.sb(`bot_sessions?starts_at=gte.${enc(new Date(Date.now() - 90 * 86400e3).toISOString())}&order=starts_at.asc&select=*`);
-  return (rows || []).filter(r => nameMatch(r.client, client) && (!/^\d{4}-\d\d-\d\d$/.test(date || '') || parisDayOf(r.starts_at) === date));
+  const hits = (rows || []).filter(r => nameMatch(r.client, client) && (!/^\d{4}-\d\d-\d\d$/.test(date || '') || parisDayOf(r.starts_at) === date));
+  return bestMatches(hits, client, 'client');
 }
 async function findPayments(client, amount, date) {
   const since = new Date(Date.now() - 180 * 86400e3).toISOString().slice(0, 10);
   const rows = await L.sb(`bot_payments?or=(status.eq.pending,paid_on.gte.${since})&order=created_at.desc&select=*`);
-  let hits = (rows || []).filter(r => nameMatch(r.client, client));
+  let hits = bestMatches((rows || []).filter(r => nameMatch(r.client, client)), client, 'client');
   if (Number(amount) > 0) hits = hits.filter(r => Number(r.amount) === Number(amount));
   if (/^\d{4}-\d\d-\d\d$/.test(date || '')) { const d = hits.filter(r => r.paid_on === date || r.due_on === date); if (d.length) hits = d; }
   return hits;
