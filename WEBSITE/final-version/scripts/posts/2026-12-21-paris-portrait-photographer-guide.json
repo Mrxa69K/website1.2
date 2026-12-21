@@ -1,0 +1,254 @@
+{
+  "key": "paris-portrait-photographer-guide",
+  "date": "2026-12-21",
+  "updated": "2026-12-21",
+  "category": "stories",
+  "service": "proposal",
+  "session": "s-prop",
+  "cover": "https://amrzoqmnkfnewujbeqdn.supabase.co/storage/v1/object/public/photos/blog/2026-12-21-59483564-g9wqty.jpg",
+  "slug": {
+    "fr": "seance-photo-portrait-paris-guide",
+    "en": "paris-portrait-photographer-guide",
+    "ar": "paris-portrait-photographer-guide"
+  },
+  "fr": {
+    "title": "Séance photo portrait à Paris : se préparer",
+    "short": "Préparez votre séance photo portrait en extérieur à Paris pour un résultat naturel et lumineux.",
+    "desc": "Découvrez mes conseils de photographe pour bien préparer votre séance photo portrait en extérieur à Paris et réussir vos clichés.",
+    "coverAlt": "Un couple souriant présente une bague de fiançailles avec la tour Eiffel illuminée en arrière-plan la nuit.",
+    "intro": [
+      "Réaliser une séance photo portrait en extérieur à Paris est une belle manière de capturer votre personnalité ou un moment important de votre vie. Que vous souhaitiez immortaliser un passage de votre vie ou simplement vous offrir de beaux souvenirs, la préparation est essentielle.",
+      "En tant que photographe installée à Paris et dans l'ouest parisien, je vous accompagne pour que ce moment reste simple, chaleureux et naturel. Voici mes conseils pour préparer au mieux votre future séance."
+    ],
+    "sections": [
+      {
+        "h2": "1. Choisir le bon lieu pour votre portrait",
+        "p": [
+          "Paris regorge de décors magnifiques pour vos portraits, qu'il s'agisse de ponts emblématiques, de parcs verdoyants ou de ruelles pleines de charme.",
+          "Selon l'ambiance recherchée, urbaine ou plus intime, nous pourrons trouver le cadre idéal dans la capitale ou dans l'ouest parisien, comme vers Boulogne ou Versailles."
+        ],
+        "list": [
+          "Privilégiez les endroits qui vous ressemblent.",
+          "Pensez aux horaires pour éviter la foule.",
+          "Vérifiez si une autorisation est nécessaire pour certains lieux spécifiques."
+        ],
+        "after": [
+          "Prenez le temps de réfléchir au style d'images que vous aimez avant notre rencontre."
+        ],
+        "photo": [
+          "https://amrzoqmnkfnewujbeqdn.supabase.co/storage/v1/object/public/photos/blog/2026-12-21-59483564-klkstx.jpg",
+          "Un partenaire soulève sa compagne tendrement dans les rues de Paris, illuminées par les lumières de la ville.",
+          "Complicité et éclats de rire."
+        ]
+      },
+      {
+        "h2": "2. Bien choisir vos tenues",
+        "p": [
+          "Le choix des vêtements joue un rôle important dans le rendu final de vos photos. Je vous conseille de porter des tenues dans lesquelles vous vous sentez parfaitement vous-même et à l'aise.",
+          "Évitez les logos trop voyants qui peuvent attirer l'œil au détriment des expressions. Misez plutôt sur des couleurs unies et harmonieuses qui se marient bien avec le décor parisien."
+        ],
+        "list": [
+          "Optez pour des teintes qui se complètent si vous posez à plusieurs.",
+          "Prévoyez des chaussures confortables pour marcher entre les différents spots.",
+          "Adaptez vos vêtements à la météo et à la saison."
+        ],
+        "photo": [
+          "https://amrzoqmnkfnewujbeqdn.supabase.co/storage/v1/object/public/photos/blog/2026-12-21-59483564-dyx9sp.jpg",
+          "Un couple enlacé profite d'une étreinte chaleureuse en extérieur à Paris avec la tour Eiffel en décor.",
+          "Des souvenirs précieux."
+        ]
+      },
+      {
+        "h2": "3. Oser lâcher prise devant l'objectif",
+        "p": [
+          "Il est tout à fait normal de ressentir un peu d'appréhension avant de poser pour la première fois. Mon rôle est de vous guider avec douceur et bienveillance pour que la séance devienne un moment agréable.",
+          "Pas besoin de savoir poser comme un mannequin professionnel. Les plus beaux portraits sont ceux qui captent vos sourires spontanés, vos regards complices et votre naturel."
+        ],
+        "photo": [
+          "https://amrzoqmnkfnewujbeqdn.supabase.co/storage/v1/object/public/photos/blog/2026-12-21-59483564-rdg30t.jpg",
+          "Un couple marche main dans la main en souriant, capturé lors d'une séance photo extérieure à Paris.",
+          "Main dans la main dans Paris."
+        ]
+      },
+      {
+        "h2": "4. Profiter de l'instant présent",
+        "p": [
+          "Une séance photo est avant tout une parenthèse pour vous. Oubliez l'appareil photo et profitez simplement du moment passé ensemble ou de la découverte du lieu.",
+          "Je reste à vos côtés pour capturer ces instants précieux sans jamais brusquer le rythme. Vous recevrez ensuite vos photos via une galerie privée en ligne."
+        ]
+      }
+    ],
+    "tips": [
+      "Choisissez des vêtements confortables et unis.",
+      "Arrivez détendus et prêts à passer un bon moment.",
+      "Faites confiance à votre photographe pour vous guider.",
+      "Pensez à vérifier la météo avant la séance."
+    ],
+    "cta": {
+      "title": "Envie de réserver votre séance ?",
+      "text": "Contactez-moi dès maintenant pour discuter de votre projet de portrait à Paris ou dans l'ouest parisien.",
+      "btn": "Réserver ma séance",
+      "more": "Découvrir mes autres prestations"
+    }
+  },
+  "en": {
+    "title": "Paris Portrait Photography: How to Prepare",
+    "short": "Prepare your outdoor portrait photo session in Paris for a natural and glowing result.",
+    "desc": "Discover my photographer tips to properly prepare your outdoor portrait photo session in Paris and get stunning pictures.",
+    "coverAlt": "A smiling couple showing an engagement ring with the illuminated Eiffel Tower in the background at night.",
+    "intro": [
+      "Doing an outdoor portrait photo session in Paris is a wonderful way to capture your personality or an important moment in your life. Whether you want to immortalize a milestone or simply treat yourself to beautiful memories, preparation is key.",
+      "As a photographer based in Paris and the western suburbs, I am here to ensure this moment remains simple, warm, and natural. Here are my tips to best prepare for your upcoming session."
+    ],
+    "sections": [
+      {
+        "h2": "1. Choosing the right location for your portrait",
+        "p": [
+          "Paris is full of magnificent backdrops for your portraits, whether iconic bridges, green parks, or charming little streets.",
+          "Depending on the urban or intimate atmosphere you are looking for, we can find the ideal setting in the capital or the western Paris area, towards Boulogne or Versailles."
+        ],
+        "list": [
+          "Choose places that reflect who you are.",
+          "Consider the timing to avoid large crowds.",
+          "Check if a permit is needed for specific locations."
+        ],
+        "after": [
+          "Take time to think about the style of images you love before we meet."
+        ],
+        "photo": [
+          "https://amrzoqmnkfnewujbeqdn.supabase.co/storage/v1/object/public/photos/blog/2026-12-21-59483564-klkstx.jpg",
+          "A partner gently lifting his companion in the streets of Paris, illuminated by city lights.",
+          "Complicity and laughter."
+        ]
+      },
+      {
+        "h2": "2. Selecting your outfits carefully",
+        "p": [
+          "The choice of clothing plays an important role in the final look of your photos. I advise you to wear outfits in which you feel completely yourself and comfortable.",
+          "Avoid overly flashy logos that might draw attention away from your expressions. Instead, go for solid and harmonious colors that blend well with the Parisian scenery."
+        ],
+        "list": [
+          "Opt for complementary tones if you are posing together.",
+          "Bring comfortable shoes for walking between spots.",
+          "Adapt your clothes to the weather and the season."
+        ],
+        "photo": [
+          "https://amrzoqmnkfnewujbeqdn.supabase.co/storage/v1/object/public/photos/blog/2026-12-21-59483564-dyx9sp.jpg",
+          "A couple embracing warmly outdoors in Paris with the Eiffel Tower as a backdrop.",
+          "Precious memories."
+        ]
+      },
+      {
+        "h2": "3. Daring to let go in front of the lens",
+        "p": [
+          "It is completely normal to feel a bit nervous before posing for the first time. My role is to guide you gently and kindly so the session becomes an enjoyable experience.",
+          "No need to know how to pose like a professional model. The most beautiful portraits capture your spontaneous smiles, shared glances, and natural self."
+        ],
+        "photo": [
+          "https://amrzoqmnkfnewujbeqdn.supabase.co/storage/v1/object/public/photos/blog/2026-12-21-59483564-rdg30t.jpg",
+          "A couple walking hand in hand while smiling, captured during an outdoor photo session in Paris.",
+          "Hand in hand in Paris."
+        ]
+      },
+      {
+        "h2": "4. Enjoying the present moment",
+        "p": [
+          "A photo session is above all a break just for you. Forget the camera and simply enjoy the time spent together or exploring the location.",
+          "I will be by your side to capture these precious moments without ever rushing the pace. You will then receive your photos through a private online gallery."
+        ]
+      }
+    ],
+    "tips": [
+      "Choose comfortable and solid-colored clothing.",
+      "Arrive relaxed and ready to have a great time.",
+      "Trust your photographer to guide you.",
+      "Check the weather forecast before the session."
+    ],
+    "cta": {
+      "title": "Ready to book your session?",
+      "text": "Contact me now to discuss your portrait project in Paris or the western suburbs.",
+      "btn": "Book my session",
+      "more": "Discover my other services"
+    }
+  },
+  "ar": {
+    "title": "جلسة تصوير بورتريه في باريس: كيفية الاستعداد",
+    "short": "استعد لجلسة تصوير البورتريه الخارجية في باريس للحصول على نتيجة طبيعية ومشرقة.",
+    "desc": "اكتشف نصائحي كفوتوغرافية لتحضير جلسة تصوير البورتريه الخارجية في باريس بشكل جيد والحصول على صور رائعة.",
+    "coverAlt": "زوجان مبتسمان يظهران خاتم خطوبة مع برج إيفل المضيء في الخلفية ليلاً.",
+    "intro": [
+      "تعتبر جلسة تصوير البورتريه الخارجية في باريس طريقة رائعة لالتقاط شخصيتك أو لحظة مهمة في حياتك. وسواء كنت ترغب في تخليد محطة في حياتك أو ببساطة إهداء نفسك ذكريات جميلة، فالتحضير أمر أساسي.",
+      "بصفتي مصورة مقيمة في باريس وغرب باريس، أرافقك لكي تبقى هذه اللحظة بسيطة ودافئة وطبيعية. إليك نصائحي للتحضير الأفضل لجلسة التصوير القادمة."
+    ],
+    "sections": [
+      {
+        "h2": "1. اختيار المكان المناسب لبورتريهك",
+        "p": [
+          "تزخر باريس بخلفيات رائعة لبورتريهاتك، سواء كانت جسوراً شهيرة أو حدائق خضراء أو أزقة مليئة بالجمال والسكينة.",
+          "اعتماداً على الجو المرغوب فيه، سواء كان عمرانياً أو أكثر حميمية، يمكننا العثور على الإطار المثالي في العاصمة أو في غرب باريس، نحو بولونيا أو فرساي."
+        ],
+        "list": [
+          "اختر الأماكن التي تشبه شخصيتك.",
+          "فكر في التوقيت لتجنب الازدحام.",
+          "تحقق مما إذا كان الإذن مطلوباً لبعض الأماكن المحددة."
+        ],
+        "after": [
+          "خذ وقتك للتفكير في نمط الصور الذي تحبه قبل لقائنا."
+        ],
+        "photo": [
+          "https://amrzoqmnkfnewujbeqdn.supabase.co/storage/v1/object/public/photos/blog/2026-12-21-59483564-klkstx.jpg",
+          "شريك يحمل رفيقته برقة في شوارع باريس المضاءة بأنوار المدينة.",
+          "تواطؤ وضحكات."
+        ]
+      },
+      {
+        "h2": "2. اختيار ملابسك بعناية",
+        "p": [
+          "يلعب اختيار الملابس دوراً مهماً في النتيجة النهائية لصورك. أنصحك بارتداء ملابس تشعر فيها براحتك التامة وتكون على طبيعتك.",
+          "تجنب الشعارات البارزة جداً التي قد تشتت الانتباه عن تعبيرات وجهك. اختر بدلاً من ذلك ألواناً موحدة ومتناسقة تنسجم بشكل جيد مع المشهد الباريسي."
+        ],
+        "list": [
+          "اختر درجات ألوان متكاملة إذا كنت تصور مع شخص آخر.",
+          "احرص على جلب أحذية مريحة للمشي بين الأماكن المختلفة.",
+          "اجعل ملابسك مناسبة للطقس والفصل."
+        ],
+        "photo": [
+          "https://amrzoqmnkfnewujbeqdn.supabase.co/storage/v1/object/public/photos/blog/2026-12-21-59483564-dyx9sp.jpg",
+          "زوجان يتبادلان عناقاً دافئاً في الهواء الطلق في باريس مع برج إيفل في الخلفية.",
+          "ذكريات ثمينة."
+        ]
+      },
+      {
+        "h2": "3. الجرأة على الاسترخاء أمام الكاميرا",
+        "p": [
+          "من الطبيعي تماماً أن تشعر بقليل من التوتر قبل الوقوف أمام الكاميرا للمرة الأولى. دوري هو توجيهك بلطف ودعم لكي تصبح الجلسة لحظة ممتعة.",
+          "لا حاجة لمعرفة كيفية الوقوف كعارض أزياء محترف. أجمل البورتريهات هي تلك التي تلتقط ابتساماتك العفوية ونظراتك الطبيعية."
+        ],
+        "photo": [
+          "https://amrzoqmnkfnewujbeqdn.supabase.co/storage/v1/object/public/photos/blog/2026-12-21-59483564-rdg30t.jpg",
+          "زوجان يمشيان يدًا بيد مع ابتسامة، تم التقاطهما خلال جلسة تصوير خارجية في باريس.",
+          "يداً بيد في باريس."
+        ]
+      },
+      {
+        "h2": "4. الاستمتاع باللحظة الحالية",
+        "p": [
+          "جلسة التصوير هي قبل كل شيء استراحة خاصة بك. انس وجود الكاميرا واستمتع ببساطة بالوقت المقضي معاً أو باكتشاف المكان.",
+          "سأبقى إلى جانبك لالتقاط هذه اللحظات الثمينة دون الإسراع في وتيرة العمل. ستحصل بعد ذلك على صورك عبر معرض خاص عبر الإنترنت."
+        ]
+      }
+    ],
+    "tips": [
+      "اختر ملابس مريحة وبألوان موحدة.",
+      "اصل مسترخياً ومستعداً لقضاء وقت ممتع.",
+      "ثق بمصورتك لتوجيهك بالشكل الصحيح.",
+      "فكر في التحقق من حالة الطقس قبل الجلسة."
+    ],
+    "cta": {
+      "title": "هل ترغب في حجز جلستك؟",
+      "text": "اتصل بي الآن لمناقشة مشروع البورتريه الخاص بك في باريس أو غرب باريس.",
+      "btn": "حجز جلستي",
+      "more": "اكتشف خدماتي الأخرى"
+    }
+  }
+}
