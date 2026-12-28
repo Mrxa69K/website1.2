@@ -39,6 +39,10 @@ const CATALOG = {
     name: { fr: 'Séance couple', en: 'Couple session', ar: 'جلسة للزوجين' },
     plan: 'day',
     packs: {
+      couple45: { price: 170, min: 45, name: { fr: '45 min', en: '45 min', ar: '45 دقيقة' },
+        info: { fr: '45 min, 15+ photos retouchées, galerie privée', en: '45 min, 15+ edited photos, private gallery', ar: '45 دقيقة، أكثر من 15 صورة معدّلة، معرض خاص' } },
+      couple60: { price: 200, min: 60, name: { fr: 'Une heure', en: 'One hour', ar: 'ساعة' },
+        info: { fr: '1 h, 20+ photos retouchées, galerie privée', en: '1 h, 20+ edited photos, private gallery', ar: 'ساعة، أكثر من 20 صورة معدّلة، معرض خاص' } },
       couple: { price: 250, min: 90, name: { fr: 'Séance couple', en: 'Couple session', ar: 'جلسة للزوجين' },
         info: { fr: '1 h 30, 25+ photos retouchées, galerie privée', en: '1h30, 25+ edited photos, private gallery', ar: 'ساعة ونصف، أكثر من 25 صورة معدّلة، معرض خاص' } },
     },
