@@ -12,9 +12,13 @@ module.exports = async (req, res) => {
   if (o.website) return res.status(200).json({ ok: true });            // honeypot field filled: a bot
   const lang = ['fr', 'en', 'ar'].includes(o.lang) ? o.lang : 'fr';
   const sel = B.pick(o.type, o.pack);
-  const name = clean(o.name, 120), email = clean(o.email, 200).toLowerCase(), phone = clean(o.phone, 40), notes = clean(o.notes, 1500);
+  const name = clean(o.name, 120), email = clean(o.email, 200).toLowerCase(), phone = clean(o.phone, 40);
+  // the acceptance of the booking terms and the photo-sharing choice are kept with the booking, in its notes
+  const consent = `[Conditions acceptées le ${new Date().toISOString().slice(0, 16).replace('T', ' ')} UTC] [Publication des photos : ${o.share === true ? 'OUI' : 'NON'}]`;
+  const notes = clean([clean(o.notes, 1400), consent].filter(Boolean).join('\n'), 1500);
   if (!sel || !B.validDay(o.date) || !/^\d\d:\d\d$/.test(o.time || '')) return res.status(400).json({ error: 'bad_slot' });
   if (!name || !L.isEmail(email)) return res.status(400).json({ error: 'bad_contact' });
+  if (o.terms !== true) return res.status(400).json({ error: 'terms' });
   if (!L.hasDb()) return res.status(503).json({ error: 'no_db' });
 
   try {
@@ -50,7 +54,7 @@ module.exports = async (req, res) => {
       expires_at: Math.floor(Date.now() / 1000) + 31 * 60,
       success_url: `${back}?b=${row.id}`,
       cancel_url: `${back}?cancel=1`,
-      metadata: { booking_id: row.id },
+      metadata: { booking_id: row.id, terms: 'accepted', share: o.share === true ? 'yes' : 'no' },
       payment_intent_data: { description: `${what} · ${when}`, metadata: { booking_id: row.id } },
       line_items: { 0: { quantity: 1, price_data: { currency: 'eur', unit_amount: a.now * 100, product_data: { name: `${label} · ${what}`, description: `${when} (Paris)` } } } },
     });

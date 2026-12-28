@@ -82,3 +82,8 @@ a:hover { color: var(--navy); }
 #bk-promo-msg.ok { color: #1d6b45; font-weight: 600; }
 #bk-promo-msg.bad { color: #9b1c31; font-weight: 600; }
 .bk-total s { color: var(--ink-soft); font-size: 17px; margin-inline-end: 6px; }
+
+.bk-terms { padding-inline-start: 20px; }
+.bk-terms h2 { font-size: 17px; margin: 18px 0 4px; }
+.bk-terms p { margin: 0; color: var(--ink-soft); line-height: 1.55; }
+.bk-check a { color: inherit; text-decoration: underline; }

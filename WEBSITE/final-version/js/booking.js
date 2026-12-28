@@ -191,18 +191,21 @@
     const name = $('bk-name').value.trim(), email = $('bk-email').value.trim();
     if (!dateIn.value || !timeSel.value) { err.textContent = t.errSlot; return; }
     if (!name || !/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(email)) { err.textContent = t.errContact; return; }
+    if (!$('bk-terms').checked) { err.textContent = t.errTerms; return; }
     const btn = $('bk-pay'); btn.disabled = true;
     try {
       const r = await fetch('/api/book', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({
         type: typeSel.value, pack: packSel.value, date: dateIn.value, time: timeSel.value, video: $('bk-video').checked, pay: payMode(),
         promo: state.promo ? state.promo.code : '',
         name, email, phone: phone(), notes: $('bk-notes').value.trim(), lang: C.lang, website: $('bk-website').value,
+        terms: true, share: $('bk-share').checked,
       }) });
       const j = await r.json().catch(() => ({}));
       if (r.ok && j.url) { location.href = j.url; return; }
       if (j.error === 'taken') { err.textContent = t.errTaken; resetSlots(); }
       else if (j.error === 'promo_used' || j.error === 'promo_invalid') { err.textContent = j.error === 'promo_used' ? t.promoUsed : t.promoBad; state.promo = null; update(); }
       else if (j.error === 'bad_contact') err.textContent = t.errContact;
+      else if (j.error === 'terms') err.textContent = t.errTerms;
       else err.textContent = t.errDown;
     } catch (e) { err.textContent = t.errDown; }
     btn.disabled = false;

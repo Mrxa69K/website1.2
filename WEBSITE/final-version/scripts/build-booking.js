@@ -14,6 +14,7 @@ const ccOptions = (tpl.match(/<select id="o-cc"[^>]*>([\s\S]*?)<\/select>/) || [
 
 const T = {
   fr: {
+    termsPath: '/fr/conditions-reservation/', termsAccept: "J'ai lu et j'accepte les {link}", termsLink: 'conditions de réservation', shareOk: "J'accepte que quelques photos de ma séance soient partagées sur le site et Instagram (facultatif)", errTerms: 'Merci d’accepter les conditions de réservation.',
     path: '/fr/reserver/', lang: 'fr', dir: 'ltr', home: '/fr/',
     title: 'Réserver une séance photo à Paris en ligne · Melissa Photography',
     desc: 'Réservez en ligne votre demande en mariage, séance couple, portrait ou séance famille à Paris : créneaux libres en direct, paiement sécurisé par Stripe.',
@@ -34,6 +35,7 @@ const T = {
     euro: x => `${x} €`, from: 'dès',
   },
   en: {
+    termsPath: '/booking-terms/', termsAccept: 'I have read and accept the {link}', termsLink: 'booking terms', shareOk: 'I agree that a few photos from my session may be shared on the website and Instagram (optional)', errTerms: 'Please accept the booking terms.',
     path: '/book/', lang: 'en', dir: 'ltr', home: '/',
     title: 'Book a Photo Session in Paris Online · Melissa Photography',
     desc: 'Book your surprise proposal, couple session, portrait or family shoot in Paris online: live free slots, secure payment with Stripe.',
@@ -54,6 +56,7 @@ const T = {
     euro: x => `€${x}`, from: 'from',
   },
   ar: {
+    termsPath: '/ar/booking-terms/', termsAccept: 'قرأت وأوافق على {link}', termsLink: 'شروط الحجز', shareOk: 'أوافق على مشاركة بعض صور جلستي على الموقع وإنستغرام (اختياري)', errTerms: 'يرجى الموافقة على شروط الحجز.',
     path: '/ar/book/', lang: 'ar', dir: 'rtl', home: '/ar/',
     title: 'احجزوا جلسة تصوير في باريس عبر الإنترنت · ميليسا للتصوير',
     desc: 'احجزوا عبر الإنترنت جلسة طلب الزواج أو جلسة الزوجين أو البورتريه أو العائلة في باريس: مواعيد متاحة مباشرة ودفع آمن عبر Stripe.',
@@ -104,7 +107,7 @@ ${alt}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&amp;family=Inter:wght@400;500;600&amp;display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orestbida/cookieconsent@3.1.0/dist/cookieconsent.css">
-<link rel="stylesheet" href="/css/booking.css?v=2">
+<link rel="stylesheet" href="/css/booking.css?v=3">
 <script>try { localStorage.setItem('shop-lang', '${lang}'); } catch (e) {}</script>
 </head>
 <body>
@@ -148,6 +151,8 @@ ${alt}
     <div class="bk-promo"><input id="bk-promo" autocomplete="off" autocapitalize="characters" maxlength="40" placeholder="${esc(L.promoPh)}" aria-label="${esc(L.promoPh)}"><button type="button" id="bk-promo-go">${esc(L.promoBtn)}</button></div>
     <p class="bk-hint" id="bk-promo-msg" role="status"></p>
     <div class="bk-total"><span>${esc(L.total)}</span><span><s id="bk-base" hidden></s> <strong id="bk-total"></strong></span></div>
+    <label class="bk-check"><input type="checkbox" id="bk-terms"><span>${L.termsAccept.split('{link}').map(esc).join(`<a href="${L.termsPath}" target="_blank" rel="noopener">${esc(L.termsLink)}</a>`)}</span></label>
+    <label class="bk-check"><input type="checkbox" id="bk-share"><span><small>${esc(L.shareOk)}</small></span></label>
     <p class="bk-err" id="bk-err" role="alert"></p>
     <button type="button" class="bk-btn" id="bk-pay"></button>
     <p class="bk-hint bk-center">${esc(L.payNote)}</p>
@@ -170,7 +175,7 @@ ${alt}
   </section>
 </main>
 <script>window.BOOKING = ${JSON.stringify(cfg).replace(/</g, '\\u003c')};</script>
-<script src="/js/booking.js?v=5" defer></script>
+<script src="/js/booking.js?v=6" defer></script>
 <script defer src="https://cdn.jsdelivr.net/gh/orestbida/cookieconsent@3.1.0/dist/cookieconsent.umd.js"></script>
 <script src="/js/analytics.js?v=5" defer></script>
 <script src="/js/cookieconsent-config.js" type="module"></script>
@@ -184,4 +189,73 @@ for (const L of Object.values(T)) {
   fs.mkdirSync(path.dirname(out), { recursive: true });
   fs.writeFileSync(out, page(L));
   console.log('wrote', L.path);
+}
+
+// ---------------------------------------------------------------- booking terms
+// One page per language, linked from the checkbox the client ticks before paying.
+const TERMS = {
+  fr: { path: '/fr/conditions-reservation/', title: 'Conditions de réservation · Melissa Photography Paris', h1: 'Conditions de réservation', updated: 'Mise à jour : 29 décembre 2026', back: 'Retour à la réservation', items: [
+    ['Acompte', "L'acompte bloque la date et l'heure de votre séance. Il n'est pas remboursable en cas d'annulation de votre part moins de 48 h avant la séance."],
+    ['Report', 'Vous pouvez reporter votre séance une fois, sans frais, au moins 24 h avant, selon mes disponibilités.'],
+    ['Météo', 'En cas de forte pluie, nous reportons la séance ou changeons de lieu, sans frais.'],
+    ['Retard', "La séance se termine à l'heure prévue, même en cas de retard de votre part."],
+    ['Dépassement', 'Le temps supplémentaire demandé sur place est facturé 50 € par demi-heure commencée.'],
+    ['Livraison', 'Les photos retouchées sont livrées sous 24 h à 5 jours selon la formule, dans une galerie privée en ligne.'],
+    ['Solde', 'Le solde se règle sur place à la fin de la séance. Les photos sont livrées après paiement complet.'],
+    ["Droit à l'image", "Je ne publie aucune photo de votre séance sans votre accord. Vous pouvez donner cet accord en cochant la case prévue lors de la réservation, ou plus tard par écrit."],
+    ['Fichiers RAW', 'Les fichiers bruts (RAW) ne sont pas inclus. Ils peuvent être fournis sur demande, avec supplément.'],
+  ] },
+  en: { path: '/booking-terms/', title: 'Booking terms · Melissa Photography Paris', h1: 'Booking terms', updated: 'Updated: 29 December 2026', back: 'Back to booking', items: [
+    ['Deposit', 'The deposit secures the date and time of your session. It is not refundable if you cancel less than 48 hours before the session.'],
+    ['Rescheduling', 'You can reschedule your session once, free of charge, at least 24 hours before, depending on my availability.'],
+    ['Weather', 'In case of heavy rain, we reschedule or change location, at no extra cost.'],
+    ['Late arrival', 'The session ends at the planned time, even if you arrive late.'],
+    ['Extra time', 'Extra time requested on the day is charged €50 per half hour started.'],
+    ['Delivery', 'Edited photos are delivered within 24 hours to 5 days depending on the package, in a private online gallery.'],
+    ['Balance', 'The balance is paid on the day, at the end of the session. Photos are delivered once paid in full.'],
+    ['Image rights', 'I never publish photos from your session without your consent. You can give it by ticking the box when booking, or later in writing.'],
+    ['RAW files', 'Unedited RAW files are not included. They can be provided on request, for an extra fee.'],
+  ] },
+  ar: { path: '/ar/booking-terms/', title: 'شروط الحجز · Melissa Photography Paris', h1: 'شروط الحجز', updated: 'آخر تحديث: 29 ديسمبر 2026', back: 'العودة إلى الحجز', items: [
+    ['العربون', 'العربون يثبّت تاريخ وموعد جلستكم، ولا يُسترد في حال الإلغاء قبل أقل من 48 ساعة من موعد الجلسة.'],
+    ['تغيير الموعد', 'يمكنكم تغيير موعد الجلسة مرة واحدة مجاناً، قبل 24 ساعة على الأقل، حسب المواعيد المتاحة.'],
+    ['الطقس', 'في حال الأمطار الغزيرة، نؤجل الجلسة أو نغيّر المكان بدون أي رسوم.'],
+    ['التأخير', 'تنتهي الجلسة في الموعد المحدد حتى في حال تأخركم.'],
+    ['الوقت الإضافي', 'الوقت الإضافي المطلوب في يوم الجلسة يُحتسب 50 € لكل نصف ساعة.'],
+    ['التسليم', 'تُسلَّم الصور المعدّلة خلال 24 ساعة إلى 5 أيام حسب الباقة، في معرض خاص عبر الإنترنت.'],
+    ['المبلغ المتبقي', 'يُدفع المبلغ المتبقي في نهاية الجلسة، وتُسلَّم الصور بعد الدفع الكامل.'],
+    ['حق الصورة', 'لا أنشر أي صورة من جلستكم بدون موافقتكم. يمكنكم إعطاء الموافقة عبر الخانة المخصصة عند الحجز، أو لاحقاً كتابياً.'],
+    ['ملفات RAW', 'الملفات الخام (RAW) غير مشمولة، ويمكن تقديمها عند الطلب مقابل رسوم إضافية.'],
+  ] },
+};
+for (const [lang, P] of Object.entries(TERMS)) {
+  const html = `<!DOCTYPE html>
+<html lang="${lang}" dir="${lang === 'ar' ? 'rtl' : 'ltr'}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(P.title)}</title>
+<meta name="robots" content="noindex">
+<link rel="canonical" href="${SITE}${P.path}">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..700&amp;family=Inter:wght@400;500;600&amp;display=swap">
+<link rel="stylesheet" href="/css/booking.css?v=3">
+</head>
+<body>
+<header class="bk-top"><a href="${T[lang].home}" class="bk-brand">Melissa Photography Paris</a></header>
+<main class="bk">
+  <h1>${esc(P.h1)}</h1>
+  <p class="bk-hint">${esc(P.updated)}</p>
+  <ol class="bk-terms">
+${P.items.map(([h, t]) => `    <li><h2>${esc(h)}</h2><p>${esc(t)}</p></li>`).join('\n')}
+  </ol>
+  <p class="bk-center"><a href="${T[lang].path}">${esc(P.back)}</a></p>
+</main>
+</body>
+</html>
+`;
+  const out = path.join(ROOT, P.path, 'index.html');
+  fs.mkdirSync(path.dirname(out), { recursive: true });
+  fs.writeFileSync(out, html);
+  console.log('wrote', P.path);
 }
