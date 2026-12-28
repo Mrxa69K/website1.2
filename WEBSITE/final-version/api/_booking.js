@@ -8,7 +8,7 @@
 //                            the first one also receives the new bookings
 //   STRIPE_SECRET_KEY        sk_live_... of the Melissa Photography Paris Stripe account
 //   STRIPE_WEBHOOK_SECRET    whsec_... of the webhook pointing to /api/stripe
-//   BOOKING_MIN_HOURS        optional, how long in advance a slot must be booked (default 24)
+//   BOOKING_MIN_HOURS        optional, how long in advance a slot must be booked (default 12)
 // Everything else (Supabase, Telegram, Resend) comes from api/_lib.js and api/_mail.js.
 
 const L = require('./_lib');
@@ -227,7 +227,7 @@ async function busy(from, to) {
 async function freeSlots(type, pack, from, days) {
   const sel = pick(type, pack);
   if (!sel) throw new Error('bad pack');
-  const minAhead = Number(process.env.BOOKING_MIN_HOURS || 24) * 3600000;
+  const minAhead = Number(process.env.BOOKING_MIN_HOURS || 12) * 3600000;
   const today = parisDay(new Date());
   if (!validDay(from) || from < today) from = today;
   days = Math.max(1, Math.min(31, Number(days) || 14));
