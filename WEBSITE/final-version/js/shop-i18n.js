@@ -251,7 +251,7 @@ window.SHOP_I18N = {
     'Marriage proposal · from €150': { fr: 'Demande en mariage · dès 150 €', ar: 'طلب الزواج · ابتداءً من 150 €' },
     'Couple session · €250': { fr: 'Séance couple · 250 €', ar: 'جلسة للزوجين · 250 €' },
     'Portrait · €150': { fr: 'Portrait · 150 €', ar: 'بورتريه · 150 €' },
-    'Family or friends · from €145': { fr: 'Famille ou amis · dès 145 €', ar: 'عائلة أو أصدقاء · ابتداءً من 145 €' },
+    'Family or friends · from €220': { fr: 'Famille ou amis · dès 220 €', ar: 'عائلة أو أصدقاء · ابتداءً من 220 €' },
     'See my free slots': { fr: 'Voir mes créneaux libres', ar: 'عرض المواعيد المتاحة' },
     'Secure payment: a €50 deposit or the full amount.': { fr: 'Paiement sécurisé : acompte de 50 € ou totalité.', ar: 'دفع آمن: عربون 50 € أو المبلغ كاملاً.' },
     'Ask for a quote': { fr: 'Demander un devis', ar: 'طلب عرض سعر' },
